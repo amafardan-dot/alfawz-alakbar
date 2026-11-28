@@ -672,7 +672,7 @@ const EVENTS = [
 
 /* ============ التقويم الهجري ============ */
 /* أضف هنا غرّة كل شهر عند إعلان المرجع: 'سنة-شهر': 'YYYY-MM-DD' */
-const ANNOUNCED = { '1448-6': '2026-11-12' };
+const ANNOUNCED = { '1448-6': '2026-11-12', '1448-7': '2026-12-12' };
 let adj = store.get('adj', 0);
 const DAY = 864e5;
 const dnOf = (y,m,d) => Math.floor(Date.UTC(y,m-1,d)/DAY);
@@ -786,8 +786,17 @@ function sunPos(jd){
   let eqt = q/15 - RA; eqt = fix(eqt + 12, 24) - 12;
   return {decl: Math.asin(sin(e)*sin(L))/R, eqt};
 }
-/* hadi: ضُبطت لتوافق تقويم الهادي للبحرين (add بالدقائق) */
-const METHODS = { hadi:{fajr:18, maghrib:4.5, isha:14, add:{dhuhr:1, maghrib:-2}}, jafari:{fajr:16, maghrib:4, isha:14}, tehran:{fajr:17.7, maghrib:4.5, isha:14} };
+/* صفحات تقويم الهادي المطبوعة، تُقدَّم على الحساب: لكل يوم «الفجر الشروق الظهر المغرب» بنظام ٢٤ ساعة، بدءًا من التاريخ المذكور */
+const HADI_PAGES = [
+ ['2026-11-12', '434 553 1123 1705,434 554 1123 1704,435 555 1123 1704,435 555 1123 1704,436 556 1124 1703,437 557 1124 1703,437 557 1124 1703,438 558 1124 1702,438 559 1124 1702,439 600 1125 1702,440 600 1125 1701,440 601 1125 1701,441 602 1126 1701,442 603 1126 1701,442 603 1126 1701,443 604 1126 1701,444 605 1127 1701,444 606 1127 1701,445 606 1127 1701,445 607 1128 1701,446 608 1128 1701,447 608 1129 1701,447 609 1129 1701,448 610 1129 1702,449 611 1130 1702,449 611 1130 1702,450 612 1131 1702,451 613 1131 1703,451 613 1132 1703,452 614 1132 1703']   /* جمادى الآخرة ١٤٤٨ */
+];
+const hadiDays = new Map();
+for(const [from, list] of HADI_PAGES){
+  const start = dnOf(...from.split('-').map(Number));
+  list.split(',').forEach((row, i) => hadiDays.set(start + i, row.split(' ').map(v => Math.floor(v/100) + (v % 100)/60)));
+}
+/* hadi: للأيام التي لا صفحة لها، حساب ضُبط على تقويم الهادي (add بالدقائق) */
+const METHODS = { hadi:{fajr:18, maghrib:4.5, isha:14, add:{fajr:-1, sunrise:-0.75, dhuhr:1.25, maghrib:-1.75}}, jafari:{fajr:16, maghrib:4, isha:14}, tehran:{fajr:17.7, maghrib:4.5, isha:14} };
 const inBahrain = c => c.lat > 25.5 && c.lat < 26.4 && c.lng > 50.35 && c.lng < 50.85;
 const methodFor = (c, m) => METHODS[m] && (m !== 'hadi' || inBahrain(c)) ? m : 'jafari';   /* تقويم الهادي للبحرين فقط */
 function prayerTimes(dn, c, meth){
@@ -812,6 +821,7 @@ function prayerTimes(dn, c, meth){
   const shift = tzOffset(c.tz, dn) - c.lng/15;
   for(const k in r) r[k] += shift;
   for(const k in a.add) r[k] += a.add[k]/60;
+  if(methodFor(c, meth) === 'hadi' && hadiDays.has(dn)) [r.fajr, r.sunrise, r.dhuhr, r.maghrib] = hadiDays.get(dn);
   const night = fix(r.sunrise - r.sunset, 24);
   /* خطوط العرض العالية: نسبة من الليل بحسب زاوية الشمس */
   const limit = k => night * a[k] / 60;
@@ -1748,7 +1758,8 @@ function renderPrayer(){
   const used = methodFor(c, method);
   $('p-city').value = cityId; $('p-method').value = used;
   $('p-method').querySelector('[value=hadi]').disabled = !inBahrain(c);
-  $('p-note').textContent = used === 'hadi' ? 'الفجر والظهر والمغرب مضبوطة على «تقويم الهادي» للبحرين، وقد تختلف عنه بنحو دقيقة. الشروق محسوب فلكيًا. يُنصح بالاحتياط، خصوصًا في الفجر والإمساك.' : 'المواقيت محسوبة فلكيًا وقد تختلف دقائق عن التقويم المعتمد في بلدك (مثل تقويم الأوقاف الجعفرية). يُنصح بالاحتياط، خصوصًا في الفجر والإمساك.';
+  const hm = hijri(today), from = monthStart(hm.y, hm.m), printed = Array.from({length:monthLen(hm.y, hm.m)}, (_,i) => from+i).every(d => hadiDays.has(d));
+  $('p-note').textContent = used === 'hadi' ? (printed ? 'مواقيت هذا الشهر منقولة من «تقويم الهادي» للبحرين. يُنصح بالاحتياط، خصوصًا في الفجر والإمساك.' : 'مواقيت هذا الشهر محسوبة لتقارب «تقويم الهادي» للبحرين، وقد تختلف عنه بدقيقة أو دقيقتين. يُنصح بالاحتياط، خصوصًا في الفجر والإمساك.') : 'المواقيت محسوبة فلكيًا وقد تختلف دقائق عن التقويم المعتمد في بلدك (مثل تقويم الأوقاف الجعفرية). يُنصح بالاحتياط، خصوصًا في الفجر والإمساك.';
   $('p-custom').hidden = cityId !== 'custom';
   $('p-lat').value = custom.lat; $('p-lng').value = custom.lng;
   const am = Math.round(Math.abs(off)*60);
