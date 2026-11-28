@@ -290,6 +290,16 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;box-shadow:0 0 
 :root{--qf:#4f5fa8;--qd:#17709e;--qa:#8f5e09;--qm:#ab423d;--qi:#2a3563;--qon:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--qf:#b0a4f4;--qd:#6fc0ea;--qa:#e5b45a;--qm:#f29188;--qi:#b9c2e0;--qon:#0e1526}}
 :root[data-theme="dark"]{--qf:#b0a4f4;--qd:#6fc0ea;--qa:#e5b45a;--qm:#f29188;--qi:#b9c2e0;--qon:#0e1526}
+.qd-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.qd-mode button{min-width:0;min-height:48px;padding:2px 4px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;line-height:1.4}
+.qd-mode button[aria-pressed="true"]{border-color:#c9a24a;background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px #c9a24a}
+.qd-stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qd-log li>span{min-width:0}
+.qd-log li small{display:block;color:var(--muted)}
+.qd-del{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);font-size:1rem}
+#qd-flog .qd-log li{align-items:center}
+#qd-flog input[type=date]{flex:1;min-width:0;min-height:46px}
+#qd-flog .btn{flex:none;min-height:46px}
 .qd-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .qd-tabs button{min-width:0;min-height:44px;padding:2px;border:0;border-radius:12px;background:none;color:var(--muted);font-weight:800;font-size:.9rem;line-height:1.35}
 .qd-tabs button[aria-pressed="true"]{background:var(--primary);color:#fff}
@@ -400,7 +410,7 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
     <a href="#calendar">التقويم</a>
     <a href="#events">المناسبات</a>
     <a href="#prayer">المواقيت</a>
-    <a href="#qada">قضاء الصلاة</a>
+    <a href="#qada">القضاء</a>
     <a href="#duas">الأدعية</a>
     <a href="#qadr">ليلة القدر</a>
     <a href="#quran">القرآن</a>
@@ -429,7 +439,7 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
     </div>
     <div class="times" id="h-times"></div>
   </div>
-  <a class="card tight qd-link" href="#qada"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11c0-4 4-5.5 7-8 3 2.5 7 4 7 8v10z"/><path d="M8.8 14.5l2.3 2.3 4.2-4.4"/></svg></i><span><b>قضاء الصلاة</b><small id="qd-homesub">سجّل ما فاتك وتابع ما تقضيه كل يوم</small></span></a>
+  <a class="card tight qd-link" href="#qada"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11c0-4 4-5.5 7-8 3 2.5 7 4 7 8v10z"/><path d="M8.8 14.5l2.3 2.3 4.2-4.4"/></svg></i><span><b>قضاء الصلاة والصيام</b><small id="qd-homesub">سجّل ما فاتك من صلاة وصيام وتابع قضاءه</small></span></a>
   <div class="card tight"><div class="links rows"><a href="#qadr">أعمال ليلة القدر<small id="h-qadr"></small></a></div></div>
   <div class="card tight" id="h-continue" hidden><h3>تابع من حيث توقفت</h3><div class="links rows" id="h-continue-list"></div></div>
   <div class="card tight" id="h-fav" hidden><h3>المفضلة</h3><div class="links rows" id="h-fav-list"></div></div>
@@ -529,7 +539,7 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
     <p class="muted">الرقم الأول يوم الشهر الهجري، وتحته التاريخ الميلادي. الفجر والشروق صباحًا، والمغرب مساءً.</p>
     <div class="tablewrap"><table id="p-table"></table></div>
   </div>
-  <a class="card tight qd-link" href="#qada"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11c0-4 4-5.5 7-8 3 2.5 7 4 7 8v10z"/><path d="M8.8 14.5l2.3 2.3 4.2-4.4"/></svg></i><span><b>قضاء الصلاة</b><small>سجّل الفوائت وتابع قضاءها</small></span></a>
+  <a class="card tight qd-link" href="#qada" data-qgomode="salah"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11c0-4 4-5.5 7-8 3 2.5 7 4 7 8v10z"/><path d="M8.8 14.5l2.3 2.3 4.2-4.4"/></svg></i><span><b>قضاء الصلاة والصيام</b><small>سجّل الفوائت وتابع قضاءها</small></span></a>
   <div class="note" id="p-note">المواقيت محسوبة فلكيًا وقد تختلف دقائق عن التقويم المعتمد في بلدك (مثل تقويم الأوقاف الجعفرية). يُنصح بالاحتياط، خصوصًا في الفجر والإمساك.</div>
 </section>
 
@@ -577,8 +587,12 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
 </section>
 
 <section class="view" id="v-qada">
-  <h2>وفاء لقضاء الصلوات</h2>
-  <div class="qd-tabs" role="group" aria-label="أقسام قضاء الصلاة">
+  <h2 id="qd-h2">وفاء لقضاء الصلوات</h2>
+  <div class="qd-mode" role="group" aria-label="نوع القضاء">
+    <button type="button" id="qd-mode-salah" data-qmode="salah">قضاء الصلاة</button>
+    <button type="button" id="qd-mode-sawm" data-qmode="sawm">قضاء الصيام</button>
+  </div>
+  <div class="qd-tabs" role="group" aria-label="أقسام القضاء">
     <button type="button" data-qtab="home">صلواتي</button>
     <button type="button" data-qtab="calc">الحاسبة</button>
     <button type="button" data-qtab="log">السجل</button>
@@ -586,24 +600,11 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
   </div>
   <p class="note" id="qd-note" role="status" hidden></p>
 
-  <div data-qpane="home">
+  <div data-qpane="salah:home">
     <div id="qd-main"></div>
-    <details id="qd-more">
-      <summary>إعدادات القضاء والنسخة الاحتياطية</summary>
-      <div class="body">
-        <p class="muted">تُحفظ بياناتك على هذا الجهاز فقط، فخذ نسخة احتياطية بين حين وآخر: انسخ النص واحفظه عندك. ولاستعادة نسخة الصقها هنا ثم اضغط «استعد».</p>
-        <textarea id="qd-backup" rows="3" dir="ltr" aria-label="نص النسخة الاحتياطية"></textarea>
-        <div class="qd-actions"><button type="button" class="btn" data-qact="copy">انسخ بياناتي</button><button type="button" class="btn" data-qact="restore">استعد</button></div>
-        <button type="button" class="btn qd-wide" data-qact="askReset" id="qd-ask">امسح كل بيانات القضاء</button>
-        <div id="qd-confirm" hidden>
-          <p>سيُمسح المتبقي والسجل كله. هل أنت متأكد؟</p>
-          <div class="qd-actions"><button type="button" class="btn primary" data-qact="reset">نعم، امسح</button><button type="button" class="btn" data-qact="cancelReset">إلغاء</button></div>
-        </div>
-      </div>
-    </details>
   </div>
 
-  <div data-qpane="calc" hidden>
+  <div data-qpane="salah:calc" hidden>
     <form class="card" id="qd-calc" novalidate>
       <fieldset class="qd-set">
         <legend>المدة التي فاتتك فيها الصلاة</legend>
@@ -657,9 +658,9 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
     <p class="muted">تعرف الأعداد مسبقًا؟ <button type="button" class="btn" data-qact="manual">أدخلها يدويًا</button></p>
   </div>
 
-  <div data-qpane="log" hidden></div>
+  <div data-qpane="salah:log" hidden><div id="qd-log"></div></div>
 
-  <div data-qpane="rules" hidden>
+  <div data-qpane="salah:rules" hidden>
     <blockquote class="qd-quote">«وَمَتَى مَا ذَكَرْتَ صَلَاةً فَاتَتْكَ صَلَّيْتَهَا»<small>الإمام الباقر عليه السلام — الكافي</small></blockquote>
     <details open><summary>ما الذي يجب قضاؤه؟</summary><div class="body">
       <p>الصلاة اليومية التي فاتت، أو وقعت باطلة حتى خرج وقتها، سواء تُركت عمدًا أو سهوًا أو جهلًا أو بسبب النوم.</p>
@@ -686,6 +687,77 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
       <li>الأحوط وجوبًا أن يقضي الولد الأكبر ما فات أباه لعذر ولم يقضه، بشروط مذكورة في الرسالة العملية، وله أن يستأجر من يقضيه.</li></ul></div></details>
     <p class="muted">ملخّص ميسَّر من «المسائل المنتخبة» و«منهاج الصالحين» لسماحة السيد السيستاني (دام ظله)، وليس نص الفتوى. وقد تختلف الأحكام بين المراجع، فارجع إلى مرجع تقليدك.</p>
   </div>
+
+
+  <div data-qpane="sawm:home" hidden><div id="qd-fmain"></div></div>
+
+  <div data-qpane="sawm:calc" hidden>
+    <form class="card" id="qd-fcalc" novalidate>
+      <fieldset class="qd-set">
+        <legend>كم يومًا فاتك من الصيام؟</legend>
+        <div class="qd-fields two">
+          <label>عدد أشهر رمضان<input type="text" inputmode="numeric" id="qd-fyears" placeholder="٠"></label>
+          <label>الأيام الفائتة من كل شهر<input type="text" inputmode="numeric" id="qd-fper" placeholder="٣٠"></label>
+        </div>
+        <div class="qd-fields two">
+          <label>أيام متفرقة أخرى<input type="text" inputmode="numeric" id="qd-fextra" placeholder="٠"></label>
+        </div>
+        <p class="muted">إن فاتك الشهر كله فاترك خانة «من كل شهر» فارغة. وللمرأة: أيام حيضها من كل رمضان.</p>
+      </fieldset>
+      <div class="qd-result" id="qd-fresult" aria-live="polite"></div>
+    </form>
+    <div class="card">
+      <h3>حاسبة الفدية</h3>
+      <div class="qd-fields two">
+        <label>عدد أيام الفدية<input type="text" inputmode="numeric" id="qd-fidya" placeholder="٠"></label>
+      </div>
+      <p id="qd-fidyaOut" aria-live="polite"></p>
+      <p class="muted">متى تجب الفدية؟ تجد ذلك في «الأحكام».</p>
+    </div>
+  </div>
+
+  <div data-qpane="sawm:log" hidden><div id="qd-flog"></div></div>
+
+  <div data-qpane="sawm:rules" hidden>
+    <blockquote class="qd-quote">﴿فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ عَلَىٰ سَفَرٍ فَعِدَّةٌ مِّنْ أَيَّامٍ أُخَرَ﴾<small>سورة البقرة، من الآية ١٨٤</small></blockquote>
+    <details open><summary>ما الذي يجب قضاؤه؟</summary><div class="body">
+      <p>ما فات من صوم شهر رمضان، بعذر أو بغير عذر، كالمرض والسفر والحيض والنفاس والنوم.</p>
+      <p>ولا قضاء لما فات في الصبا، أو الجنون، أو الإغماء، أو الكفر الأصلي.</p></div></details>
+    <details><summary>متى لا يصح القضاء؟</summary><div class="body"><ul>
+      <li>يوما العيدين: الفطر والأضحى.</li>
+      <li>أيام التشريق لمن كان بمنى.</li>
+      <li>في السفر الذي تُقصر فيه الصلاة.</li></ul></div></details>
+    <details><summary>الترتيب والعدد</summary><div class="body">
+      <p>لا يجب الترتيب ولا التتابع، فلك أن تفرّق الأيام.</p>
+      <p>وإن شككت في عدد ما فاتك كفاك الأقل المتيقَّن.</p></div></details>
+    <details><summary>التأخير والفدية</summary><div class="body">
+      <p>لا يجب القضاء فورًا، والأحوط استحبابًا ألا تؤخره عن رمضان التالي. فإن أخّرته إليه تهاونًا وأنت قادر لزمك القضاء ومعه الفدية، وفي بعض الصور تفصيل واحتياط فراجع مرجعك.</p>
+      <p>ومن أفطر لمرض واستمر مرضه إلى رمضان التالي سقط عنه القضاء، وعليه الفدية فقط.</p>
+      <p>الفدية مُدٌّ من الطعام عن كل يوم (نحو ٧٥٠ غرامًا كالحنطة أو الخبز)، ولا يجزئ دفع قيمته.</p></div></details>
+    <details><summary>الإفطار المتعمد وكفارته</summary><div class="body">
+      <p>من تعمّد الإفطار في شهر رمضان من غير إكراه بالأكل أو الشرب أو الجماع أو الاستمناء أو البقاء على الجنابة، لزمه مع القضاء كفارة عن كل يوم: صيام شهرين متتابعين، أو إطعام ستين مسكينًا، أو عتق رقبة.</p>
+      <p>ولا يجوز أن تفطر في قضاء رمضان عن نفسك بعد الزوال، ومن فعل فعليه إطعام عشرة مساكين، فإن لم يتمكن صام ثلاثة أيام.</p></div></details>
+    <details><summary>أحكام أخرى</summary><div class="body"><ul>
+      <li>لا يصح الصوم المستحب ممن عليه قضاء شهر رمضان.</li>
+      <li>الشيخ والشيخة ومن به داء العطاش إذا شقّ عليهم الصوم فلهم الإفطار، وعليهم الفدية، ولا يجب القضاء.</li>
+      <li>الحامل المقرب والمرضعة قليلة اللبن إذا أضرّ الصوم بهما أو بالولد: عليهما القضاء والفدية.</li>
+      <li>الأحوط وجوبًا أن يقضي الولد الأكبر ما فات أباه وكان قادرًا على قضائه، بشروط مذكورة في الرسالة العملية، ويجزئ عنه التصدق بمُدّ عن كل يوم.</li></ul></div></details>
+    <p class="muted">ملخّص ميسَّر من «المسائل المنتخبة» و«منهاج الصالحين» لسماحة السيد السيستاني (دام ظله)، وليس نص الفتوى. وقد تختلف الأحكام بين المراجع، فارجع إلى مرجع تقليدك.</p>
+  </div>
+
+    <details id="qd-more">
+      <summary>إعدادات القضاء والنسخة الاحتياطية</summary>
+      <div class="body">
+        <p class="muted">تُحفظ بيانات الصلاة والصيام على هذا الجهاز فقط، فخذ نسخة احتياطية بين حين وآخر: انسخ النص واحفظه عندك. ولاستعادة نسخة الصقها هنا ثم اضغط «استعد».</p>
+        <textarea id="qd-backup" rows="3" dir="ltr" aria-label="نص النسخة الاحتياطية"></textarea>
+        <div class="qd-actions"><button type="button" class="btn" data-qact="copy">انسخ بياناتي</button><button type="button" class="btn" data-qact="restore">استعد</button></div>
+        <button type="button" class="btn qd-wide" data-qact="askReset" id="qd-ask">امسح كل بيانات القضاء</button>
+        <div id="qd-confirm" hidden>
+          <p>سيُمسح المتبقي والسجل للصلاة والصيام معًا. هل أنت متأكد؟</p>
+          <div class="qd-actions"><button type="button" class="btn primary" data-qact="reset">نعم، امسح</button><button type="button" class="btn" data-qact="cancelReset">إلغاء</button></div>
+        </div>
+      </div>
+    </details>
 
   <div class="qd-toast" id="qd-toast" role="status" hidden><span id="qd-toastText"></span><button type="button" id="qd-toastUndo" data-qact="undo">تراجع</button></div>
 </section>
@@ -816,7 +888,7 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
   <p class="muted" id="ics-note" role="status"></p>
 </dialog>
 <dialog class="pop" id="more-dlg" aria-label="بقية الأقسام">
-  <div class="links"><a href="#qada">قضاء الصلاة</a><a href="#calendar">التقويم</a><a href="#events">المناسبات</a><a href="#qadr">ليلة القدر</a><a href="#ihda">الإهداء</a></div>
+  <div class="links"><a href="#qada">قضاء الصلاة والصيام</a><a href="#calendar">التقويم</a><a href="#events">المناسبات</a><a href="#qadr">ليلة القدر</a><a href="#ihda">الإهداء</a></div>
   <button class="btn" type="button" data-close>إغلاق</button>
 </dialog>
 <footer><div class="wrap">الفوز الأكبر<br>صدقة جارية عن روح المرحومة<br>فوزية أحمد الفردان<br>نسألكم الدعاء<div style="margin-top:12px;font-weight:700">تصميم أحمد الفردان ٢٠٢٦</div><div class="vis-row"><button type="button" class="vis-btn" id="vis-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>عدد الزوار:</span><b>…</b></button></div></div></footer>
@@ -2841,7 +2913,8 @@ async function paintOffline(){
     ['qadr','أعمال ليلة القدر','أعمال ليلة القدر ليالي القدر شهر رمضان إحياء'],
     ['quran','القرآن الكريم','القرآن الكريم السور المصحف'],
     ['quran','ختمة القرآن','ختمة الأجزاء الجزء القرآن','k-grid'],
-    ['qada','قضاء الصلاة','قضاء الصلاة الفوائت الفائتة فائتة قضيت وفاء حاسبة الورد'],
+    ['qada','قضاء الصلاة','قضاء الصلاة الفوائت الفائتة فائتة قضيت وفاء حاسبة الورد','qd-mode-salah'],
+    ['qada','قضاء الصيام','قضاء الصيام الصوم صوم قضاء رمضان الفدية الكفارة وفاء','qd-mode-sawm'],
     ['ihda','الإهداء','الإهداء المرحومة فوزية أحمد الفردان الفاتحة صدقة جارية'],
     ['ihda','زيارة أهل القبور','زيارة أهل القبور المقابر الأموات','h-qubur']
   ];
@@ -2999,7 +3072,7 @@ async function paintOffline(){
 
     for(const [view, title, keys, anchor] of SECTIONS){
       const s = titleScore(title) || (matchWords(q, split(keys)) ? 2 : 0);
-      if(s) g.sec.push({s, html:`<b>${title}</b><small>قسم في الموقع</small>`, go:() => goTo(view, () => anchor && centre($(anchor)))});
+      if(s) g.sec.push({s, html:`<b>${title}</b><small>قسم في الموقع</small>`, go:() => goTo(view, () => anchor && (anchor.startsWith('qd-mode') ? $(anchor).click() : centre($(anchor))))});
     }
     for(const c of CITIES){
       const s = titleScore(c[1]);
@@ -3122,7 +3195,7 @@ async function paintOffline(){
 
 /* علامات البوصلة */
 
-/* ============ قضاء الصلاة (وفاء) ============ */
+/* ============ قضاء الصلاة والصيام (وفاء) ============ */
 const renderQada = (() => {
   const PRAYERS = [
     {k:'f', name:'الفجر', r:'ركعتان'},
@@ -3131,15 +3204,30 @@ const renderQada = (() => {
     {k:'m', name:'المغرب', r:'٣ ركعات'},
     {k:'i', name:'العشاء', r:'٤ ركعات'}
   ];
-  const KEYS = PRAYERS.map(p => p.k), MAX = 200000, KEY = 'hadi.qada';
+  const KEYS = PRAYERS.map(p => p.k), MAX = 200000, FMAX = 5000, KEY = 'hadi.qada';
   const box = $('v-qada');
   const N = n => ar(String(n).replace(/\B(?=(\d{3})+$)/g, '٬'));
 
   /* ---------- البيانات ---------- */
   const zeros = () => Object.fromEntries(KEYS.map(k => [k,0]));
-  const fresh = () => ({v:1, sid:Math.random().toString(36).slice(2), updated:0, rem:zeros(), done:zeros(), goal:5, days:{}, undo:[]});
+  const freshFast = () => ({rem:0, days:[], undo:[]});
+  const fresh = () => ({v:1, sid:Math.random().toString(36).slice(2), updated:0, rem:zeros(), done:zeros(), goal:5, days:{}, undo:[], fast:freshFast()});
   const int = (x, max = MAX) => Math.min(max, Math.max(0, Math.floor(Number(x)) || 0));
   const counts = o => Object.fromEntries(KEYS.map(k => [k, int(o && o[k])]));
+  const isDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d));
+  /* الصيام: المتبقي عددٌ، والمقضيّ تواريخ (يوم واحد لكل تاريخ) */
+  function cleanFast(f){
+    const s = freshFast();
+    if(!f || typeof f !== 'object') return s;
+    s.rem = int(f.rem, FMAX);
+    s.days = [...new Set((Array.isArray(f.days) ? f.days : []).filter(isDay))].sort().slice(-FMAX);
+    s.undo = (Array.isArray(f.undo) ? f.undo : []).slice(-20).map(u => {
+      if(u && (u.t === 'did' || u.t === 'del') && isDay(u.d)) return {t:u.t, d:u.d};
+      if(u && u.t === 'set') return {t:'set', prev:int(u.prev, FMAX)};
+      return null;
+    }).filter(Boolean);
+    return s;
+  }
   function sanitize(o){
     if(!o || typeof o !== 'object' || o.v !== 1 || !o.rem) return null;
     const s = fresh();
@@ -3153,10 +3241,12 @@ const renderQada = (() => {
       if(u && u.t === 'set' && u.prev) return {t:'set', prev:counts(u.prev)};
       return null;
     }).filter(Boolean);
+    s.fast = cleanFast(o.fast);
     return s;
   }
   const read = () => { try{ return sanitize(JSON.parse(localStorage.getItem(KEY))); }catch(e){ return null; } };
   let state = read() || fresh(), saved = true, tab = 'home', editing = false, editStart = null;
+  let mode = store.get('qmode', 'salah') === 'sawm' ? 'sawm' : 'salah';
   function write(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); saved = true; }catch(e){ saved = false; } }
   function commit(redraw = true){
     state.updated = Date.now(); write(); paintHome(); paintNote();
@@ -3181,15 +3271,20 @@ const renderQada = (() => {
   }
   const prayersText = n => n === 0 ? 'لا شيء' : words(n,'صلاة واحدة','صلاتان','صلوات','صلاة','صلاة');
   const daysText = n => words(n,'يوم واحد','يومان','أيام','يومًا','يوم');
+  /* في موضع الجر أو النصب يُكتب المثنى بالياء */
+  const daysOf = n => n === 2 ? 'يومين' : daysText(n);
+  const prayersOf = n => n === 2 ? 'صلاتين' : prayersText(n);
   const digits = v => String(v).replace(/[٠-٩]/g, c => c.charCodeAt(0)-1632).replace(/[۰-۹]/g, c => c.charCodeAt(0)-1776).replace(/[^\d]/g,'');
   const num = id => int(digits($(id).value), 100000);
 
   /* بطاقة المدخل في الرئيسية */
   function paintHome(){
     const el = $('qd-homesub'); if(!el) return;
-    const left = total(state.rem), made = total(state.done), t = state.days[todayKey()] || 0;
-    el.textContent = left ? `بقي عليك ${prayersText(left)} · ورد اليوم ${N(t)} من ${N(state.goal)}`
-      : made ? 'أتممت ما سجّلته، تقبّل الله منك' : 'سجّل ما فاتك وتابع ما تقضيه كل يوم';
+    const left = total(state.rem), made = total(state.done), t = state.days[todayKey()] || 0, fl = state.fast.rem;
+    el.textContent = left && fl ? `بقي عليك ${prayersText(left)} و${daysText(fl)} من الصيام`
+      : left ? `بقي عليك ${prayersText(left)} · ورد اليوم ${N(t)} من ${N(state.goal)}`
+      : fl ? `بقي عليك ${daysText(fl)} من الصيام`
+      : made || state.fast.days.length ? 'أتممت ما سجّلته، تقبّل الله منك' : 'سجّل ما فاتك من صلاة وصيام وتابع قضاءه';
   }
 
   /* ---------- الإجراءات ---------- */
@@ -3206,13 +3301,17 @@ const renderQada = (() => {
     ks.forEach(k => { state.rem[k]--; state.done[k]++; });
     state.days[d] = (state.days[d] || 0) + ks.length;
     keepUndo({t:'q', p:ks, d});
-    toast(ks.length === 1 ? 'سُجّل قضاء ' + PRAYERS.find(p => p.k === ks[0]).name : 'سُجّل قضاء ' + prayersText(ks.length), true);
+    toast(ks.length === 1 ? 'سُجّل قضاء ' + PRAYERS.find(p => p.k === ks[0]).name : 'سُجّل قضاء ' + prayersOf(ks.length), true);
     commit();
   }
   function setEditing(on){
     if(on === editing) return;
-    if(on) editStart = {...state.rem};
-    else if(editStart && KEYS.some(k => editStart[k] !== state.rem[k])){ keepUndo({t:'set', prev:editStart}); commit(false); }
+    if(on) editStart = mode === 'salah' ? {...state.rem} : state.fast.rem;
+    else {
+      if(mode === 'salah'){ if(editStart && KEYS.some(k => editStart[k] !== state.rem[k])){ keepUndo({t:'set', prev:editStart}); commit(false); } }
+      else if(editStart !== null && editStart !== state.fast.rem){ keepFast({t:'set', prev:editStart}); commit(false); }
+      editStart = null;
+    }
     editing = on;
   }
   function setRem(next){
@@ -3253,7 +3352,7 @@ const renderQada = (() => {
         : `${daysText(need)}، نحو ${hText(hijri(dayNo(end)))} (${gText(dayNo(end))})`;
       top = `<p>بقي عليك</p><span class="qd-big">${N(left)}</span><p>${left > 2 && left%100 >= 3 && left%100 <= 10 ? 'صلوات' : 'صلاة'}</p>
         <p class="qd-end">بوردك الحالي تتمّها بإذن الله خلال ${when}</p>`;
-    } else top = `<p class="qd-title">أتممت ما سجّلته</p><p class="qd-end">تقبّل الله منك. قضيت ${prayersText(made)}.</p>`;
+    } else top = `<p class="qd-title">أتممت ما سجّلته</p><p class="qd-end">تقبّل الله منك. قضيت ${prayersOf(made)}.</p>`;
     const pct = Math.min(100, doneToday/state.goal*100);
     return top + (left || doneToday ? `<div class="qd-today"><div><span>ورد اليوم${doneToday >= state.goal ? '، اكتمل' : ''}</span><span>${N(doneToday)} من ${N(state.goal)}</span></div>
       <div class="qd-track" role="progressbar" aria-label="ورد اليوم" aria-valuemin="0" aria-valuemax="${state.goal}" aria-valuenow="${Math.min(doneToday,state.goal)}"><i style="width:${pct}%"></i></div></div>` : '');
@@ -3298,7 +3397,7 @@ const renderQada = (() => {
       <i class="${x.n >= state.goal ? 'met' : ''}" style="height:${x.n ? `calc((100% - 32px) * ${(x.n/top).toFixed(3)})` : '1px'}"></i><span>${ar(x.d.getDate())}</span></div>`).join('');
     const items = Object.keys(state.days).sort().reverse().slice(0,30)
       .map(k => `<li><span>${label(new Date(k + 'T12:00:00'))}</span><b>${prayersText(state.days[k])}</b></li>`).join('');
-    box.querySelector('[data-qpane="log"]').innerHTML = `<div class="card tight"><div class="qd-stats"><div><b>${N(allDone)}</b><span>مجموع ما قضيت</span></div><div><b>${N(streak)}</b><span>أيام متتالية</span></div><div><b>${N(t)}</b><span>اليوم</span></div></div></div>
+    $('qd-log').innerHTML = `<div class="card tight"><div class="qd-stats"><div><b>${N(allDone)}</b><span>مجموع ما قضيت</span></div><div><b>${N(streak)}</b><span>أيام متتالية</span></div><div><b>${N(t)}</b><span>اليوم</span></div></div></div>
       <div class="card"><h3>آخر أسبوعين</h3><div class="qd-chart" role="img" aria-label="عدد صلوات القضاء في آخر ١٤ يومًا">${cols}</div><p class="muted" style="margin:8px 0 0">العمود الذهبي يعني أنك أتممت وردك.</p></div>
       ${items ? `<div class="card"><h3>الأيام</h3><ul class="qd-log">${items}</ul></div>` : '<p class="muted">لا يوجد قضاء مسجّل بعد. اضغط «قضيتُ» في «صلواتي» بعد كل صلاة.</p>'}
       <button type="button" class="btn qd-wide" data-qact="undo" data-qfk="undo" ${state.undo.length ? '' : 'disabled'}>تراجع عن آخر تغيير</button>`;
@@ -3327,7 +3426,7 @@ const renderQada = (() => {
     const add = zeros(); chosen.forEach(k => add[k] = int(each));
     return {span, excluded, add, sum:chosen.reduce((s,k) => s + add[k], 0), chosen, error};
   }
-  let shownResult = '';
+  let shownResult = '', appliedCalc = false;
   function renderCalc(){
     $('qd-byDuration').hidden = radio('qd-mode') !== 'duration';
     $('qd-byDates').hidden = radio('qd-mode') !== 'dates';
@@ -3340,76 +3439,233 @@ const renderQada = (() => {
     show_(`<b>النتيجة التقديرية: ${prayersText(r.sum)}</b>
       <p class="muted">المدة ${daysText(r.span)}${r.excluded ? '، طُرح منها ' + daysText(r.excluded) : ''}.</p>
       <dl>${PRAYERS.filter(p => r.add[p.k]).map(p => `<dt>${p.name}</dt><dd>${N(r.add[p.k])}</dd>`).join('')}</dl>
-      <div class="qd-actions">${total(state.rem) > 0
+      <div class="qd-actions">${appliedCalc && total(state.rem) ? '<button type="button" class="btn" disabled>✓ اعتُمدت هذه الأعداد</button>'
+        : total(state.rem) > 0
         ? '<button type="button" class="btn primary" data-qact="replace">استبدل المتبقي</button><button type="button" class="btn" data-qact="add">أضفها إلى المتبقي</button>'
         : '<button type="button" class="btn primary" data-qact="replace">اعتمد هذه الأعداد</button>'}</div>`);
   }
   function applyCalc(mode){
     const r = compute();
-    if(!r.sum) return;
+    if(!r.sum || (appliedCalc && total(state.rem))) return;
+    appliedCalc = true;
     const next = {};
     KEYS.forEach(k => next[k] = mode === 'add' ? int(state.rem[k] + r.add[k]) : r.add[k]);
     setRem(next); go('home'); toast('حُدّثت الأعداد', true);
   }
 
+  /* ---------- الصيام ---------- */
+  function keepFast(op){ state.fast.undo.push(op); state.fast.undo = state.fast.undo.slice(-20); }
+  const dayOf = k => dayNo(new Date(k + 'T12:00:00'));
+  function dayWarn(k){
+    const h = hijri(dayOf(k));
+    if(h.m === 9) return 'هذا اليوم من شهر رمضان بحسب التقويم، والقضاء يكون في غيره.';
+    if(h.m === 10 && h.d === 1) return 'هذا يوم عيد الفطر بحسب التقويم، وصومه حرام.';
+    if(h.m === 12 && h.d === 10) return 'هذا يوم عيد الأضحى بحسب التقويم، وصومه حرام.';
+    if(h.m === 12 && h.d >= 11 && h.d <= 13) return 'هذا من أيام التشريق، ويحرم صومها على من كان بمنى.';
+    return '';
+  }
+  /* ما بقي على رمضان القادم، وعدد الأيام التي يصح صومها قبله */
+  function ramadan(){
+    const now = dayNo(new Date()), h = hijri(now);
+    if(h.m === 9) return null;
+    const y = h.m < 9 ? h.y : h.y + 1, start = monthStart(y, 9);
+    let off = state.fast.days.includes(todayKey()) ? 1 : 0;
+    for(const yy of new Set([h.y, y])) for(const [m,d] of [[10,1],[12,10]]){ const eid = monthStart(yy, m) + d - 1; if(eid >= now && eid < start) off++; }
+    return {days:start - now, free:Math.max(0, start - now - off)};
+  }
+  function fastDid(k){
+    const f = state.fast;
+    if(f.days.includes(k)) return toast('هذا اليوم مسجّل من قبل', false);
+    if(!f.rem) return toast('لا توجد أيام متبقية. زد العدد أولًا إن كان عليك قضاء.', false);
+    f.rem--; f.days = [...f.days, k].sort(); keepFast({t:'did', d:k});
+    const w = dayWarn(k);
+    toast(w ? 'سُجّل. تنبيه: ' + w : 'سُجّل صيام يوم، تقبّل الله', true);
+    commit();
+  }
+  function fastDel(k){
+    const f = state.fast;
+    if(!f.days.includes(k)) return;
+    f.days = f.days.filter(x => x !== k); f.rem = int(f.rem + 1, FMAX); keepFast({t:'del', d:k});
+    toast('حُذف اليوم من السجل', true); commit();
+  }
+  function fastUndo(){
+    const f = state.fast, op = f.undo.pop();
+    if(!op) return;
+    if(op.t === 'did'){ if(f.days.includes(op.d)){ f.days = f.days.filter(x => x !== op.d); f.rem = int(f.rem + 1, FMAX); } }
+    else if(op.t === 'del'){ if(!f.days.includes(op.d)){ f.days = [...f.days, op.d].sort(); f.rem = int(f.rem - 1, FMAX); } }
+    else f.rem = op.prev;
+    toast('تم التراجع', false); commit();
+  }
+  function fastHero(){
+    const rem = state.fast.rem, done = state.fast.days.length;
+    if(!rem && !done) return `<p class="qd-title">ابدأ بتقدير أيام الصيام</p>
+      <p class="qd-end">تحسب لك الحاسبة ما فاتك من أشهر رمضان، أو أدخل العدد بنفسك.</p>
+      <button type="button" class="first" data-qtab="calc">احسب الأيام</button><button type="button" data-qact="manual">أدخل العدد</button>`;
+    if(!rem) return `<p class="qd-title">أتممت ما سجّلته</p><p class="qd-end">تقبّل الله منك. قضيت ${done === 1 ? 'يومًا واحدًا' : daysOf(done)}.</p>`;
+    const r = ramadan();
+    const when = !r ? 'نحن في شهر رمضان بحسب التقويم، والقضاء بعده.'
+      : `بقي على شهر رمضان القادم ${daysText(r.days)}. ` + (rem > r.free ? 'ولا تكفي لإتمام ما عليك كله، فصم ما تستطيع.'
+        : r.free < 7 ? `وتحتاج إلى صيام ${daysOf(rem)} منها لتتمها قبله.`
+        : `ويكفيك صيام ${daysOf(Math.ceil(rem*7/r.free))} في الأسبوع لتتمها قبله.`);
+    const pct = done/(done + rem)*100;
+    return `<p>بقي عليك</p><span class="qd-big">${N(rem)}</span><p>${rem > 2 && rem%100 >= 3 && rem%100 <= 10 ? 'أيام' : rem <= 2 ? 'يوم' : 'يومًا'} من الصيام</p>
+      <p class="qd-end">${when}</p>
+      <div class="qd-today"><div><span>ما قضيته</span><span>${N(done)} من ${N(done + rem)}</span></div>
+      <div class="qd-track" role="progressbar" aria-label="ما قضيته من الصيام" aria-valuemin="0" aria-valuemax="${done + rem}" aria-valuenow="${done}"><i style="width:${pct}%"></i></div></div>`;
+  }
+  function renderFast(){
+    const rem = state.fast.rem, fasted = state.fast.days.includes(todayKey()), warn = dayWarn(todayKey());
+    $('qd-fmain').innerHTML = `<div class="qd-hero">${fastHero()}</div>
+      ${warn ? `<p class="note">${warn}</p>` : ''}
+      ${editing ? `<div class="card tight"><div class="qd-line"><b>الأيام المتبقية</b>
+        <div class="qd-step"><button type="button" data-qfbump="-1" data-qfk="fminus" aria-label="أنقص يومًا" ${rem ? '' : 'disabled'}>−</button>
+        <input type="text" inputmode="numeric" data-qfrem data-qfk="fin" value="${rem ? ar(rem) : '٠'}" aria-label="أيام الصيام المتبقية">
+        <button type="button" data-qfbump="1" data-qfk="fplus" aria-label="أضف يومًا">+</button></div></div></div>` : ''}
+      <div class="qd-actions">
+        ${editing ? '' : `<button type="button" class="btn primary" data-qact="fday" data-qfk="fday" ${rem && !fasted ? '' : 'disabled'}>${fasted ? '✓ سُجّل صيام اليوم' : 'صمتُ اليوم قضاءً'}</button>`}
+        <button type="button" class="btn${editing ? ' primary' : ''}" data-qact="edit" data-qfk="fedit">${editing ? 'تم' : 'تعديل العدد'}</button>
+      </div>
+      <p class="muted">إن صمت يومًا ولم تسجّله في وقته، فأضفه من «السجل».</p>`;
+  }
+  function renderFastLog(){
+    const f = state.fast, t = todayKey();
+    const items = [...f.days].reverse().slice(0,60).map(k => {
+      const dn = dayOf(k);
+      return `<li><span>${WD[gOf(dn).wd]} ${hText(hijri(dn))}<small>${gText(dn)}</small></span><button type="button" class="qd-del" data-qfdel="${k}" aria-label="احذف صيام ${gText(dn)}">✕</button></li>`;
+    }).join('');
+    $('qd-flog').innerHTML = `<div class="card tight"><div class="qd-stats two"><div><b>${N(f.days.length)}</b><span>أيام قضيتها</span></div><div><b>${N(f.rem)}</b><span>متبقية</span></div></div></div>
+      <div class="card"><h3>أضف يومًا صمته</h3><div class="qd-line"><input type="date" id="qd-fdate" value="${t}" max="${t}" aria-label="تاريخ اليوم الذي صمته"><button type="button" class="btn primary" data-qact="fadd" data-qfk="fadd">سجّل</button></div></div>
+      ${items ? `<div class="card"><h3>الأيام</h3><ul class="qd-log">${items}</ul></div>` : '<p class="muted">لا يوجد صيام مسجّل بعد.</p>'}
+      <button type="button" class="btn qd-wide" data-qact="undo" data-qfk="fundo" ${f.undo.length ? '' : 'disabled'}>تراجع عن آخر تغيير</button>`;
+  }
+  function fastSum(){
+    const months = Math.min(100, num('qd-fyears')), per = Math.min(30, num('qd-fper') || 30), extra = Math.min(FMAX, num('qd-fextra'));
+    return int(months*per + extra, FMAX);
+  }
+  let shownFast = '', appliedFast = false;
+  function renderFastCalc(){
+    const sum = fastSum();
+    const html = !sum ? '<p class="muted">أدخل العدد لتظهر النتيجة.</p>'
+      : `<b>النتيجة: ${daysText(sum)}</b><div class="qd-actions">${appliedFast && state.fast.rem ? '<button type="button" class="btn" disabled>✓ اعتُمد هذا العدد</button>' : state.fast.rem
+        ? '<button type="button" class="btn primary" data-qact="freplace">استبدل المتبقي</button><button type="button" class="btn" data-qact="fappend">أضفها إلى المتبقي</button>'
+        : '<button type="button" class="btn primary" data-qact="freplace">اعتمد هذا العدد</button>'}</div>`;
+    if(html !== shownFast){ $('qd-fresult').innerHTML = html; shownFast = html; }
+    const n = Math.min(FMAX, num('qd-fidya')), kg = String(+(n*0.75).toFixed(2)).replace('.', '٫');
+    $('qd-fidyaOut').textContent = n ? `الفدية عن ${daysOf(n)}: نحو ${ar(kg)} كغم من الطعام (كالحنطة أو الخبز)، يُدفع طعامًا لا ثمنًا.` : '';
+  }
+  function applyFast(mode_){
+    const sum = fastSum();
+    if(!sum || (appliedFast && state.fast.rem)) return;
+    appliedFast = true;
+    const next = mode_ === 'add' ? int(state.fast.rem + sum, FMAX) : sum;
+    if(next !== state.fast.rem){ keepFast({t:'set', prev:state.fast.rem}); state.fast.rem = next; commit(); }
+    go('home'); toast('حُدّث العدد', true); window.scrollTo(0,0);
+  }
+
   /* ---------- العرض والأحداث ---------- */
   function render(){
     const el = document.activeElement, fk = el && box.contains(el) && el.dataset.qfk;
-    if(tab === 'home') renderMain();
-    if(tab === 'log') renderLog();
-    if(tab === 'calc') renderCalc();
+    if(mode === 'salah'){
+      if(tab === 'home') renderMain();
+      if(tab === 'log') renderLog();
+      if(tab === 'calc') renderCalc();
+    } else {
+      if(tab === 'home') renderFast();
+      if(tab === 'log') renderFastLog();
+      if(tab === 'calc') renderFastCalc();
+    }
     if(fk){ const again = box.querySelector(`[data-qfk="${CSS.escape(fk)}"]`); if(again) again.focus({preventScroll:true}); }
   }
   function go(t){
     setEditing(false); tab = t;
-    box.querySelectorAll('[data-qpane]').forEach(p => p.hidden = p.dataset.qpane !== t);
+    box.querySelectorAll('[data-qpane]').forEach(p => p.hidden = p.dataset.qpane !== mode + ':' + t);
     box.querySelectorAll('.qd-tabs [data-qtab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.qtab === t));
+    box.querySelectorAll('[data-qmode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.qmode === mode));
+    box.querySelector('.qd-tabs [data-qtab="home"]').textContent = mode === 'salah' ? 'صلواتي' : 'صيامي';
+    const title = mode === 'salah' ? 'وفاء لقضاء الصلوات' : 'وفاء لقضاء الصيام';
+    $('qd-h2').textContent = title;
+    if(typeof TITLES !== 'undefined' && currentView() === 'qada') $('app-title').textContent = title;
+    $('qd-more').hidden = t !== 'home';
     $('qd-confirm').hidden = true; $('qd-ask').hidden = false;
     paintNote(); render();
+  }
+  function setMode(m){
+    if(m === mode) return;
+    setEditing(false);                      /* يُحفظ تعديل القسم السابق قبل الانتقال */
+    mode = m; store.set('qmode', m); clearTimeout(toastTimer); $('qd-toast').hidden = true;
+    go(tab);
   }
   box.addEventListener('click', e => {
     const b = e.target.closest('button');
     if(!b || b.disabled) return;
     const d = b.dataset;
+    if(d.qmode) return setMode(d.qmode);
     if(d.qtab){ go(d.qtab); window.scrollTo(0,0); return; }
     if(d.qdid) return makeUp([d.qdid]);
     if(d.qbump){ const [k,s] = d.qbump.split(':'); state.rem[k] = int(state.rem[k] + Number(s)); commit(); return; }
+    if(d.qfbump){ state.fast.rem = int(state.fast.rem + Number(d.qfbump), FMAX); commit(); return; }
+    if(d.qfdel) return fastDel(d.qfdel);
     if(d.qgoal){ state.goal = Math.min(100, Math.max(1, state.goal + Number(d.qgoal))); commit(); return; }
     switch(d.qact){
       case 'day': makeUp(KEYS); break;
+      case 'fday': fastDid(todayKey()); break;
+      case 'fadd': {
+        const v = $('qd-fdate').value;
+        if(!isDay(v) || v > todayKey()) toast('اختر تاريخًا صحيحًا ليس في المستقبل', false); else fastDid(v);
+        break;
+      }
       case 'edit': setEditing(!editing); render(); break;
-      case 'manual': go('home'); setEditing(true); render(); $('qd-main').querySelector('.qd-list').scrollIntoView({block:'center', behavior:'instant'}); break;
-      case 'undo': undo(); break;
+      case 'manual': go('home'); setEditing(true); render(); $(mode === 'salah' ? 'qd-main' : 'qd-fmain').querySelector('.qd-step').scrollIntoView({block:'center', behavior:'instant'}); break;
+      case 'undo': if(mode === 'salah'){ appliedCalc = false; undo(); } else { appliedFast = false; fastUndo(); } break;
       case 'replace': applyCalc('replace'); window.scrollTo(0,0); break;
       case 'add': applyCalc('add'); window.scrollTo(0,0); break;
+      case 'freplace': applyFast('replace'); break;
+      case 'fappend': applyFast('add'); break;
       case 'copy': {
-        const text = JSON.stringify({...state, undo:[]});
+        const text = JSON.stringify({...state, undo:[], fast:{...state.fast, undo:[]}});
         $('qd-backup').value = text;
         const manual = () => { $('qd-backup').select(); toast('حدّد النص وانسخه يدويًا', false); };
         try{ navigator.clipboard.writeText(text).then(() => toast('نُسخت بياناتك', false), manual); }catch(err){ manual(); }
         break;
       }
       case 'restore': {
-        let s = null; try{ s = sanitize(JSON.parse($('qd-backup').value)); }catch(err){}
+        let raw = null, s = null;
+        try{ raw = JSON.parse($('qd-backup').value); s = sanitize(raw); }catch(err){}
         if(!s){ toast('النص ليس نسخة صحيحة. الصق النسخة كاملة.', false); break; }
-        s.undo = []; state = s; commit(); $('qd-more').open = false; window.scrollTo(0,0); toast('استُعيدت بياناتك', false); break;
+        if(!raw.fast) s.fast = state.fast;   /* نسخة قديمة بلا صيام: يبقى سجل الصيام كما هو */
+        s.undo = []; s.fast.undo = []; state = s; appliedCalc = appliedFast = false; commit(); $('qd-more').open = false; window.scrollTo(0,0); toast('استُعيدت بياناتك', false); break;
       }
       case 'askReset': $('qd-confirm').hidden = false; $('qd-ask').hidden = true; break;
       case 'cancelReset': $('qd-confirm').hidden = true; $('qd-ask').hidden = false; break;
-      case 'reset': state = fresh(); $('qd-confirm').hidden = true; $('qd-ask').hidden = false; $('qd-more').open = false; commit(); window.scrollTo(0,0); toast('مُسحت البيانات', false); break;
+      case 'reset': appliedCalc = appliedFast = false; state = fresh(); $('qd-confirm').hidden = true; $('qd-ask').hidden = false; $('qd-more').open = false; commit(); window.scrollTo(0,0); toast('مُسحت البيانات', false); break;
     }
   });
   box.addEventListener('input', e => {
-    const k = e.target.dataset.qrem;
-    if(!k) return;
-    state.rem[k] = int(digits(e.target.value)); commit(false);
-    box.querySelector('.qd-hero').innerHTML = heroHTML();
-    box.querySelector(`[data-qfk="minus-${k}"]`).disabled = !state.rem[k];
+    const k = e.target.dataset.qrem, fast = e.target.hasAttribute('data-qfrem');
+    if(!k && !fast) return;
+    const pane = $(fast ? 'qd-fmain' : 'qd-main');
+    if(fast) state.fast.rem = int(digits(e.target.value), FMAX); else state.rem[k] = int(digits(e.target.value));
+    commit(false);
+    pane.querySelector('.qd-hero').innerHTML = fast ? fastHero() : heroHTML();
+    pane.querySelector(`[data-qfk="${fast ? 'fminus' : 'minus-' + k}"]`).disabled = !(fast ? state.fast.rem : state.rem[k]);
   });
-  box.addEventListener('focusout', e => { const k = e.target.dataset && e.target.dataset.qrem; if(k) e.target.value = ar(state.rem[k]); });
-  $('qd-calc').addEventListener('input', renderCalc);
-  $('qd-calc').addEventListener('change', renderCalc);
+  box.addEventListener('focusout', e => {
+    const t = e.target;
+    if(t.dataset && t.dataset.qrem) t.value = ar(state.rem[t.dataset.qrem]);
+    else if(t.hasAttribute && t.hasAttribute('data-qfrem')) t.value = ar(state.fast.rem);
+  });
+  const editedCalc = () => { appliedCalc = false; renderCalc(); };
+  $('qd-calc').addEventListener('input', editedCalc);
+  $('qd-calc').addEventListener('change', editedCalc);
   $('qd-calc').addEventListener('submit', e => e.preventDefault());
+  $('qd-fcalc').addEventListener('input', () => { appliedFast = false; renderFastCalc(); });
+  $('qd-fcalc').addEventListener('submit', e => e.preventDefault());
+  $('qd-fidya').addEventListener('input', renderFastCalc);
+  /* روابط تفتح قسمًا بعينه، مثل الرابط في صفحة المواقيت */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-qgomode]');
+    if(a && a.dataset.qgomode !== mode){ mode = a.dataset.qgomode; store.set('qmode', mode); tab = 'home'; }
+  });
 
   /* نافذة أخرى غيّرت البيانات، أو عاد المستخدم بعد يوم */
   const refresh = () => { paintHome(); if(box.classList.contains('on') && !editing) render(); };
