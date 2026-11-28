@@ -257,6 +257,12 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;box-shadow:0 0 
 .pop{width:min(92vw,420px);max-height:92vh;border:1px solid var(--gold);border-radius:16px;background:var(--surface);color:var(--ink);padding:16px}
 .pop::backdrop{background:rgba(0,0,0,.65)}
 .pop h3{margin:0 0 10px}
+.vis-row{display:flex;justify-content:center;margin-top:14px}
+.vis-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.9rem;font-weight:700}
+.vis-btn b{font-weight:800;color:var(--gold);min-width:1ch}
+#vis-big{margin:0;text-align:center;font-size:2.8rem;font-weight:800;line-height:1.4;color:var(--gold)}
+#vis-sub{margin:0 0 10px;text-align:center;color:var(--muted);font-size:.9rem}
+#vis-dlg ul{margin:0 0 14px;padding-inline-start:20px;font-size:.9rem;line-height:1.9}
 .designs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dsg{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:14px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:800}
 .dsg[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
@@ -615,6 +621,17 @@ body:has(:is(#v-duas,#v-qadr).on details[open]) .totop{bottom:calc(78px + env(sa
   <div class="row"><button class="chip" type="button" data-ui="1">عادي</button><button class="chip" type="button" data-ui="1.15">كبير</button><button class="chip" type="button" data-ui="1.3">أكبر</button></div>
   <p style="margin-top:14px"><button class="btn primary" type="button" data-close>تم</button></p>
 </dialog>
+<dialog class="pop" id="vis-dlg" aria-labelledby="vis-title">
+  <h3 id="vis-title">عدد زوار التطبيق</h3>
+  <p id="vis-big" aria-live="polite">…</p>
+  <p id="vis-sub"></p>
+  <ul>
+    <li>يُحتسب كل جهاز (أو متصفح) مرة واحدة مهما تكررت زياراته.</li>
+    <li>العدّ من يوم إضافة العدّاد، لا قبله.</li>
+    <li>لا يرسل التطبيق اسمك ولا بياناتك، بل طلب عدّ فقط إلى خدمة عدّ مجانية خارجية.</li>
+  </ul>
+  <div class="row"><button class="btn primary" type="button" data-close>حسناً</button><button class="btn" type="button" id="vis-refresh">تحديث</button></div>
+</dialog>
 <dialog class="pop" id="share-dlg" aria-labelledby="share-title">
   <h3 id="share-title"></h3>
   <div class="row">
@@ -659,7 +676,7 @@ body:has(:is(#v-duas,#v-qadr).on details[open]) .totop{bottom:calc(78px + env(sa
   </div>
   <p class="muted" id="ics-note" role="status"></p>
 </dialog>
-<footer><div class="wrap">الفوز الأكبر<br>صدقة جارية عن روح المرحومة<br>فوزية أحمد الفردان<br>نسألكم الدعاء<div style="margin-top:12px;font-weight:700">تصميم أحمد الفردان ٢٠٢٦</div></div></footer>
+<footer><div class="wrap">الفوز الأكبر<br>صدقة جارية عن روح المرحومة<br>فوزية أحمد الفردان<br>نسألكم الدعاء<div style="margin-top:12px;font-weight:700">تصميم أحمد الفردان ٢٠٢٦</div><div class="vis-row"><button type="button" class="vis-btn" id="vis-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>عدد الزوار:</span><b>…</b></button></div></div></footer>
 
 <div class="overlay" id="reader" role="dialog" aria-modal="true" aria-labelledby="r-title">
   <div class="sheet">
@@ -2648,6 +2665,66 @@ async function paintOffline(){
     ? '✓ القرآن الكريم كاملًا محفوظ على جهازك، ويُقرأ ويُبحث فيه دون إنترنت.'
     : 'يُنزَّل القرآن كاملًا على جهازك تلقائيًا للقراءة دون إنترنت. أبقِ التطبيق مفتوحًا قليلًا وأنت متصل.';
 }
+
+/* ---------- عدّاد الزوار: كل جهاز يُحتسب مرة واحدة، على الموقع المنشور فقط ---------- */
+(() => {
+  const API = 'https://abacus.jasoncameron.dev', ID = 'alfawz-alakbar-amaf-43252c/visitors';
+  const host = location.hostname;
+  const published = location.protocol === 'https:' && !/^(localhost$|127\.|10\.|192\.168\.|\[)/.test(host)
+    && !/(^|\.)(claude\.ai|claude\.com|claudeusercontent\.com|anthropic\.com)$/i.test(host);
+  let state = 'idle', count = store.get('visitors', null), busy = null, last = 0;
+  const shown = () => count !== null ? ar(String(count).replace(/\B(?=(\d{3})+$)/g, '٬')) : state === 'loading' ? '…' : '—';
+  function paint(){
+    const b = $('vis-btn'), text = shown();
+    b.querySelector('b').textContent = text;
+    b.setAttribute('aria-label', 'عدد الزوار: ' + (text === '—' ? 'غير متاح' : text));
+    $('vis-big').textContent = text;
+    $('vis-sub').textContent = state === 'off' ? 'العدّاد يعمل على رابط الموقع المنشور فقط.'
+      : state === 'loading' ? 'جارٍ جلب العدد…'
+      : state === 'err' ? (count !== null ? 'تعذّر الاتصال الآن، وهذا آخر رقم معروف.' : 'تعذّر الاتصال الآن. حاول مرة أخرى بعد قليل.')
+      : 'عدد الأجهزة التي فتحت التطبيق.';
+  }
+  /* hit يزيد واحدًا ويعيد الرقم، و get يقرؤه فقط */
+  async function call(kind){
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 8000);
+    try{
+      const r = await fetch(`${API}/${kind}/${ID}`, {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', signal:stop.signal});
+      if(r.status === 404) return {missing:true};
+      if(!r.ok) return null;
+      const v = Number((await r.json()).value);
+      return Number.isFinite(v) && v >= 0 ? {value:Math.floor(v)} : null;
+    }catch(e){ return null; }
+    finally{ clearTimeout(timer); }
+  }
+  async function load(){
+    const isNew = !store.get('visit-counted', false);
+    /* العلامة تُسجَّل قبل الطلب كي لا يُحتسب الجهاز مرتين من نافذتين، وتُزال إن فشل */
+    if(isNew) store.set('visit-counted', true);
+    const countIt = isNew && store.get('visit-counted', false);      /* لا عدّ إن كان الحفظ ممنوعًا في المتصفح */
+    let r = await call(countIt ? 'hit' : 'get');
+    if(r && r.missing && !countIt) r = await call('hit');
+    const ok = !!r && r.value !== undefined;
+    if(countIt && !ok) store.set('visit-counted', false);
+    last = Date.now();
+    if(ok){ count = r.value; state = 'ok'; store.set('visitors', count); }
+    else state = 'err';
+    paint();
+  }
+  function update(){
+    if(!published){ state = 'off'; paint(); return; }
+    if(busy) return;
+    if(state !== 'ok'){ state = 'loading'; paint(); }
+    busy = load().finally(() => { busy = null; });
+  }
+  const soft = () => { if(published && !document.hidden && navigator.onLine !== false && Date.now() - last > 15000) update(); };
+  $('vis-btn').onclick = () => { $('vis-dlg').showModal(); update(); };
+  $('vis-refresh').onclick = update;
+  document.addEventListener('visibilitychange', soft);
+  window.addEventListener('online', update);
+  if(published) setInterval(soft, 60000);
+  paint();
+  setTimeout(update, 900);
+})();
 /* ============ البحث في كل الموقع ============ */
 {
   const dlg = $('gs-dlg'), inp = $('gs-q'), out = $('gs-res');
