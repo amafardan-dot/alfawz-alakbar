@@ -1,6 +1,6 @@
 /* يعمل البرنامج دون إنترنت. يتغير اسم النسخة مع كل تحديث للملفات. */
-const V = 'hadi-f205fa3990';
-const CORE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+const V = 'hadi-6d7c44fe80';
+const CORE = ["./", "index.html", "classic.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 const TEXTS = [];
 const EXTRA = ['api.alquran.cloud','fonts.googleapis.com','fonts.gstatic.com'];   /* تُحفظ بعد أول قراءة */
 /* القرآن كاملًا يُنزَّل تلقائيًا دون انتظار فتح السور، مع نص البحث وخط المصحف */
