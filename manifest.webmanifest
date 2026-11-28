@@ -1,0 +1,33 @@
+{
+ "id": "./",
+ "name": "الفوز الأكبر",
+ "short_name": "الفوز الأكبر",
+ "description": "المناسبات الشيعية ومواقيت الصلاة والأدعية والقرآن الكريم",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0a3b33",
+ "theme_color": "#0a3b33",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
