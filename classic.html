@@ -287,9 +287,9 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;box-shadow:0 0 
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* ---------- قضاء الصلاة ---------- */
-:root{--qf:#4f5fa8;--qd:#17709e;--qa:#8f5e09;--qm:#ab423d;--qi:#2a3563;--qw:#684585;--qon:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--qf:#b0a4f4;--qd:#6fc0ea;--qa:#e5b45a;--qm:#f29188;--qi:#b9c2e0;--qw:#cfa6e8;--qon:#0e1526}}
-:root[data-theme="dark"]{--qf:#b0a4f4;--qd:#6fc0ea;--qa:#e5b45a;--qm:#f29188;--qi:#b9c2e0;--qw:#cfa6e8;--qon:#0e1526}
+:root{--qf:#4f5fa8;--qd:#17709e;--qa:#8f5e09;--qm:#ab423d;--qi:#2a3563;--qon:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--qf:#b0a4f4;--qd:#6fc0ea;--qa:#e5b45a;--qm:#f29188;--qi:#b9c2e0;--qon:#0e1526}}
+:root[data-theme="dark"]{--qf:#b0a4f4;--qd:#6fc0ea;--qa:#e5b45a;--qm:#f29188;--qi:#b9c2e0;--qon:#0e1526}
 .qd-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .qd-tabs button{min-width:0;min-height:44px;padding:2px;border:0;border-radius:12px;background:none;color:var(--muted);font-weight:800;font-size:.9rem;line-height:1.35}
 .qd-tabs button[aria-pressed="true"]{background:var(--primary);color:#fff}
@@ -591,7 +591,6 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
     <details id="qd-more">
       <summary>إعدادات القضاء والنسخة الاحتياطية</summary>
       <div class="body">
-        <div class="qd-chips"><label><input type="checkbox" id="qd-witr"><span>أظهر الشفع والوتر (قضاؤهما مستحب)</span></label></div>
         <p class="muted">تُحفظ بياناتك على هذا الجهاز فقط، فخذ نسخة احتياطية بين حين وآخر: انسخ النص واحفظه عندك. ولاستعادة نسخة الصقها هنا ثم اضغط «استعد».</p>
         <textarea id="qd-backup" rows="3" dir="ltr" aria-label="نص النسخة الاحتياطية"></textarea>
         <div class="qd-actions"><button type="button" class="btn" data-qact="copy">انسخ بياناتي</button><button type="button" class="btn" data-qact="restore">استعد</button></div>
@@ -633,7 +632,6 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
       <fieldset class="qd-set">
         <legend>أي الصلوات كانت تفوتك؟</legend>
         <div class="qd-chips" id="qd-which"></div>
-        <div class="qd-chips"><label><input type="checkbox" id="qd-calcWitr"><span>احسب الشفع والوتر أيضًا (مستحب)</span></label></div>
       </fieldset>
       <fieldset class="qd-set">
         <legend><label for="qd-pct">كم كان يفوتك منها؟ <output id="qd-pctOut"></output></label></legend>
@@ -684,7 +682,7 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
       <p>ما فاتك تمامًا تقضيه تمامًا ولو كنت مسافرًا، وما فاتك قصرًا تقضيه قصرًا ولو كنت في بلدك.</p>
       <p>ومن كان في أول الوقت حاضرًا وفي آخره مسافرًا، أو العكس، قضى بحسب حاله في آخر الوقت.</p></div></details>
     <details><summary>النوافل، وما على الولد الأكبر</summary><div class="body"><ul>
-      <li>يستحب قضاء النوافل الرواتب، ومنها الشفع والوتر.</li>
+      <li>يستحب قضاء النوافل الرواتب.</li>
       <li>الأحوط وجوبًا أن يقضي الولد الأكبر ما فات أباه لعذر ولم يقضه، بشروط مذكورة في الرسالة العملية، وله أن يستأجر من يقضيه.</li></ul></div></details>
     <p class="muted">ملخّص ميسَّر من «المسائل المنتخبة» و«منهاج الصالحين» لسماحة السيد السيستاني (دام ظله)، وليس نص الفتوى. وقد تختلف الأحكام بين المراجع، فارجع إلى مرجع تقليدك.</p>
   </div>
@@ -3131,8 +3129,7 @@ const renderQada = (() => {
     {k:'d', name:'الظهر', r:'٤ ركعات'},
     {k:'a', name:'العصر', r:'٤ ركعات'},
     {k:'m', name:'المغرب', r:'٣ ركعات'},
-    {k:'i', name:'العشاء', r:'٤ ركعات'},
-    {k:'w', name:'الشفع والوتر', r:'ركعتان وركعة · مستحب'}
+    {k:'i', name:'العشاء', r:'٤ ركعات'}
   ];
   const KEYS = PRAYERS.map(p => p.k), MAX = 200000, KEY = 'hadi.qada';
   const box = $('v-qada');
@@ -3140,7 +3137,7 @@ const renderQada = (() => {
 
   /* ---------- البيانات ---------- */
   const zeros = () => Object.fromEntries(KEYS.map(k => [k,0]));
-  const fresh = () => ({v:1, sid:Math.random().toString(36).slice(2), updated:0, rem:zeros(), done:zeros(), witr:false, goal:5, days:{}, undo:[]});
+  const fresh = () => ({v:1, sid:Math.random().toString(36).slice(2), updated:0, rem:zeros(), done:zeros(), goal:5, days:{}, undo:[]});
   const int = (x, max = MAX) => Math.min(max, Math.max(0, Math.floor(Number(x)) || 0));
   const counts = o => Object.fromEntries(KEYS.map(k => [k, int(o && o[k])]));
   function sanitize(o){
@@ -3149,7 +3146,7 @@ const renderQada = (() => {
     s.sid = String(o.sid || s.sid).slice(0,40);
     s.updated = Number(o.updated) || 0;
     s.rem = counts(o.rem); s.done = counts(o.done);
-    s.witr = !!o.witr; s.goal = int(o.goal,100) || 5;
+    s.goal = int(o.goal,100) || 5;
     for(const [d,n] of Object.entries(o.days || {})) if(/^\d{4}-\d{2}-\d{2}$/.test(d) && int(n)) s.days[d] = int(n);
     s.undo = (Array.isArray(o.undo) ? o.undo : []).slice(-20).map(u => {
       if(u && u.t === 'q' && Array.isArray(u.p)) return {t:'q', p:u.p.filter(k => KEYS.includes(k)), d:String(u.d)};
@@ -3171,8 +3168,7 @@ const renderQada = (() => {
   }
 
   /* ---------- أدوات ---------- */
-  const active = () => PRAYERS.filter(p => p.k !== 'w' || state.witr);
-  const total = o => active().reduce((s,p) => s + o[p.k], 0);
+  const total = o => KEYS.reduce((s,k) => s + o[k], 0);
   const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
   const addDays = n => { const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+n); return d; };
   const todayKey = () => iso(new Date());
@@ -3263,7 +3259,7 @@ const renderQada = (() => {
       <div class="qd-track" role="progressbar" aria-label="ورد اليوم" aria-valuemin="0" aria-valuemax="${state.goal}" aria-valuenow="${Math.min(doneToday,state.goal)}"><i style="width:${pct}%"></i></div></div>` : '');
   }
   function renderMain(){
-    const rows = active().map(p => {
+    const rows = PRAYERS.map(p => {
       const k = p.k;
       const control = editing
         ? `<div class="qd-step"><button type="button" data-qbump="${k}:-1" data-qfk="minus-${k}" aria-label="أنقص ${p.name}" ${state.rem[k] ? '' : 'disabled'}>−</button>
@@ -3274,7 +3270,7 @@ const renderQada = (() => {
       return `<li class="qd-row" style="--c:var(--q${k})">${arch(p)}
         <div class="qd-name"><b>${p.name}</b><small>${editing ? p.r : 'قضيت ' + N(state.done[k])}</small></div>${control}</li>`;
     }).join('');
-    const some = active().some(p => state.rem[p.k] > 0);
+    const some = KEYS.some(k => state.rem[k] > 0);
     $('qd-main').innerHTML = `<div class="qd-hero">${heroHTML()}</div>
       <ul class="qd-list">${rows}</ul>
       <div class="qd-actions">
@@ -3287,7 +3283,6 @@ const renderQada = (() => {
         <output>${N(state.goal)}</output>
         <button type="button" data-qgoal="1" data-qfk="g+" aria-label="زد الورد" ${state.goal < 100 ? '' : 'disabled'}>+</button></div></div>
         <p class="muted" style="margin:8px 0 0">مثال: ٥ تعني صلاة قضاء مع كل فريضة.</p></div>`;
-    $('qd-witr').checked = state.witr;
   }
 
   /* ---------- السجل ---------- */
@@ -3311,7 +3306,7 @@ const renderQada = (() => {
 
   /* ---------- الحاسبة ---------- */
   const radio = name => box.querySelector(`input[name="${name}"]:checked`).value;
-  $('qd-which').innerHTML = PRAYERS.slice(0,5).map(p => `<label><input type="checkbox" value="${p.k}" checked><span>${p.name}</span></label>`).join('');
+  $('qd-which').innerHTML = PRAYERS.map(p => `<label><input type="checkbox" value="${p.k}" checked><span>${p.name}</span></label>`).join('');
   function compute(){
     let span = 0, error = '';
     if(radio('qd-mode') === 'duration'){
@@ -3329,7 +3324,6 @@ const renderQada = (() => {
     if(radio('qd-sex') === 'w') excluded = Math.min(span, Math.round(span/29.53*Math.min(10, num('qd-hayd'))) + num('qd-nifas'));
     const each = Math.ceil((span - excluded)*Number($('qd-pct').value)/100);
     const chosen = [...$('qd-which').querySelectorAll('input:checked')].map(i => i.value);
-    if($('qd-calcWitr').checked) chosen.push('w');
     const add = zeros(); chosen.forEach(k => add[k] = int(each));
     return {span, excluded, add, sum:chosen.reduce((s,k) => s + add[k], 0), chosen, error};
   }
@@ -3355,7 +3349,6 @@ const renderQada = (() => {
     if(!r.sum) return;
     const next = {};
     KEYS.forEach(k => next[k] = mode === 'add' ? int(state.rem[k] + r.add[k]) : r.add[k]);
-    if($('qd-calcWitr').checked) state.witr = true;
     setRem(next); go('home'); toast('حُدّثت الأعداد', true);
   }
 
@@ -3371,7 +3364,6 @@ const renderQada = (() => {
     setEditing(false); tab = t;
     box.querySelectorAll('[data-qpane]').forEach(p => p.hidden = p.dataset.qpane !== t);
     box.querySelectorAll('.qd-tabs [data-qtab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.qtab === t));
-    if(t === 'calc') $('qd-calcWitr').checked = state.witr;
     $('qd-confirm').hidden = true; $('qd-ask').hidden = false;
     paintNote(); render();
   }
@@ -3384,7 +3376,7 @@ const renderQada = (() => {
     if(d.qbump){ const [k,s] = d.qbump.split(':'); state.rem[k] = int(state.rem[k] + Number(s)); commit(); return; }
     if(d.qgoal){ state.goal = Math.min(100, Math.max(1, state.goal + Number(d.qgoal))); commit(); return; }
     switch(d.qact){
-      case 'day': makeUp(active().map(p => p.k)); break;
+      case 'day': makeUp(KEYS); break;
       case 'edit': setEditing(!editing); render(); break;
       case 'manual': go('home'); setEditing(true); render(); $('qd-main').querySelector('.qd-list').scrollIntoView({block:'center', behavior:'instant'}); break;
       case 'undo': undo(); break;
@@ -3415,7 +3407,6 @@ const renderQada = (() => {
     box.querySelector(`[data-qfk="minus-${k}"]`).disabled = !state.rem[k];
   });
   box.addEventListener('focusout', e => { const k = e.target.dataset && e.target.dataset.qrem; if(k) e.target.value = ar(state.rem[k]); });
-  box.addEventListener('change', e => { if(e.target.id === 'qd-witr'){ state.witr = e.target.checked; commit(); } });
   $('qd-calc').addEventListener('input', renderCalc);
   $('qd-calc').addEventListener('change', renderCalc);
   $('qd-calc').addEventListener('submit', e => e.preventDefault());
