@@ -390,6 +390,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;box-shadow:0 0 
       <label class="field">المدينة<select id="p-city"></select></label>
       <label class="field">طريقة الحساب
         <select id="p-method">
+          <option value="hadi">تقويم الهادي (البحرين)</option>
           <option value="jafari">الجعفرية (معهد لواء — قم)</option>
           <option value="tehran">جامعة طهران</option>
         </select>
@@ -409,7 +410,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;box-shadow:0 0 
     <p class="muted">الرقم الأول يوم الشهر الهجري، وتحته التاريخ الميلادي. الفجر والشروق صباحًا، والمغرب مساءً.</p>
     <div class="tablewrap"><table id="p-table"></table></div>
   </div>
-  <div class="note">المواقيت محسوبة فلكيًا وقد تختلف دقائق عن التقويم المعتمد في بلدك (مثل تقويم الأوقاف الجعفرية). يُنصح بالاحتياط، خصوصًا في الفجر والإمساك.</div>
+  <div class="note" id="p-note">المواقيت محسوبة فلكيًا وقد تختلف دقائق عن التقويم المعتمد في بلدك (مثل تقويم الأوقاف الجعفرية). يُنصح بالاحتياط، خصوصًا في الفجر والإمساك.</div>
 </section>
 
 <section class="view" id="v-duas">
@@ -752,7 +753,7 @@ const CITIES = [
  ['sydney','سيدني',-33.8688,151.2093,'Australia/Sydney']
 ];
 let cityId = store.get('city', 'manama');
-let method = store.get('method', 'jafari');
+let method = store.get('method', 'hadi');
 let custom = store.get('custom', {lat:26.2235, lng:50.5876});
 const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Bahrain';
 function city(){
@@ -785,9 +786,12 @@ function sunPos(jd){
   let eqt = q/15 - RA; eqt = fix(eqt + 12, 24) - 12;
   return {decl: Math.asin(sin(e)*sin(L))/R, eqt};
 }
-const METHODS = { jafari:{fajr:16, maghrib:4, isha:14}, tehran:{fajr:17.7, maghrib:4.5, isha:14} };
+/* hadi: ضُبطت لتوافق تقويم الهادي للبحرين (add بالدقائق) */
+const METHODS = { hadi:{fajr:18, maghrib:4.5, isha:14, add:{dhuhr:1, maghrib:-2}}, jafari:{fajr:16, maghrib:4, isha:14}, tehran:{fajr:17.7, maghrib:4.5, isha:14} };
+const inBahrain = c => c.lat > 25.5 && c.lat < 26.4 && c.lng > 50.35 && c.lng < 50.85;
+const methodFor = (c, m) => METHODS[m] && (m !== 'hadi' || inBahrain(c)) ? m : 'jafari';   /* تقويم الهادي للبحرين فقط */
 function prayerTimes(dn, c, meth){
-  const a = METHODS[meth] || METHODS.jafari;
+  const a = METHODS[methodFor(c, meth)];
   const jd = dn + 2440587.5 - c.lng/360;
   const noon = t => fix(12 - sunPos(jd+t).eqt, 24);
   const angleTime = (angle, t, before) => {
@@ -807,6 +811,7 @@ function prayerTimes(dn, c, meth){
   };
   const shift = tzOffset(c.tz, dn) - c.lng/15;
   for(const k in r) r[k] += shift;
+  for(const k in a.add) r[k] += a.add[k]/60;
   const night = fix(r.sunrise - r.sunset, 24);
   /* خطوط العرض العالية: نسبة من الليل بحسب زاوية الشمس */
   const limit = k => night * a[k] / 60;
@@ -1740,7 +1745,10 @@ function renderEvents(){
 
 function renderPrayer(){
   const c = city(), np = nextPrayer(), off = tzOffset(c.tz, today);
-  $('p-city').value = cityId; $('p-method').value = method;
+  const used = methodFor(c, method);
+  $('p-city').value = cityId; $('p-method').value = used;
+  $('p-method').querySelector('[value=hadi]').disabled = !inBahrain(c);
+  $('p-note').textContent = used === 'hadi' ? 'الفجر والظهر والمغرب مضبوطة على «تقويم الهادي» للبحرين، وقد تختلف عنه بنحو دقيقة. الشروق محسوب فلكيًا. يُنصح بالاحتياط، خصوصًا في الفجر والإمساك.' : 'المواقيت محسوبة فلكيًا وقد تختلف دقائق عن التقويم المعتمد في بلدك (مثل تقويم الأوقاف الجعفرية). يُنصح بالاحتياط، خصوصًا في الفجر والإمساك.';
   $('p-custom').hidden = cityId !== 'custom';
   $('p-lat').value = custom.lat; $('p-lng').value = custom.lng;
   const am = Math.round(Math.abs(off)*60);
