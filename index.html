@@ -1646,10 +1646,9 @@ async function openSura(n){
   if(n === 'kursi'){ wanted = 0; openReader('آية الكرسي — البقرة ٢٥٥', `<div class="ayat">${KURSI}</div>`); return; }
   const s = SURAS[n-1], title = `سورة ${s.name}`;
   const head = (n === 1 || n === 9) ? '' : `<div class="basmala">${BASMALA}</div>`;
-  const link = `<p style="text-align:center"><a href="https://quran.com/${n}" target="_blank" rel="noopener">اقرأ واستمع على Quran.com ←</a></p>`;
   wanted = n;
-  if(LOCAL[n]){ openReader(title, head + `<div class="ayat">${verses(LOCAL[n])}</div>` + link); return; }
-  openReader(title, '<p style="text-align:center">جارٍ تحميل السورة…</p>' + link);
+  if(LOCAL[n]){ openReader(title, head + `<div class="ayat">${verses(LOCAL[n])}</div>`); return; }
+  openReader(title, '<p style="text-align:center">جارٍ تحميل السورة…</p>');
   try{
     const res = await fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`);
     if(!res.ok) throw new Error(res.status);
@@ -1659,9 +1658,9 @@ async function openSura(n){
       const w = list[0].split(' ');
       if(w.length > 4 && w[0].replace(/[^ء-ي]/g,'') === 'بسم') list[0] = w.slice(4).join(' ');
     }
-    if(wanted === n) $('r-body').innerHTML = head + `<div class="ayat uthmani">${verses(list.map(escapeHtml))}</div>` + link;
+    if(wanted === n) $('r-body').innerHTML = head + `<div class="ayat uthmani">${verses(list.map(escapeHtml))}</div>`;
   }catch(e){
-    if(wanted === n) $('r-body').innerHTML = `<p style="text-align:center">لا يمكن تحميل نص السورة داخل هذه الصفحة هنا. افتحها من الرابط:</p>` + link;
+    if(wanted === n) $('r-body').innerHTML = '<p style="text-align:center">تعذر تحميل نص السورة. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.</p>';
   }
 }
 const escapeHtml = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2190,7 +2189,7 @@ function shareRef(ref){
   if(kind === 'book' && TYPED[id]) return openShare(x.title, TYPED[id].join('\n\n'));
   if(kind === 'book') return openShare(x.title, `${x.sub}\nمفاتيح الجنان، ص ${ar(findBook(id)[3])}`);
   if(id === 'kursi') return openShare(x.title, KURSI);
-  openShare(x.title, LOCAL[+id] ? LOCAL[+id].map((v,i) => `${v} ﴿${ar(i+1)}﴾`).join(' ') : `https://quran.com/${id}`);
+  openShare(x.title, LOCAL[+id] ? LOCAL[+id].map((v,i) => `${v} ﴿${ar(i+1)}﴾`).join(' ') : '');
 }
 $('share-native').onclick = () => navigator.share(shareData).then(() => $('share-dlg').close()).catch(e => {
   if(e.name !== 'AbortError') $('share-note').textContent = 'المشاركة المباشرة غير متاحة هنا. استعمل واتساب أو النسخ.';
