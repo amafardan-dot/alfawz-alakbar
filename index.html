@@ -2022,11 +2022,12 @@ if(standalone && navigator.geolocation){
   const keepOffline = () => navigator.serviceWorker && navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('cache-all'));
   if(hosted && 'serviceWorker' in navigator)
     {
-    /* سور تُحفظ تلقائيًا لتُقرأ دون إنترنت (قائمتها في sw.js) */
+    /* القرآن كاملًا يُحفظ تلقائيًا ليُقرأ دون إنترنت (انظر sw.js) */
     const keepQuran = () => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('cache-quran'));
     navigator.serviceWorker.addEventListener('message', e => { if(e.data === 'quran-cached') paintOffline(); });
-    navigator.serviceWorker.register('sw.js').then(() => { if(isApp) keepOffline(); keepQuran(); }).catch(() => {});
+    navigator.serviceWorker.register('sw.js').then(() => { if(isApp){ keepOffline(); navigator.storage && navigator.storage.persist && navigator.storage.persist(); } keepQuran(); }).catch(() => {});
     window.addEventListener('online', keepQuran);
+    navigator.serviceWorker.addEventListener('controllerchange', keepQuran);   /* نسخة جديدة من البرنامج */
   }
   btn.hidden = !hosted || isApp;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEvent = e; btn.hidden = !hosted || isApp; });
@@ -2451,11 +2452,14 @@ $('ics-all').onclick = () => {
 async function paintOffline(){
   const el = $('q-off');
   if(window.self !== window.top || !/^https?:$/.test(location.protocol) || !window.caches || !('serviceWorker' in navigator)) return;
-  const have = await Promise.all([36,55,56,67,29,30,44].map(n => caches.match(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`, {ignoreVary:true}).catch(() => null)));
+  const have = new Set((await (await caches.open('hadi-extra')).keys()).map(r => r.url));
+  const api = 'https://api.alquran.cloud/v1/';
+  let n = 0;
+  for(let i = 1; i <= 114; i++) if(have.has(`${api}surah/${i}/quran-uthmani`)) n++;
   el.hidden = false;
-  el.textContent = have.every(Boolean)
-    ? '✓ سور يس والرحمن والواقعة والملك والعنكبوت والروم والدخان محفوظة على جهازك، وتُقرأ دون إنترنت.'
-    : 'تُحفظ سور يس والرحمن والواقعة والملك على جهازك تلقائيًا عند اتصالك بالإنترنت.';
+  el.textContent = n === 114 && have.has(api + 'quran/quran-simple-clean')
+    ? '✓ القرآن الكريم كاملًا محفوظ على جهازك، ويُقرأ ويُبحث فيه دون إنترنت.'
+    : 'يُنزَّل القرآن كاملًا على جهازك تلقائيًا للقراءة دون إنترنت. أبقِ التطبيق مفتوحًا قليلًا وأنت متصل.';
 }
 /* ============ البحث في كل الموقع ============ */
 {

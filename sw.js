@@ -1,17 +1,20 @@
 /* يعمل البرنامج دون إنترنت. يتغير اسم النسخة مع كل تحديث للملفات. */
-const V = 'hadi-4e476737a9';
+const V = 'hadi-f205fa3990';
 const CORE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 const TEXTS = [];
 const EXTRA = ['api.alquran.cloud','fonts.googleapis.com','fonts.gstatic.com'];   /* تُحفظ بعد أول قراءة */
-/* تُحفظ تلقائيًا دون انتظار فتحها: يس، الرحمن، الواقعة، الملك، وسور ليلة القدر، وخط المصحف */
-const QURAN = [36,55,56,67,29,30,44].map(n => 'https://api.alquran.cloud/v1/surah/' + n + '/quran-uthmani');
+/* القرآن كاملًا يُنزَّل تلقائيًا دون انتظار فتح السور، مع نص البحث وخط المصحف */
+const API = 'https://api.alquran.cloud/v1/';
+const SURA = n => API + 'surah/' + n + '/quran-uthmani';
+const ALL = API + 'quran/quran-uthmani';
+const FIND = API + 'quran/quran-simple-clean';
 const FONT = 'https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap';
 
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hadi-') && k !== V && k !== 'hadi-extra').map(k => caches.delete(k))))
     .then(() => self.clients.claim())));
-async function keepQuran(){
+async function saveQuran(){
   const c = await caches.open('hadi-extra');
   const keep = async u => {
     let hit = await c.match(u, {ignoreVary:true});
@@ -19,12 +22,23 @@ async function keepQuran(){
     const res = await fetch(u).catch(() => null);
     if(res && res.ok){ await c.put(u, res.clone()); return res; }
   };
-  for(const u of QURAN) await keep(u);
+  const have = new Set((await c.keys()).map(r => r.url));
+  if(Array.from({length:114}, (_,i) => SURA(i+1)).some(u => !have.has(u))){
+    /* طلب واحد للمصحف كله، ثم يُقسم إلى السور بالشكل الذي تقرؤه الصفحة */
+    const res = await fetch(ALL).catch(() => null);
+    const data = res && res.ok ? await res.json().catch(() => null) : null;
+    const list = data && data.data && data.data.surahs;
+    if(list && list.length === 114 && list.reduce((t,s) => t + s.ayahs.length, 0) === 6236)
+      for(const s of list) await c.put(SURA(s.number), new Response(JSON.stringify({data:{ayahs:s.ayahs.map(a => ({text:a.text}))}}), {headers:{'Content-Type':'application/json'}}));
+  }
+  await keep(FIND);
   const css = await keep(FONT);
   if(css) for(const m of (await css.clone().text()).matchAll(/url\((https:[^)]+)\)/g)) await keep(m[1]);
 }
+let saving = null;
+const keepQuran = () => saving || (saving = saveQuran().finally(() => { saving = null; }));
 self.addEventListener('message', e => {
-  if(e.data === 'cache-quran') return e.waitUntil(keepQuran().then(() => e.source && e.source.postMessage('quran-cached')));
+  if(e.data === 'cache-quran') return e.waitUntil(keepQuran().catch(() => {}).then(() => e.source && e.source.postMessage('quran-cached')));
   if(e.data !== 'cache-all') return;
   e.waitUntil(caches.open(V).then(async c => { for(const u of TEXTS) if(!await c.match(u)) await c.add(u).catch(() => {}); }));
 });
