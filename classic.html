@@ -286,6 +286,91 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;box-shadow:0 0 
 .mini{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);vertical-align:middle}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---------- قضاء الصلاة ---------- */
+:root{--qf:#4f5fa8;--qd:#17709e;--qa:#8f5e09;--qm:#ab423d;--qi:#2a3563;--qw:#684585;--qon:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--qf:#b0a4f4;--qd:#6fc0ea;--qa:#e5b45a;--qm:#f29188;--qi:#b9c2e0;--qw:#cfa6e8;--qon:#0e1526}}
+:root[data-theme="dark"]{--qf:#b0a4f4;--qd:#6fc0ea;--qa:#e5b45a;--qm:#f29188;--qi:#b9c2e0;--qw:#cfa6e8;--qon:#0e1526}
+.qd-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.qd-tabs button{min-width:0;min-height:44px;padding:2px;border:0;border-radius:12px;background:none;color:var(--muted);font-weight:800;font-size:.9rem;line-height:1.35}
+.qd-tabs button[aria-pressed="true"]{background:var(--primary);color:#fff}
+.qd-hero{margin-bottom:12px;padding:14px;border-radius:26px 26px 14px 14px;border:1px solid rgba(201,162,74,.55);background:var(--head,#0e4a40);color:#fff;text-align:center}
+.qd-hero p{margin:0}
+.qd-title{font-size:1.1rem;font-weight:800}
+.qd-big{display:block;font-size:2.9rem;font-weight:800;line-height:1.35;color:#f0d58c}
+.qd-end{font-size:.84rem;line-height:1.8;color:#cfe3db}
+.qd-today{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2);text-align:start}
+.qd-today>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:.84rem}
+.qd-track{height:10px;margin-top:6px;overflow:hidden;border-radius:5px;background:rgba(255,255,255,.18)}
+.qd-track i{display:block;height:100%;background:#f0d58c;transition:width .35s}
+.qd-hero button{min-height:44px;margin:10px 4px 0;padding:4px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.45);background:none;color:#fff;font-weight:800}
+.qd-hero button.first{background:#f0d58c;border-color:#f0d58c;color:#0b3b32}
+.qd-list{list-style:none;margin:0 0 12px;padding:0;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.qd-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.qd-row:last-child{border-bottom:0}
+.qd-row svg{flex:none;width:34px;height:46px}
+.qd-row svg .bg{fill:var(--c);opacity:.14}
+.qd-row svg .on{fill:var(--c)}
+.qd-row svg .ln{fill:none;stroke:var(--c);stroke-width:2}
+.qd-name{flex:1;min-width:0}
+.qd-name b{display:block;font-size:1.02rem;line-height:1.45}
+.qd-name small{display:block;font-size:.74rem;line-height:1.5;color:var(--muted)}
+.qd-count{flex:none;min-width:3.1rem;text-align:center;line-height:1.35}
+.qd-count b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.qd-count small{font-size:.68rem;color:var(--muted)}
+.qd-did{flex:none;min-width:4.3rem;min-height:44px;padding:2px 6px;border:0;border-radius:12px;background:var(--c);color:var(--qon);font-weight:800}
+#v-qada button:disabled{opacity:.38;cursor:default}
+.qd-step{flex:none;display:flex;align-items:center;gap:4px}
+.qd-step button{width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface2);font-size:1.3rem;line-height:1}
+.qd-step input[type=text]{width:4.2rem;min-height:44px;padding:4px;text-align:center}
+.qd-step output{min-width:2.2rem;text-align:center;font-weight:800}
+.qd-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.qd-actions .btn{flex:1 1 auto;min-height:46px}
+.qd-wide{width:100%;min-height:46px}
+.qd-line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qd-set{min-width:0;margin:0 0 14px;padding:0;border:0}
+.qd-set legend{padding:0;font-weight:800}
+.qd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.qd-chips label{position:relative}
+.qd-chips input{position:absolute;opacity:0;pointer-events:none}
+.qd-chips span{display:flex;align-items:center;min-height:44px;padding:2px 14px;border:1px solid var(--line);border-radius:22px;background:var(--surface2);font-size:.9rem;font-weight:700;line-height:1.5;cursor:pointer}
+.qd-chips input:checked+span{background:var(--primary);border-color:var(--primary);color:#fff}
+.qd-chips input:checked+span::before{content:"✓";margin-inline-end:6px}
+.qd-chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.qd-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}
+.qd-fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qd-fields label{min-width:0;font-size:.8rem;color:var(--muted)}
+.qd-fields input{display:block;width:100%;min-width:0;min-height:44px;margin-top:2px}
+@media (max-width:400px){.qd-fields.two{grid-template-columns:1fr}}
+#qd-pct{width:100%;min-height:40px;accent-color:var(--primary)}
+.qd-result{padding-top:10px;border-top:2px solid var(--line)}
+.qd-result dl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:6px 0 10px}
+.qd-result dd{margin:0;font-weight:800}
+.qd-result .qd-actions{margin:0}
+.qd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;line-height:1.5}
+.qd-stats b{display:block;font-size:1.4rem}
+.qd-stats span{font-size:.74rem;color:var(--muted)}
+.qd-chart{display:flex;align-items:flex-end;gap:3px;height:150px}
+.qd-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.62rem;line-height:16px;color:var(--muted)}
+.qd-col i{flex:none;display:block;width:100%;border-radius:4px 4px 0 0;background:var(--qd)}
+.qd-col i.met{background:var(--gold)}
+.qd-log{list-style:none;margin:0 0 12px;padding:0}
+.qd-log li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.qd-quote{margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);border-inline-start:4px solid var(--gold);background:var(--surface);text-align:center;font-size:1.15rem;line-height:2.1}
+.qd-quote small{display:block;font-size:.8rem;color:var(--muted)}
+#v-qada details p,#v-qada details ul{margin:0 0 10px}
+#v-qada details ul{padding-inline-start:20px}
+#v-qada textarea{display:block;width:100%;margin-bottom:8px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font:inherit;font-size:.8rem}
+.qd-toast{position:fixed;z-index:27;left:12px;right:12px;bottom:18px;max-width:520px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;padding:2px 14px;border-radius:14px;border:1px solid var(--gold);background:var(--ink);color:var(--surface);font-weight:700;font-size:.9rem}
+.qd-toast button{flex:none;min-height:44px;border:0;background:none;color:inherit;font-weight:800;text-decoration:underline}
+@media (max-width:719px){.qd-toast{bottom:calc(76px + env(safe-area-inset-bottom))}}
+main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.qd-link i{flex:none;display:grid;place-items:center;width:46px;height:50px;border-radius:23px 23px 12px 12px;background:var(--tint,var(--surface2));color:var(--accent,var(--gold))}
+.qd-link span{flex:1;min-width:0;line-height:1.55}
+.qd-link b{display:block}
+.qd-link small{display:block;color:var(--muted)}
+#more-dlg .links a[href="#qada"]{grid-column:1/-1}
+@media (max-width:380px){.qd-row{gap:6px;padding-inline:8px}.qd-row svg{width:24px;height:34px}.qd-count{min-width:2.6rem}.qd-did{min-width:3.7rem}.qd-tabs button{font-size:.82rem}}
+@media (max-width:420px){:root[data-big] .qd-row svg{display:none}:root[data-big] .qd-row{gap:6px;padding-inline:8px}:root[data-big] .qd-did{min-width:3.4rem}:root[data-big] .qd-tabs button{font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -315,6 +400,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;box-shadow:0 0 
     <a href="#calendar">التقويم</a>
     <a href="#events">المناسبات</a>
     <a href="#prayer">المواقيت</a>
+    <a href="#qada">قضاء الصلاة</a>
     <a href="#duas">الأدعية</a>
     <a href="#qadr">ليلة القدر</a>
     <a href="#quran">القرآن</a>
@@ -343,6 +429,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;box-shadow:0 0 
     </div>
     <div class="times" id="h-times"></div>
   </div>
+  <a class="card tight qd-link" href="#qada"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11c0-4 4-5.5 7-8 3 2.5 7 4 7 8v10z"/><path d="M8.8 14.5l2.3 2.3 4.2-4.4"/></svg></i><span><b>قضاء الصلاة</b><small id="qd-homesub">سجّل ما فاتك وتابع ما تقضيه كل يوم</small></span></a>
   <div class="card tight"><div class="links rows"><a href="#qadr">أعمال ليلة القدر<small id="h-qadr"></small></a></div></div>
   <div class="card tight" id="h-continue" hidden><h3>تابع من حيث توقفت</h3><div class="links rows" id="h-continue-list"></div></div>
   <div class="card tight" id="h-fav" hidden><h3>المفضلة</h3><div class="links rows" id="h-fav-list"></div></div>
@@ -442,6 +529,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;box-shadow:0 0 
     <p class="muted">الرقم الأول يوم الشهر الهجري، وتحته التاريخ الميلادي. الفجر والشروق صباحًا، والمغرب مساءً.</p>
     <div class="tablewrap"><table id="p-table"></table></div>
   </div>
+  <a class="card tight qd-link" href="#qada"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11c0-4 4-5.5 7-8 3 2.5 7 4 7 8v10z"/><path d="M8.8 14.5l2.3 2.3 4.2-4.4"/></svg></i><span><b>قضاء الصلاة</b><small>سجّل الفوائت وتابع قضاءها</small></span></a>
   <div class="note" id="p-note">المواقيت محسوبة فلكيًا وقد تختلف دقائق عن التقويم المعتمد في بلدك (مثل تقويم الأوقاف الجعفرية). يُنصح بالاحتياط، خصوصًا في الفجر والإمساك.</div>
 </section>
 
@@ -486,6 +574,122 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;box-shadow:0 0 
   <div id="q-list"></div>
   <div class="card"><h3>للإحياء أيضًا</h3><div class="links rows"><a href="#duas" data-goto="jawshan">دعاء الجوشن الكبير<small>مستحب في الليالي الثلاث</small></a></div></div>
   <div class="note">المرجع: <b>مفاتيح الجنان</b> للشيخ عباس القمي، طبعة دار الأضواء، ص ٢٣٧ و٢٤٧–٢٥٥ و٤٥٩–٤٦٠.</div>
+</section>
+
+<section class="view" id="v-qada">
+  <h2>وفاء لقضاء الصلوات</h2>
+  <div class="qd-tabs" role="group" aria-label="أقسام قضاء الصلاة">
+    <button type="button" data-qtab="home">صلواتي</button>
+    <button type="button" data-qtab="calc">الحاسبة</button>
+    <button type="button" data-qtab="log">السجل</button>
+    <button type="button" data-qtab="rules">الأحكام</button>
+  </div>
+  <p class="note" id="qd-note" role="status" hidden></p>
+
+  <div data-qpane="home">
+    <div id="qd-main"></div>
+    <details id="qd-more">
+      <summary>إعدادات القضاء والنسخة الاحتياطية</summary>
+      <div class="body">
+        <div class="qd-chips"><label><input type="checkbox" id="qd-witr"><span>أظهر الشفع والوتر (قضاؤهما مستحب)</span></label></div>
+        <p class="muted">تُحفظ بياناتك على هذا الجهاز فقط، فخذ نسخة احتياطية بين حين وآخر: انسخ النص واحفظه عندك. ولاستعادة نسخة الصقها هنا ثم اضغط «استعد».</p>
+        <textarea id="qd-backup" rows="3" dir="ltr" aria-label="نص النسخة الاحتياطية"></textarea>
+        <div class="qd-actions"><button type="button" class="btn" data-qact="copy">انسخ بياناتي</button><button type="button" class="btn" data-qact="restore">استعد</button></div>
+        <button type="button" class="btn qd-wide" data-qact="askReset" id="qd-ask">امسح كل بيانات القضاء</button>
+        <div id="qd-confirm" hidden>
+          <p>سيُمسح المتبقي والسجل كله. هل أنت متأكد؟</p>
+          <div class="qd-actions"><button type="button" class="btn primary" data-qact="reset">نعم، امسح</button><button type="button" class="btn" data-qact="cancelReset">إلغاء</button></div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div data-qpane="calc" hidden>
+    <form class="card" id="qd-calc" novalidate>
+      <fieldset class="qd-set">
+        <legend>المدة التي فاتتك فيها الصلاة</legend>
+        <div class="qd-chips">
+          <label><input type="radio" name="qd-mode" value="duration" checked><span>أعرف طولها</span></label>
+          <label><input type="radio" name="qd-mode" value="dates"><span>أعرف تاريخها</span></label>
+        </div>
+        <div id="qd-byDuration">
+          <div class="qd-fields">
+            <label>سنوات<input type="text" inputmode="numeric" id="qd-years" placeholder="٠"></label>
+            <label>أشهر<input type="text" inputmode="numeric" id="qd-months" placeholder="٠"></label>
+            <label>أيام<input type="text" inputmode="numeric" id="qd-days" placeholder="٠"></label>
+          </div>
+          <div class="qd-chips">
+            <label><input type="radio" name="qd-cal" value="h" checked><span>تقويم هجري</span></label>
+            <label><input type="radio" name="qd-cal" value="g"><span>تقويم ميلادي</span></label>
+          </div>
+        </div>
+        <div id="qd-byDates" hidden>
+          <div class="qd-fields two">
+            <label>من (مثلًا وقت البلوغ)<input type="date" id="qd-from"></label>
+            <label>إلى (يوم التزامك)<input type="date" id="qd-to"></label>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="qd-set">
+        <legend>أي الصلوات كانت تفوتك؟</legend>
+        <div class="qd-chips" id="qd-which"></div>
+        <div class="qd-chips"><label><input type="checkbox" id="qd-calcWitr"><span>احسب الشفع والوتر أيضًا (مستحب)</span></label></div>
+      </fieldset>
+      <fieldset class="qd-set">
+        <legend><label for="qd-pct">كم كان يفوتك منها؟ <output id="qd-pctOut"></output></label></legend>
+        <input type="range" id="qd-pct" min="5" max="100" step="5" value="100">
+        <p class="muted">يكفيك قضاء المقدار المتيقَّن، وإن زدت احتياطًا فحسن.</p>
+      </fieldset>
+      <fieldset class="qd-set">
+        <legend>صاحب القضاء</legend>
+        <div class="qd-chips">
+          <label><input type="radio" name="qd-sex" value="m" checked><span>رجل</span></label>
+          <label><input type="radio" name="qd-sex" value="w"><span>امرأة</span></label>
+        </div>
+        <div id="qd-women" hidden>
+          <div class="qd-fields two">
+            <label>أيام الحيض في الشهر (أقصاها ١٠)<input type="text" inputmode="numeric" id="qd-hayd" placeholder="مثلًا ٦"></label>
+            <label>مجموع أيام النفاس<input type="text" inputmode="numeric" id="qd-nifas" placeholder="٠"></label>
+          </div>
+          <p class="muted">أيام الحيض والنفاس لا تُقضى صلاتها، فتُطرح من المدة.</p>
+        </div>
+      </fieldset>
+      <div class="qd-result" id="qd-result" aria-live="polite"></div>
+    </form>
+    <p class="muted">تعرف الأعداد مسبقًا؟ <button type="button" class="btn" data-qact="manual">أدخلها يدويًا</button></p>
+  </div>
+
+  <div data-qpane="log" hidden></div>
+
+  <div data-qpane="rules" hidden>
+    <blockquote class="qd-quote">«وَمَتَى مَا ذَكَرْتَ صَلَاةً فَاتَتْكَ صَلَّيْتَهَا»<small>الإمام الباقر عليه السلام — الكافي</small></blockquote>
+    <details open><summary>ما الذي يجب قضاؤه؟</summary><div class="body">
+      <p>الصلاة اليومية التي فاتت، أو وقعت باطلة حتى خرج وقتها، سواء تُركت عمدًا أو سهوًا أو جهلًا أو بسبب النوم.</p>
+      <p>ومن فاتته صلاة الجمعة صلّى الظهر.</p></div></details>
+    <details><summary>من لا قضاء عليه؟</summary><div class="body"><ul>
+      <li>ما فات الصبي قبل بلوغه، والمجنون حال جنونه.</li>
+      <li>المغمى عليه إذا لم يكن الإغماء بفعله، فإن كان بفعله فالأحوط وجوبًا القضاء.</li>
+      <li>الحائض والنفساء فيما استغرق العذرُ وقتَه.</li>
+      <li>الكافر الأصلي إذا أسلم.</li></ul></div></details>
+    <details><summary>هل يجب الترتيب؟</summary><div class="body">
+      <p>لا يجب الترتيب بين الفوائت، إلا ما كان مرتَّبًا من أصله: الظهر قبل العصر، والمغرب قبل العشاء من اليوم نفسه.</p></div></details>
+    <details><summary>لا أعرف العدد بدقة</summary><div class="body">
+      <p>يكفي أن تقضي المقدار المتيقَّن، ولا يجب قضاء المشكوك فيه.</p></div></details>
+    <details><summary>متى أقضي؟</summary><div class="body"><ul>
+      <li>في أي وقت من ليل أو نهار.</li>
+      <li>لا يجب الفور ما لم يكن تهاونٌ في أداء الواجب.</li>
+      <li>إذا اتسع وقت الصلاة الحاضرة جاز تقديمها أو تقديم الفائتة، والأحوط استحبابًا تقديم الفائتة.</li>
+      <li>ويجوز القضاء جماعة.</li></ul></div></details>
+    <details><summary>صلاة السفر والحضر</summary><div class="body">
+      <p>ما فاتك تمامًا تقضيه تمامًا ولو كنت مسافرًا، وما فاتك قصرًا تقضيه قصرًا ولو كنت في بلدك.</p>
+      <p>ومن كان في أول الوقت حاضرًا وفي آخره مسافرًا، أو العكس، قضى بحسب حاله في آخر الوقت.</p></div></details>
+    <details><summary>النوافل، وما على الولد الأكبر</summary><div class="body"><ul>
+      <li>يستحب قضاء النوافل الرواتب، ومنها الشفع والوتر.</li>
+      <li>الأحوط وجوبًا أن يقضي الولد الأكبر ما فات أباه لعذر ولم يقضه، بشروط مذكورة في الرسالة العملية، وله أن يستأجر من يقضيه.</li></ul></div></details>
+    <p class="muted">ملخّص ميسَّر من «المسائل المنتخبة» و«منهاج الصالحين» لسماحة السيد السيستاني (دام ظله)، وليس نص الفتوى. وقد تختلف الأحكام بين المراجع، فارجع إلى مرجع تقليدك.</p>
+  </div>
+
+  <div class="qd-toast" id="qd-toast" role="status" hidden><span id="qd-toastText"></span><button type="button" id="qd-toastUndo" data-qact="undo">تراجع</button></div>
 </section>
 
 <section class="view" id="v-quran">
@@ -614,7 +818,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;box-shadow:0 0 
   <p class="muted" id="ics-note" role="status"></p>
 </dialog>
 <dialog class="pop" id="more-dlg" aria-label="بقية الأقسام">
-  <div class="links"><a href="#calendar">التقويم</a><a href="#events">المناسبات</a><a href="#qadr">ليلة القدر</a><a href="#ihda">الإهداء</a></div>
+  <div class="links"><a href="#qada">قضاء الصلاة</a><a href="#calendar">التقويم</a><a href="#events">المناسبات</a><a href="#qadr">ليلة القدر</a><a href="#ihda">الإهداء</a></div>
   <button class="btn" type="button" data-close>إغلاق</button>
 </dialog>
 <footer><div class="wrap">الفوز الأكبر<br>صدقة جارية عن روح المرحومة<br>فوزية أحمد الفردان<br>نسألكم الدعاء<div style="margin-top:12px;font-weight:700">تصميم أحمد الفردان ٢٠٢٦</div><div class="vis-row"><button type="button" class="vis-btn" id="vis-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>عدد الزوار:</span><b>…</b></button></div></div></footer>
@@ -1953,7 +2157,7 @@ function renderSuras(){
     || '<p class="muted">لا توجد سورة بهذا الاسم.</p>';
 }
 
-const VIEWS = ['home','calendar','events','prayer','duas','qadr','quran','ihda'];
+const VIEWS = ['home','calendar','events','prayer','duas','qadr','quran','ihda','qada'];
 function currentView(){ const v = location.hash.slice(1); return VIEWS.includes(v) ? v : 'home'; }
 function show(){
   const v = currentView();
@@ -1968,7 +2172,7 @@ function show(){
   document.querySelectorAll('.bnav a, #more-dlg a').forEach(a => a.hash === '#'+v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   $('more-btn').toggleAttribute('aria-current', !!document.querySelector('#more-dlg a[aria-current]'));
   if($('more-dlg').open) $('more-dlg').close();
-  ({home:renderHome, calendar:renderCalendar, events:renderEvents, prayer:renderPrayer, duas:renderDuas, qadr:renderQadr, quran:()=>{renderKhatma();renderSuras();paintOffline();syncKhatma();}, ihda:()=>{}})[v]();
+  ({home:renderHome, calendar:renderCalendar, events:renderEvents, prayer:renderPrayer, duas:renderDuas, qadr:renderQadr, quran:()=>{renderKhatma();renderSuras();paintOffline();syncKhatma();}, ihda:()=>{}, qada:renderQada})[v]();
   window.scrollTo(0,0);
 }
 
@@ -2639,6 +2843,7 @@ async function paintOffline(){
     ['qadr','أعمال ليلة القدر','أعمال ليلة القدر ليالي القدر شهر رمضان إحياء'],
     ['quran','القرآن الكريم','القرآن الكريم السور المصحف'],
     ['quran','ختمة القرآن','ختمة الأجزاء الجزء القرآن','k-grid'],
+    ['qada','قضاء الصلاة','قضاء الصلاة الفوائت الفائتة فائتة قضيت وفاء حاسبة الورد'],
     ['ihda','الإهداء','الإهداء المرحومة فوزية أحمد الفردان الفاتحة صدقة جارية'],
     ['ihda','زيارة أهل القبور','زيارة أهل القبور المقابر الأموات','h-qubur']
   ];
@@ -2918,6 +3123,313 @@ async function paintOffline(){
 }
 
 /* علامات البوصلة */
+
+/* ============ قضاء الصلاة (وفاء) ============ */
+const renderQada = (() => {
+  const PRAYERS = [
+    {k:'f', name:'الفجر', r:'ركعتان'},
+    {k:'d', name:'الظهر', r:'٤ ركعات'},
+    {k:'a', name:'العصر', r:'٤ ركعات'},
+    {k:'m', name:'المغرب', r:'٣ ركعات'},
+    {k:'i', name:'العشاء', r:'٤ ركعات'},
+    {k:'w', name:'الشفع والوتر', r:'ركعتان وركعة · مستحب'}
+  ];
+  const KEYS = PRAYERS.map(p => p.k), MAX = 200000, KEY = 'hadi.qada';
+  const box = $('v-qada');
+  const N = n => ar(String(n).replace(/\B(?=(\d{3})+$)/g, '٬'));
+
+  /* ---------- البيانات ---------- */
+  const zeros = () => Object.fromEntries(KEYS.map(k => [k,0]));
+  const fresh = () => ({v:1, sid:Math.random().toString(36).slice(2), updated:0, rem:zeros(), done:zeros(), witr:false, goal:5, days:{}, undo:[]});
+  const int = (x, max = MAX) => Math.min(max, Math.max(0, Math.floor(Number(x)) || 0));
+  const counts = o => Object.fromEntries(KEYS.map(k => [k, int(o && o[k])]));
+  function sanitize(o){
+    if(!o || typeof o !== 'object' || o.v !== 1 || !o.rem) return null;
+    const s = fresh();
+    s.sid = String(o.sid || s.sid).slice(0,40);
+    s.updated = Number(o.updated) || 0;
+    s.rem = counts(o.rem); s.done = counts(o.done);
+    s.witr = !!o.witr; s.goal = int(o.goal,100) || 5;
+    for(const [d,n] of Object.entries(o.days || {})) if(/^\d{4}-\d{2}-\d{2}$/.test(d) && int(n)) s.days[d] = int(n);
+    s.undo = (Array.isArray(o.undo) ? o.undo : []).slice(-20).map(u => {
+      if(u && u.t === 'q' && Array.isArray(u.p)) return {t:'q', p:u.p.filter(k => KEYS.includes(k)), d:String(u.d)};
+      if(u && u.t === 'set' && u.prev) return {t:'set', prev:counts(u.prev)};
+      return null;
+    }).filter(Boolean);
+    return s;
+  }
+  const read = () => { try{ return sanitize(JSON.parse(localStorage.getItem(KEY))); }catch(e){ return null; } };
+  let state = read() || fresh(), saved = true, tab = 'home', editing = false, editStart = null;
+  function write(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); saved = true; }catch(e){ saved = false; } }
+  function commit(redraw = true){
+    state.updated = Date.now(); write(); paintHome(); paintNote();
+    if(redraw) render();
+  }
+  function paintNote(){
+    $('qd-note').hidden = saved;
+    $('qd-note').textContent = saved ? '' : 'هذا المتصفح لا يسمح بالحفظ. ستضيع البيانات عند إغلاق التطبيق.';
+  }
+
+  /* ---------- أدوات ---------- */
+  const active = () => PRAYERS.filter(p => p.k !== 'w' || state.witr);
+  const total = o => active().reduce((s,p) => s + o[p.k], 0);
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  const addDays = n => { const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+n); return d; };
+  const todayKey = () => iso(new Date());
+  const dayNo = d => dnOf(d.getFullYear(), d.getMonth()+1, d.getDate());
+  function words(n, one, two, few, many, hundred){
+    if(n === 1) return one;
+    if(n === 2) return two;
+    const r = n % 100;
+    return N(n) + ' ' + (r >= 3 && r <= 10 ? few : r >= 11 ? many : hundred);
+  }
+  const prayersText = n => n === 0 ? 'لا شيء' : words(n,'صلاة واحدة','صلاتان','صلوات','صلاة','صلاة');
+  const daysText = n => words(n,'يوم واحد','يومان','أيام','يومًا','يوم');
+  const digits = v => String(v).replace(/[٠-٩]/g, c => c.charCodeAt(0)-1632).replace(/[۰-۹]/g, c => c.charCodeAt(0)-1776).replace(/[^\d]/g,'');
+  const num = id => int(digits($(id).value), 100000);
+
+  /* بطاقة المدخل في الرئيسية */
+  function paintHome(){
+    const el = $('qd-homesub'); if(!el) return;
+    const left = total(state.rem), made = total(state.done), t = state.days[todayKey()] || 0;
+    el.textContent = left ? `بقي عليك ${prayersText(left)} · ورد اليوم ${N(t)} من ${N(state.goal)}`
+      : made ? 'أتممت ما سجّلته، تقبّل الله منك' : 'سجّل ما فاتك وتابع ما تقضيه كل يوم';
+  }
+
+  /* ---------- الإجراءات ---------- */
+  let toastTimer = 0;
+  function toast(text, undoable){
+    $('qd-toastText').textContent = text; $('qd-toastUndo').hidden = !undoable; $('qd-toast').hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => $('qd-toast').hidden = true, 4500);
+  }
+  function keepUndo(op){ state.undo.push(op); state.undo = state.undo.slice(-20); }
+  function makeUp(keys){
+    const ks = keys.filter(k => state.rem[k] > 0);
+    if(!ks.length) return;
+    const d = todayKey();
+    ks.forEach(k => { state.rem[k]--; state.done[k]++; });
+    state.days[d] = (state.days[d] || 0) + ks.length;
+    keepUndo({t:'q', p:ks, d});
+    toast(ks.length === 1 ? 'سُجّل قضاء ' + PRAYERS.find(p => p.k === ks[0]).name : 'سُجّل قضاء ' + prayersText(ks.length), true);
+    commit();
+  }
+  function setEditing(on){
+    if(on === editing) return;
+    if(on) editStart = {...state.rem};
+    else if(editStart && KEYS.some(k => editStart[k] !== state.rem[k])){ keepUndo({t:'set', prev:editStart}); commit(false); }
+    editing = on;
+  }
+  function setRem(next){
+    if(KEYS.every(k => next[k] === state.rem[k])) return;
+    keepUndo({t:'set', prev:{...state.rem}});
+    state.rem = next; commit();
+  }
+  function undo(){
+    const op = state.undo.pop();
+    if(!op) return;
+    if(op.t === 'q'){
+      op.p.forEach(k => { state.rem[k]++; state.done[k] = int(state.done[k]-1); });
+      const left = int((state.days[op.d] || 0) - op.p.length);
+      if(left) state.days[op.d] = left; else delete state.days[op.d];
+    } else state.rem = op.prev;
+    toast('تم التراجع', false); commit();
+  }
+
+  /* ---------- صلواتي ---------- */
+  function arch(p){
+    const all = state.rem[p.k] + state.done[p.k];
+    const ratio = all ? state.done[p.k]/all : 0;
+    const h = ratio ? Math.max(4, ratio*54) : 0;
+    const path = 'M2 54V23C2 13 10 8 20 2c10 6 18 11 18 21v31Z';
+    return `<svg viewBox="0 0 40 56" role="img" aria-label="أنجزت ${N(Math.floor(ratio*100))}٪"><clipPath id="qd-clip-${p.k}"><path d="${path}"/></clipPath>`
+      + `<path class="bg" d="${path}"/>${h ? `<rect class="on" x="0" y="${55-h}" width="40" height="${h+1}" clip-path="url(#qd-clip-${p.k})"/>` : ''}<path class="ln" d="${path}"/></svg>`;
+  }
+  function heroHTML(){
+    const left = total(state.rem), made = total(state.done), doneToday = state.days[todayKey()] || 0;
+    if(!left && !made) return `<p class="qd-title">ابدأ بتقدير ما فاتك</p>
+      <p class="qd-end">تحسب لك الحاسبة العدد من المدة، أو أدخله بنفسك إن كنت تعرفه.</p>
+      <button type="button" class="first" data-qtab="calc">احسب ما فاتني</button><button type="button" data-qact="manual">أدخل الأعداد</button>`;
+    let top;
+    if(left){
+      const need = Math.ceil(left/state.goal), end = addDays(need);
+      const when = need > 36500 ? 'أكثر من مئة سنة. زد وردك اليومي إن استطعت.'
+        : end.getFullYear() > 2076 ? daysText(need)
+        : `${daysText(need)}، نحو ${hText(hijri(dayNo(end)))} (${gText(dayNo(end))})`;
+      top = `<p>بقي عليك</p><span class="qd-big">${N(left)}</span><p>${left > 2 && left%100 >= 3 && left%100 <= 10 ? 'صلوات' : 'صلاة'}</p>
+        <p class="qd-end">بوردك الحالي تتمّها بإذن الله خلال ${when}</p>`;
+    } else top = `<p class="qd-title">أتممت ما سجّلته</p><p class="qd-end">تقبّل الله منك. قضيت ${prayersText(made)}.</p>`;
+    const pct = Math.min(100, doneToday/state.goal*100);
+    return top + (left || doneToday ? `<div class="qd-today"><div><span>ورد اليوم${doneToday >= state.goal ? '، اكتمل' : ''}</span><span>${N(doneToday)} من ${N(state.goal)}</span></div>
+      <div class="qd-track" role="progressbar" aria-label="ورد اليوم" aria-valuemin="0" aria-valuemax="${state.goal}" aria-valuenow="${Math.min(doneToday,state.goal)}"><i style="width:${pct}%"></i></div></div>` : '');
+  }
+  function renderMain(){
+    const rows = active().map(p => {
+      const k = p.k;
+      const control = editing
+        ? `<div class="qd-step"><button type="button" data-qbump="${k}:-1" data-qfk="minus-${k}" aria-label="أنقص ${p.name}" ${state.rem[k] ? '' : 'disabled'}>−</button>
+            <input type="text" inputmode="numeric" data-qrem="${k}" data-qfk="in-${k}" value="${state.rem[k] ? ar(state.rem[k]) : '٠'}" aria-label="المتبقي من ${p.name}">
+            <button type="button" data-qbump="${k}:1" data-qfk="plus-${k}" aria-label="أضف صلاة ${p.name} فائتة">+</button></div>`
+        : `<div class="qd-count"><b>${N(state.rem[k])}</b><small>متبقية</small></div>
+           <button type="button" class="qd-did" data-qdid="${k}" data-qfk="did-${k}" aria-label="قضيت صلاة ${p.name}" ${state.rem[k] ? '' : 'disabled'}>قضيتُ</button>`;
+      return `<li class="qd-row" style="--c:var(--q${k})">${arch(p)}
+        <div class="qd-name"><b>${p.name}</b><small>${editing ? p.r : 'قضيت ' + N(state.done[k])}</small></div>${control}</li>`;
+    }).join('');
+    const some = active().some(p => state.rem[p.k] > 0);
+    $('qd-main').innerHTML = `<div class="qd-hero">${heroHTML()}</div>
+      <ul class="qd-list">${rows}</ul>
+      <div class="qd-actions">
+        ${editing ? '' : `<button type="button" class="btn primary" data-qact="day" data-qfk="day" ${some ? '' : 'disabled'}>قضيتُ صلوات يوم كامل</button>`}
+        <button type="button" class="btn${editing ? ' primary' : ''}" data-qact="edit" data-qfk="edit">${editing ? 'تم' : 'تعديل الأعداد'}</button>
+      </div>
+      ${editing ? '<p class="muted">زر «+» يضيف صلاة فاتتك، وزر «−» يصحح العدد دون أن يُحتسب قضاءً.</p>' : ''}
+      <div class="card tight"><div class="qd-line"><div><b>وردك اليومي</b><div class="muted">صلوات القضاء في اليوم</div></div>
+        <div class="qd-step"><button type="button" data-qgoal="-1" data-qfk="g-" aria-label="أنقص الورد" ${state.goal > 1 ? '' : 'disabled'}>−</button>
+        <output>${N(state.goal)}</output>
+        <button type="button" data-qgoal="1" data-qfk="g+" aria-label="زد الورد" ${state.goal < 100 ? '' : 'disabled'}>+</button></div></div>
+        <p class="muted" style="margin:8px 0 0">مثال: ٥ تعني صلاة قضاء مع كل فريضة.</p></div>`;
+    $('qd-witr').checked = state.witr;
+  }
+
+  /* ---------- السجل ---------- */
+  function renderLog(){
+    const t = state.days[todayKey()] || 0;
+    const allDone = Object.values(state.days).reduce((a,b) => a+b, 0);
+    let streak = 0, i = t ? 0 : -1;
+    while(state.days[iso(addDays(i))]){ streak++; i--; }
+    const last = Array.from({length:14}, (_,j) => { const d = addDays(j-13); return {d, n:state.days[iso(d)] || 0}; });
+    const top = Math.max(state.goal, ...last.map(x => x.n));
+    const label = d => `${WD[gOf(dayNo(d)).wd]} ${ar(d.getDate())} ${GM[d.getMonth()]}`;
+    const cols = last.map(x => `<div class="qd-col" title="${label(x.d)}: ${N(x.n)}"><span>${x.n ? N(x.n) : ''}</span>
+      <i class="${x.n >= state.goal ? 'met' : ''}" style="height:${x.n ? `calc((100% - 32px) * ${(x.n/top).toFixed(3)})` : '1px'}"></i><span>${ar(x.d.getDate())}</span></div>`).join('');
+    const items = Object.keys(state.days).sort().reverse().slice(0,30)
+      .map(k => `<li><span>${label(new Date(k + 'T12:00:00'))}</span><b>${prayersText(state.days[k])}</b></li>`).join('');
+    box.querySelector('[data-qpane="log"]').innerHTML = `<div class="card tight"><div class="qd-stats"><div><b>${N(allDone)}</b><span>مجموع ما قضيت</span></div><div><b>${N(streak)}</b><span>أيام متتالية</span></div><div><b>${N(t)}</b><span>اليوم</span></div></div></div>
+      <div class="card"><h3>آخر أسبوعين</h3><div class="qd-chart" role="img" aria-label="عدد صلوات القضاء في آخر ١٤ يومًا">${cols}</div><p class="muted" style="margin:8px 0 0">العمود الذهبي يعني أنك أتممت وردك.</p></div>
+      ${items ? `<div class="card"><h3>الأيام</h3><ul class="qd-log">${items}</ul></div>` : '<p class="muted">لا يوجد قضاء مسجّل بعد. اضغط «قضيتُ» في «صلواتي» بعد كل صلاة.</p>'}
+      <button type="button" class="btn qd-wide" data-qact="undo" data-qfk="undo" ${state.undo.length ? '' : 'disabled'}>تراجع عن آخر تغيير</button>`;
+  }
+
+  /* ---------- الحاسبة ---------- */
+  const radio = name => box.querySelector(`input[name="${name}"]:checked`).value;
+  $('qd-which').innerHTML = PRAYERS.slice(0,5).map(p => `<label><input type="checkbox" value="${p.k}" checked><span>${p.name}</span></label>`).join('');
+  function compute(){
+    let span = 0, error = '';
+    if(radio('qd-mode') === 'duration'){
+      const h = radio('qd-cal') === 'h';
+      span = Math.round(num('qd-years')*(h ? 354.367 : 365.25) + num('qd-months')*(h ? 29.53 : 30.44) + num('qd-days'));
+    } else {
+      const a = $('qd-from').value, b = $('qd-to').value;
+      if(a && b){
+        span = Math.round((Date.parse(b) - Date.parse(a))/864e5) + 1;
+        if(span < 1){ span = 0; error = 'تاريخ النهاية يسبق تاريخ البداية. صحّح أحدهما.'; }
+      }
+    }
+    if(span > 44000){ span = 0; error = 'المدة تتجاوز ١٢٠ سنة. راجع الأرقام.'; }
+    let excluded = 0;
+    if(radio('qd-sex') === 'w') excluded = Math.min(span, Math.round(span/29.53*Math.min(10, num('qd-hayd'))) + num('qd-nifas'));
+    const each = Math.ceil((span - excluded)*Number($('qd-pct').value)/100);
+    const chosen = [...$('qd-which').querySelectorAll('input:checked')].map(i => i.value);
+    if($('qd-calcWitr').checked) chosen.push('w');
+    const add = zeros(); chosen.forEach(k => add[k] = int(each));
+    return {span, excluded, add, sum:chosen.reduce((s,k) => s + add[k], 0), chosen, error};
+  }
+  let shownResult = '';
+  function renderCalc(){
+    $('qd-byDuration').hidden = radio('qd-mode') !== 'duration';
+    $('qd-byDates').hidden = radio('qd-mode') !== 'dates';
+    $('qd-women').hidden = radio('qd-sex') !== 'w';
+    $('qd-pctOut').textContent = Number($('qd-pct').value) === 100 ? 'كلها' : 'نحو ' + N(Number($('qd-pct').value)) + '٪';
+    const r = compute();
+    const show_ = html => { if(shownResult !== html){ $('qd-result').innerHTML = html; shownResult = html; } };
+    if(r.error) return show_(`<p class="note">${r.error}</p>`);
+    if(!r.sum) return show_(`<p class="muted">${!r.chosen.length ? 'اختر صلاة واحدة على الأقل.' : 'أدخل المدة لتظهر النتيجة.'}</p>`);
+    show_(`<b>النتيجة التقديرية: ${prayersText(r.sum)}</b>
+      <p class="muted">المدة ${daysText(r.span)}${r.excluded ? '، طُرح منها ' + daysText(r.excluded) : ''}.</p>
+      <dl>${PRAYERS.filter(p => r.add[p.k]).map(p => `<dt>${p.name}</dt><dd>${N(r.add[p.k])}</dd>`).join('')}</dl>
+      <div class="qd-actions">${total(state.rem) > 0
+        ? '<button type="button" class="btn primary" data-qact="replace">استبدل المتبقي</button><button type="button" class="btn" data-qact="add">أضفها إلى المتبقي</button>'
+        : '<button type="button" class="btn primary" data-qact="replace">اعتمد هذه الأعداد</button>'}</div>`);
+  }
+  function applyCalc(mode){
+    const r = compute();
+    if(!r.sum) return;
+    const next = {};
+    KEYS.forEach(k => next[k] = mode === 'add' ? int(state.rem[k] + r.add[k]) : r.add[k]);
+    if($('qd-calcWitr').checked) state.witr = true;
+    setRem(next); go('home'); toast('حُدّثت الأعداد', true);
+  }
+
+  /* ---------- العرض والأحداث ---------- */
+  function render(){
+    const el = document.activeElement, fk = el && box.contains(el) && el.dataset.qfk;
+    if(tab === 'home') renderMain();
+    if(tab === 'log') renderLog();
+    if(tab === 'calc') renderCalc();
+    if(fk){ const again = box.querySelector(`[data-qfk="${CSS.escape(fk)}"]`); if(again) again.focus({preventScroll:true}); }
+  }
+  function go(t){
+    setEditing(false); tab = t;
+    box.querySelectorAll('[data-qpane]').forEach(p => p.hidden = p.dataset.qpane !== t);
+    box.querySelectorAll('.qd-tabs [data-qtab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.qtab === t));
+    if(t === 'calc') $('qd-calcWitr').checked = state.witr;
+    $('qd-confirm').hidden = true; $('qd-ask').hidden = false;
+    paintNote(); render();
+  }
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if(!b || b.disabled) return;
+    const d = b.dataset;
+    if(d.qtab){ go(d.qtab); window.scrollTo(0,0); return; }
+    if(d.qdid) return makeUp([d.qdid]);
+    if(d.qbump){ const [k,s] = d.qbump.split(':'); state.rem[k] = int(state.rem[k] + Number(s)); commit(); return; }
+    if(d.qgoal){ state.goal = Math.min(100, Math.max(1, state.goal + Number(d.qgoal))); commit(); return; }
+    switch(d.qact){
+      case 'day': makeUp(active().map(p => p.k)); break;
+      case 'edit': setEditing(!editing); render(); break;
+      case 'manual': go('home'); setEditing(true); render(); $('qd-main').querySelector('.qd-list').scrollIntoView({block:'center', behavior:'instant'}); break;
+      case 'undo': undo(); break;
+      case 'replace': applyCalc('replace'); window.scrollTo(0,0); break;
+      case 'add': applyCalc('add'); window.scrollTo(0,0); break;
+      case 'copy': {
+        const text = JSON.stringify({...state, undo:[]});
+        $('qd-backup').value = text;
+        const manual = () => { $('qd-backup').select(); toast('حدّد النص وانسخه يدويًا', false); };
+        try{ navigator.clipboard.writeText(text).then(() => toast('نُسخت بياناتك', false), manual); }catch(err){ manual(); }
+        break;
+      }
+      case 'restore': {
+        let s = null; try{ s = sanitize(JSON.parse($('qd-backup').value)); }catch(err){}
+        if(!s){ toast('النص ليس نسخة صحيحة. الصق النسخة كاملة.', false); break; }
+        s.undo = []; state = s; commit(); $('qd-more').open = false; window.scrollTo(0,0); toast('استُعيدت بياناتك', false); break;
+      }
+      case 'askReset': $('qd-confirm').hidden = false; $('qd-ask').hidden = true; break;
+      case 'cancelReset': $('qd-confirm').hidden = true; $('qd-ask').hidden = false; break;
+      case 'reset': state = fresh(); $('qd-confirm').hidden = true; $('qd-ask').hidden = false; $('qd-more').open = false; commit(); window.scrollTo(0,0); toast('مُسحت البيانات', false); break;
+    }
+  });
+  box.addEventListener('input', e => {
+    const k = e.target.dataset.qrem;
+    if(!k) return;
+    state.rem[k] = int(digits(e.target.value)); commit(false);
+    box.querySelector('.qd-hero').innerHTML = heroHTML();
+    box.querySelector(`[data-qfk="minus-${k}"]`).disabled = !state.rem[k];
+  });
+  box.addEventListener('focusout', e => { const k = e.target.dataset && e.target.dataset.qrem; if(k) e.target.value = ar(state.rem[k]); });
+  box.addEventListener('change', e => { if(e.target.id === 'qd-witr'){ state.witr = e.target.checked; commit(); } });
+  $('qd-calc').addEventListener('input', renderCalc);
+  $('qd-calc').addEventListener('change', renderCalc);
+  $('qd-calc').addEventListener('submit', e => e.preventDefault());
+
+  /* نافذة أخرى غيّرت البيانات، أو عاد المستخدم بعد يوم */
+  const refresh = () => { paintHome(); if(box.classList.contains('on') && !editing) render(); };
+  window.addEventListener('storage', e => { if(e.key === KEY || e.key === null){ state = read() || fresh(); editStart = null; refresh(); } });
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
+  window.addEventListener('hashchange', () => { if(location.hash !== '#qada'){ setEditing(false); $('qd-toast').hidden = true; } paintHome(); });
+
+  setInterval(paintHome, 60000);                 /* ورد اليوم يتصفّر بعد منتصف الليل */
+  paintHome();
+  return () => go(tab);
+})();
 
 /* ============ البدء ============ */
 applyFs();
