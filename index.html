@@ -614,6 +614,14 @@ html.fx.fx-joy main a.evbox{box-shadow:0 0 16px rgba(201,162,74,.75);background:
 html.fx-move.fx-joy main a.evbox{animation:fx-shine 3.4s linear infinite}
 @keyframes fx-shine{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
 html.fx.fx-mourn #v-home .tiles,html.fx.fx-mourn #v-home a.evbox{filter:grayscale(.85)}
+header.top .wrap{--side:calc(min(.85rem,3.9vw)*4.6 + 24px);display:grid;grid-template-columns:minmax(var(--side),1fr) minmax(0,auto) minmax(var(--side),1fr);grid-template-areas:"search title set";align-items:center;column-gap:8px}
+header.top #app-title{grid-area:title;text-align:center;font-size:min(1.15rem,4.7vw)}
+body:has(#v-home.on) header.top #app-title{font-size:min(1.35rem,6.2vw)}
+header.top #gs-open{grid-area:search;justify-self:start}
+header.top #view-btn{grid-area:set;justify-self:end}
+header.top .viewbtn{min-height:36px;padding:4px 11px;border-radius:11px;background:transparent;color:#f1d58a;border:1px solid #c9a24a;font-weight:800;font-size:min(.85rem,3.9vw);line-height:1.6;white-space:nowrap}
+header.top .install:not([hidden]){grid-column:1/-1;grid-row:2;justify-self:center;min-height:36px;margin-top:6px;line-height:1.6}
+header.top .install br{display:none}
 </style>
 </head>
 <body>
@@ -621,8 +629,8 @@ html.fx.fx-mourn #v-home .tiles,html.fx.fx-mourn #v-home a.evbox{filter:grayscal
 <header class="top">
   <div class="wrap">
     <h1 id="app-title">الفوز العظيم</h1>
-    <button class="install" id="install-btn" type="button" hidden>⤓ تثبيت<br>البرنامج</button>
-    <button class="hbtn" id="view-btn" type="button" aria-haspopup="dialog" aria-label="الإعدادات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+    <button class="install" id="install-btn" type="button" hidden>⤓ تثبيت<br> البرنامج</button>
+    <button class="viewbtn" id="view-btn" type="button" aria-haspopup="dialog">⚙︎ إعدادات</button>
     <button class="hbtn gs-open" id="gs-open" type="button" aria-haspopup="dialog" aria-label="بحث"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   </div>
 </header>
@@ -4591,7 +4599,7 @@ document.addEventListener('click', e => {
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = 'd817177f70';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = 'dea7385e13';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
