@@ -442,6 +442,21 @@ body:has(:is(#v-duas,#v-qadr).on details[open] .long) #asbar{display:flex;positi
 #asbar button{min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:.82rem;white-space:nowrap}
 body:has(#asbar.au-on) .totop{display:none!important}
 @media (max-width:719px){body:has(:is(#v-duas,#v-qadr).on details[open] .long) #asbar{bottom:calc(76px + env(safe-area-inset-bottom))}}
+
+/* ---------- زر «يوجد تحديث» ---------- */
+#upd{position:fixed;z-index:60;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:430px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#0b3b32;color:#fff;border:1.5px solid #c9a24a;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#upd[hidden],#upd [hidden]{display:none}
+#upd .t{flex:1;min-width:0;line-height:1.5}
+#upd .t b{display:block;font-size:.95rem;color:#f0d58c}
+#upd .t small{display:block;font-size:.76rem;opacity:.85}
+#upd .go{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#f0d58c;color:#0b3b32;font:inherit;font-weight:800;font-size:.9rem;white-space:nowrap}
+#upd .x{flex:none;width:34px;height:44px;border:0;background:none;color:#fff;font:inherit;font-size:1.3rem;opacity:.8}
+@media (min-width:720px){#upd{bottom:18px}}
+body.has-upd .totop{margin-bottom:84px}
+body.has-upd footer::after{content:"";display:block;height:84px}
+@media print{#upd{display:none}}
+body:has(:is(#v-duas,#v-qadr).on details[open] .long) #upd,body:has(#reader.on) #upd{display:none}
+body.has-upd:has(:is(#v-duas,#v-qadr).on details[open] .long) .totop,body.has-upd:has(#reader.on) .totop{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -977,6 +992,7 @@ body:has(#asbar.au-on) .totop{display:none!important}
   <p class="muted">وجّه كاميرا الهاتف نحو الرمز لفتح التطبيق.</p>
   <div class="row"><a class="btn" href="poster.png" download="alfawz-poster.png">تنزيل ملصق للطباعة</a><button class="btn primary" type="button" data-close>إغلاق</button></div>
 </dialog>
+<div id="upd" role="status" hidden><div class="t"><b id="upd-title">يوجد تحديث جديد</b><small id="upd-sub">اضغط ليتحدّث البرنامج</small></div><button type="button" class="go" id="upd-go">حدّث الآن</button><button type="button" class="x" id="upd-x" aria-label="لاحقًا">×</button></div>
 <button class="totop" id="totop" type="button" hidden></button>
 <dialog class="pop" id="ics-dlg" aria-labelledby="ics-title">
   <h3 id="ics-title"></h3>
@@ -4086,6 +4102,62 @@ const autoTouch = until => e => { if(!(e.target.closest && e.target.closest('#rb
 document.addEventListener('touchstart', autoTouch(() => Infinity), {passive:true});
 ['touchend','touchcancel','wheel'].forEach(n => document.addEventListener(n, autoTouch(() => Date.now() + 900), {passive:true}));
 window.addEventListener('hashchange', autoStop);
+
+/* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
+{
+  const BUILD = '50753bbcb2';   /* يضعه pdf/assets.py عند البناء */
+  const box = $('upd');
+  const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
+  const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
+  let newer = false, later = false, busy = false;
+  const latest = async () => {
+    const r = await fetch('version.json?t=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('version');
+    return (await r.json()).v;
+  };
+  const say = s => {
+    $('upd-title').textContent = TEXT[s][0]; $('upd-sub').textContent = TEXT[s][1];
+    $('upd-go').hidden = $('upd-x').hidden = s === 'busy';
+  };
+  const paint = () => {
+    box.hidden = !(newer && !later);
+    document.body.classList.toggle('has-upd', !box.hidden);
+  };
+  async function checkUpdate(){
+    if(!live || busy || !navigator.onLine) return;
+    try{
+      const v = await latest();
+      newer = typeof v === 'string' && v !== BUILD;
+      say('ready'); paint();
+    }catch(e){ /* لا اتصال: نعيد الفحص لاحقًا */ }
+  }
+  $('upd-go').onclick = async () => {
+    if(busy) return;
+    busy = true; say('busy');
+    try{
+      await latest();   /* تأكيد وجود الاتصال قبل إعادة الفتح */
+      const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+      if(reg){
+        /* ننتظر النسخة الجديدة لتُحفظ للعمل دون إنترنت */
+        await reg.update().catch(() => {});
+        const next = reg.installing || reg.waiting;
+        if(next) await new Promise(done => {
+          const look = () => (next.state === 'activated' || next.state === 'redundant') && done();
+          next.addEventListener('statechange', look); look(); setTimeout(done, 8000);
+        });
+      }
+      location.reload();
+    }catch(e){ busy = false; say('fail'); }
+  };
+  $('upd-x').onclick = () => { later = true; paint(); };
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'hidden') later = false;   /* «×» يخفيه حتى يُفتح البرنامج من جديد */
+    else checkUpdate();
+  });
+  window.addEventListener('online', checkUpdate);
+  setInterval(() => document.visibilityState === 'visible' && checkUpdate(), 30*60*1000);
+  setTimeout(checkUpdate, 3000);
+}
 
 /* ============ البدء ============ */
 applyFs();
