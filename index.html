@@ -524,6 +524,87 @@ body.has-upd footer::after{content:"";display:block;height:84px}
 @media print{#upd{display:none}}
 body:has(:is(#v-duas,#v-qadr).on details[open]) #upd,body:has(#reader.on) #upd{display:none}
 body.has-upd:has(:is(#v-duas,#v-qadr).on details[open]) .totop,body.has-upd:has(#reader.on) .totop{margin-bottom:0}
+
+/* ---------- التأثيرات البصرية ---------- */
+html:not(.fx) .fx-only{display:none!important}
+.fx-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+html.fx .hero{isolation:isolate;background:linear-gradient(180deg,var(--sky1),var(--sky2))}
+.hero>.fx-layer{position:absolute;z-index:-1}
+.fx-stars{opacity:var(--stars,0)}
+html:not(.fx-starry) .fx-stars,html.fx-mourn .fx-stars{display:none}
+.fx-stars i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;opacity:.7}
+html.fx-move .fx-stars i{animation-name:fx-twinkle;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes fx-twinkle{from{opacity:.12}to{opacity:1}}
+/* نبض الصلاة القادمة */
+html.fx .times .time.is-next{position:relative;box-shadow:0 0 12px rgba(224,180,60,.55)}
+html.fx-move .times .time.is-next::after{content:"";position:absolute;inset:-2px;border:2px solid #d9ae45;border-radius:inherit;pointer-events:none;animation:fx-pulse 2.2s ease-out infinite}
+@keyframes fx-pulse{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.09,1.2);opacity:0}}
+#fx-ring{transform-box:fill-box;transform-origin:center}
+html.fx-move #fx-ring{animation:fx-ring 2.2s ease-out infinite}
+html:not(.fx-move) #fx-ring{display:none}
+@keyframes fx-ring{0%{transform:scale(.6);opacity:1}70%,100%{transform:scale(2.1);opacity:0}}
+/* أجواء المواليد */
+html:not(.fx-joy) .fx-sparks{display:none}
+html.fx.fx-joy .hero{background:radial-gradient(110% 62% at 50% 46%,rgba(255,214,120,.34),transparent 70%),linear-gradient(180deg,#12463a,#1b654d)}
+.fx-sparks i{position:absolute;width:7px;height:7px;background:#ffe9a3;box-shadow:0 0 8px 2px rgba(255,220,120,.85);transform:rotate(45deg) scale(.6);opacity:.55}
+html.fx-move .fx-sparks i{animation:fx-spark 2.6s ease-in-out infinite}
+@keyframes fx-spark{0%,100%{opacity:0;transform:rotate(45deg) scale(.2)}50%{opacity:1;transform:rotate(45deg) scale(1)}}
+.fx-petals{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none;direction:ltr}
+.fx-petals i{position:absolute;top:-24px;border-radius:80% 0 80% 0;box-shadow:0 1px 3px rgba(0,0,0,.18);opacity:0;animation-name:fx-fall;animation-timing-function:linear;animation-iteration-count:2}
+@keyframes fx-fall{0%{opacity:.9;transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(var(--dx),52vh,0) rotate(calc(var(--spin)/2)) scaleX(.5)}100%{opacity:.75;transform:translate3d(0,108vh,0) rotate(var(--spin))}}
+/* أجواء الوفيات */
+html.fx.fx-mourn .hero{background:linear-gradient(180deg,#07080a,#25131a)}
+.fx-azaa{display:none;align-items:center;justify-content:center;gap:16px;margin-top:6px;font-weight:800;font-size:1.15rem;line-height:1.6;color:#f3e9d2}
+html.fx.fx-mourn .fx-azaa{display:flex}
+/* الشمعة */
+.fx-candle{position:relative;display:inline-block;flex:none;width:14px;height:40px;pointer-events:none}
+.fx-candle i{position:absolute;left:50%;transform:translateX(-50%)}
+.fx-candle .w{bottom:0;width:10px;height:21px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#b9ab8a,#fbf4de 45%,#c9bb96)}
+.fx-candle .k{bottom:20px;width:1.5px;height:5px;background:#3a2a18}
+.fx-candle .f{bottom:24px;width:8px;height:15px;border-radius:50% 50% 48% 48%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 72%,#fff7cf 0 28%,#ffc23d 55%,#ff7a18 88%);box-shadow:0 0 7px 2px rgba(255,170,50,.65);transform-origin:50% 90%}
+.fx-candle .h{bottom:6px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,70,.42),rgba(255,160,50,.12) 45%,transparent 70%)}
+html.fx-move .fx-candle .f{animation:fx-flicker 1.3s ease-in-out infinite}
+html.fx-move .fx-candle .h{animation:fx-halo 1.9s ease-in-out infinite alternate}
+@keyframes fx-flicker{0%,100%{transform:translateX(-50%) scale(1,1)}22%{transform:translateX(-50%) skewX(4deg) scale(.94,1.12)}47%{transform:translateX(-50%) skewX(-3deg) scale(1.04,.93)}71%{transform:translateX(-50%) skewX(2deg) scale(.97,1.07)}}
+@keyframes fx-halo{from{opacity:.65}to{opacity:1}}
+/* الإهداء */
+html.fx .memorial{position:relative;isolation:isolate;overflow:hidden}
+html.fx .memorial .name{position:relative;padding:0 28px;text-shadow:0 0 18px rgba(240,213,140,.6)}
+.memorial .name .fx-candle{position:absolute;top:50%;margin-top:-24px;transform:scale(1.45);text-shadow:none}
+.memorial .name .fx-candle.right{right:2px}
+.memorial .name .fx-candle.left{left:2px}
+.fx-motes{position:absolute;top:0;left:0;right:0;height:min(100%,640px);z-index:-1;overflow:hidden;pointer-events:none}
+.fx-motes i{position:absolute;top:100%;border-radius:50%;background:#ffe7a8;box-shadow:0 0 6px 2px rgba(255,214,110,.7);opacity:0}
+html.fx-move .fx-motes i{animation-name:fx-rise;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes fx-rise{0%{transform:translateY(0);opacity:0}25%,70%{opacity:.5}100%{transform:translateY(-640px);opacity:0}}
+/* المسبحة */
+html.fx .tasbih{overflow:hidden}
+html.fx .t-wrap{margin:34px auto}
+.fx-beads{position:absolute;left:-25px;top:-25px;width:220px;height:220px;overflow:visible;pointer-events:none}
+.fx-beads circle{fill:rgba(150,140,110,.3);transform-box:fill-box;transform-origin:center}
+.fx-beads circle.on{fill:#d9a521;filter:drop-shadow(0 0 3px rgba(240,200,80,.9))}
+html.fx-move .fx-beads circle.last{animation:fx-bead .35s ease-out}
+@keyframes fx-bead{from{transform:scale(1.7)}to{transform:scale(1)}}
+.fx-wave{position:absolute;inset:0;border-radius:50%;border:5px solid #e7bd49;opacity:0;pointer-events:none}
+.fx-wave.go{animation:fx-wave .5s ease-out}
+@keyframes fx-wave{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.55)}}
+.fx-burst{position:absolute;left:85px;top:85px;z-index:3;pointer-events:none;direction:ltr}
+.fx-burst i{position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:#f2c94c;box-shadow:0 0 8px 2px rgba(242,201,76,.8);opacity:0}
+.fx-burst.go i{animation:fx-burst 1.25s ease-out}
+@keyframes fx-burst{0%{opacity:1;transform:rotate(var(--a)) translateX(88px) scale(1.3)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scale(.3)}}
+/* انتقال ناعم بين الصفحات (يدخل من اليمين فلا يُحدث تمريرًا أفقيًا) */
+html.fx-move section.view.on{animation:fx-in .32s ease-out}
+@keyframes fx-in{from{opacity:0;transform:translateX(24px)}}
+@media print{.fx-only,.fx-petals,.fx-azaa{display:none!important}}
+html.fx .hero{position:relative}
+:root[data-big] #fx-moon{transform:translate(179px,25px) scale(.72)}
+html.fx body:has(#v-home.on) header.top{background:var(--sky1)}
+html.fx.fx-joy body:has(#v-home.on) header.top{background:#12463a}
+html.fx.fx-mourn body:has(#v-home.on) header.top{background:#07080a}
+html.fx.fx-joy main a.evbox{box-shadow:0 0 16px rgba(201,162,74,.75);background:linear-gradient(105deg,transparent 42%,rgba(255,226,120,.55) 50%,transparent 58%) 100% 0/300% 100%,var(--gold-soft)}
+html.fx-move.fx-joy main a.evbox{animation:fx-shine 3.4s linear infinite}
+@keyframes fx-shine{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
+html.fx.fx-mourn #v-home .tiles,html.fx.fx-mourn #v-home a.evbox{filter:grayscale(.85)}
 </style>
 </head>
 <body>
@@ -988,6 +1069,8 @@ body.has-upd:has(:is(#v-duas,#v-qadr).on details[open]) .totop,body.has-upd:has(
   <div class="row"><button class="chip" type="button" data-theme-set="auto">تلقائي</button><button class="chip" type="button" data-theme-set="light">نهاري</button><button class="chip" type="button" data-theme-set="dark">ليلي</button></div>
   <p>حجم الخط</p>
   <div class="row"><button class="chip" type="button" data-ui="1">عادي</button><button class="chip" type="button" data-ui="1.15">كبير</button><button class="chip" type="button" data-ui="1.3">أكبر</button></div>
+  <p>التأثيرات البصرية</p>
+  <div class="row"><button class="chip" type="button" data-fx-set="1">تعمل</button><button class="chip" type="button" data-fx-set="0">متوقفة</button></div>
   <p>مشاركة التطبيق</p>
   <div class="row"><button class="chip" type="button" id="qr-open">رمز QR للتطبيق</button></div>
   <p style="margin-top:14px"><button class="btn primary" type="button" data-close>تم</button></p>
@@ -2323,6 +2406,7 @@ function renderHome(){
   renderTodayLinks();
   renderSaved();
   tick();
+  fxHome();
 }
 /* «٣ ساعات و٥ دقائق» بصيغة تأتي بعد كلمة «بعد» */
 function waitText(wait){
@@ -2455,6 +2539,7 @@ function renderTasbih(){
   $('t-phrase').textContent = done ? 'تقبّل الله أعمالكم' : TASBIH[i][0];
   $('t-btn').textContent = done ? '✓' : ar(rest);
   $('t-status').textContent = done ? 'اكتمل التسبيح (١٠٠)' : `من ${ar(TASBIH[i][1])} · المجموع ${ar(beads)} من ١٠٠`;
+  fxBeads(i, rest, done);
 }
 
 /* تنبيه عند إتمام كل فقرة: التكبير ٣٤، ثم التحميد ٣٣، ثم التسبيح ٣٣ */
@@ -4248,9 +4333,198 @@ document.addEventListener('touchstart', autoTouch(() => Infinity), {passive:true
 ['touchend','touchcancel','wheel'].forEach(n => document.addEventListener(n, autoTouch(() => Date.now() + 900), {passive:true}));
 window.addEventListener('hashchange', autoStop);
 
+/* ============ التأثيرات البصرية (تُوقف من الإعدادات، وتسكن إن طلب الهاتف تقليل الحركة) ============ */
+let fxOn = store.get('fx', true) !== false, fxShown = false, fxShowerT = 0;
+const fxCalm = window.matchMedia('(prefers-reduced-motion: reduce)');
+const fxMoves = () => fxOn && !fxCalm.matches;
+const fxRand = (i,k) => { const x = Math.sin(i*127.1 + k*311.7)*43758.5453; return x - Math.floor(x); };
+const fxEl = (tag, cls, parent) => {
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(parent){ e.setAttribute('aria-hidden','true'); parent.append(e); }
+  return e;
+};
+const fxSvg = (tag, attrs, parent) => {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for(const k in attrs) e.setAttribute(k, attrs[k]);
+  if(parent) parent.append(e);
+  return e;
+};
+const fxCandle = parent => {
+  const c = fxEl('span', 'fx-candle fx-only', parent);
+  c.innerHTML = '<i class="h"></i><i class="w"></i><i class="k"></i><i class="f"></i>';
+  return c;
+};
+
+/* القمر: الجزء المضيء بحسب اليوم الهجري (محاقًا فهلالًا فبدرًا ثم يتناقص) */
+function fxLit(r, p){
+  const x = (r*Math.abs(Math.cos(2*Math.PI*p))).toFixed(2);
+  return p <= .5 ? `M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${x} ${r} 0 0 ${p < .25 ? 0 : 1} 0 ${-r}z`
+                 : `M0 ${-r}A${r} ${r} 0 0 0 0 ${r}A${x} ${r} 0 0 ${p > .75 ? 1 : 0} 0 ${-r}z`;
+}
+const fxPhase = d => Math.min(.975, Math.max(.03, (d - .3)/29.5));
+function fxMoonShape(parent){
+  fxSvg('circle', {r:19, fill:'rgba(240,213,140,.10)'}, parent);
+  fxSvg('circle', {r:13, fill:'rgba(255,255,255,.16)', stroke:'rgba(247,230,172,.55)', 'stroke-width':.8}, parent);   /* القرص كاملًا خلف الجزء المضيء */
+  const lit = fxSvg('path', {fill:'#f7e6ac'}, parent);
+  [[-4,-4,2.4],[4,2,3],[-1,7,1.7]].forEach(([cx,cy,r]) => fxSvg('circle', {cx, cy, r, fill:'rgba(150,120,50,.16)'}, parent));
+  return lit;
+}
+
+/* السماء: ألوان تتدرج بحسب مواقيت اليوم نفسه */
+const FX_SKY = {night:['#07142a','#0e2c3d'], fajr:['#1d2452','#7c4262'], rise:['#2b4a72','#97563f'],
+                day:['#0c5373','#19726b'], set:['#36335f','#97502f'], dusk:['#2b2150','#7e3646']};
+function fxSky(h, t){
+  const keys = [[0,'night'],[t.fajr-.8,'night'],[t.fajr+.15,'fajr'],[t.sunrise,'rise'],[t.sunrise+1.8,'day'],
+                [t.maghrib-2,'day'],[t.maghrib-.5,'set'],[t.maghrib+.3,'dusk'],[t.maghrib+1.3,'night'],[24,'night']];
+  let i = 0; while(i < keys.length-2 && keys[i+1][0] <= h) i++;
+  const u = Math.min(1, Math.max(0, (h - keys[i][0])/((keys[i+1][0] - keys[i][0]) || 1)));
+  const mix = n => 'rgb(' + [1,3,5].map(p => {
+    const a = parseInt(FX_SKY[keys[i][1]][n].substr(p,2), 16), b = parseInt(FX_SKY[keys[i+1][1]][n].substr(p,2), 16);
+    return Math.round(a + (b-a)*u);
+  }).join(',') + ')';
+  const stars = h < t.fajr+.3 ? Math.min(1, (t.fajr+.3 - h)/1.1) : h > t.maghrib+.3 ? Math.min(1, h - t.maghrib - .3) : 0;
+  const s = document.documentElement.style;
+  s.setProperty('--sky1', mix(0)); s.setProperty('--sky2', mix(1)); s.setProperty('--stars', stars.toFixed(2));
+  document.documentElement.classList.toggle('fx-starry', stars > .02);
+}
+
+/* ---------- عناصر تُبنى مرة واحدة ---------- */
+const fxHero = document.querySelector('#v-home .hero');
+const fxArch = fxHero.querySelector('.arch svg');   /* في الشكل الجديد فقط */
+{
+  const stars = fxEl('div', 'fx-only fx-layer fx-stars', fxHero);
+  for(let i = 0, made = 0; made < 44; i++){
+    const x = fxRand(i,1)*100, y = fxRand(i,2)*72;
+    if(y < 33 && x > 12 && x < 88) continue;   /* لا نجوم فوق التاريخ */
+    const s = fxEl('i', '', stars), size = 1.3 + fxRand(i,3)*1.8;
+    s.removeAttribute('aria-hidden');
+    s.style.cssText = `left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-duration:${1.4 + fxRand(i,4)*2.4}s;animation-delay:-${fxRand(i,5)*3}s`;
+    made++;
+  }
+  const sparks = fxEl('div', 'fx-only fx-layer fx-sparks', fxHero);
+  for(let i = 0; i < 14; i++)
+    fxEl('i', '', sparks).style.cssText = `left:${4 + fxRand(i,7)*92}%;top:${3 + fxRand(i,8)*62}%;animation-delay:-${fxRand(i,9)*2.6}s`;
+  const azaa = document.createElement('div'); azaa.className = 'fx-azaa';
+  fxCandle(azaa); azaa.append('عظّم الله أجوركم'); fxCandle(azaa);
+  fxHero.insertBefore(azaa, fxHero.querySelector(fxArch ? '.arch' : '.next'));
+
+  /* الإهداء: شمعتان حول الاسم ونور يصعد */
+  const name = document.querySelector('#v-ihda .memorial .name');
+  if(name){
+    fxCandle(name).classList.add('right'); fxCandle(name).classList.add('left');
+    const motes = fxEl('div', 'fx-only fx-motes', name.parentElement);
+    for(let i = 0; i < 22; i++){
+      const size = 2 + fxRand(i,11)*3;
+      fxEl('i', '', motes).style.cssText = `left:${fxRand(i,12)*100}%;width:${size}px;height:${size}px;animation-duration:${9 + fxRand(i,13)*10}s;animation-delay:-${fxRand(i,14)*19}s`;
+    }
+  }
+}
+let fxMoon, fxLitPath, fxDot;
+const fxSmall = document.querySelector('#h-moon path');
+const fxSmallD = fxSmall && fxSmall.getAttribute('d');
+if(fxArch){
+  fxMoon = fxSvg('g', {id:'fx-moon', class:'fx-only', transform:'translate(179 30)'}, fxArch);
+  fxDot = fxSvg('circle', {id:'fx-ring', class:'fx-only', r:8, fill:'none', stroke:'#f0d58c', 'stroke-width':1.8}, fxArch);
+}else{
+  fxMoon = fxSvg('svg', {class:'fx-only fx-moon-c', viewBox:'-20 -20 40 40', 'aria-hidden':'true'});
+  fxHero.append(fxMoon);
+}
+fxLitPath = fxMoonShape(fxMoon);
+
+/* ---------- الرئيسية: السماء والقمر وأجواء المناسبة ---------- */
+function fxClearShower(){
+  clearTimeout(fxShowerT);
+  document.querySelectorAll('.fx-petals').forEach(x => x.remove());
+}
+function fxShower(){
+  fxClearShower();
+  const box = fxEl('div', 'fx-petals', document.body);
+  for(let i = 0; i < 28; i++){
+    const size = 9 + fxRand(i,21)*8;
+    fxEl('i', '', box).style.cssText = `left:${fxRand(i,22)*100}%;width:${size}px;height:${size}px;background:${['#f4a6bd','#ffd9e2','#e9748f','#fbe7a8'][i % 4]};`
+      + `--dx:${Math.round((fxRand(i,23)-.5)*120)}px;--spin:${Math.round(240 + fxRand(i,24)*420)}deg;animation-duration:${4.2 + fxRand(i,25)*2.6}s;animation-delay:${(fxRand(i,26)*4).toFixed(2)}s`;
+  }
+  fxShowerT = setTimeout(fxClearShower, 15000);
+}
+function fxHome(){
+  const c = city(), n = nowIn(c.tz), t = prayerTimes(today, c, method), root = document.documentElement;
+  fxSky(n.h, t);
+  const night = n.h >= t.maghrib || n.h < t.fajr;
+  const d = hijri(n.h >= t.maghrib ? today+1 : today).d, p = fxPhase(d);
+  fxMoon.style.display = night ? '' : 'none';
+  fxLitPath.setAttribute('d', fxLit(13, p));
+  fxMoon.dataset.day = d;
+  if(fxSmall) fxSmall.setAttribute('d', fxOn ? fxLit(6.5, p) : fxSmallD);
+  if(fxDot){
+    const np = nextPrayer(), at = np && {fajr:[338,140], dhuhr:[179,8], maghrib:[20,140]}[np.key];
+    if(at){ fxDot.setAttribute('cx', at[0]); fxDot.setAttribute('cy', at[1]); }
+  }
+  const types = eventsOn(today).map(e => e[2]);
+  /* شهر محرم كله عزاء، والعزاء يتقدم إن اجتمع مع فرح */
+  const mood = hijri(today).m === 1 || types.includes('m') ? 'mourn' : types.includes('j') ? 'joy' : '';
+  root.classList.toggle('fx-mourn', mood === 'mourn');
+  root.classList.toggle('fx-joy', mood === 'joy');
+  if(mood !== 'joy' || !fxMoves()) fxClearShower(), fxShown = false;
+  else if(!fxShown && currentView() === 'home'){ fxShown = true; fxShower(); }   /* الورد مرة عند كل دخول للرئيسية */
+}
+
+/* ---------- المسبحة: حبّة تضيء مع كل تسبيحة ---------- */
+const fxWrap = document.querySelector('.t-wrap');
+const fxBeadRing = fxSvg('svg', {class:'fx-only fx-beads', viewBox:'-110 -110 220 220', 'aria-hidden':'true'}, fxWrap);
+const fxWave = fxEl('div', 'fx-only fx-wave', fxWrap);
+const fxBurst = fxEl('div', 'fx-only fx-burst', fxWrap);
+for(let i = 0; i < 28; i++) fxEl('i', '', fxBurst).style.cssText = `--a:${i*360/28}deg;--r:${Math.round(130 + fxRand(i,31)*45)}px`;
+let fxPrev = beads, fxHold = 0;
+const fxAgain = el => { el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); };
+function fxDrawBeads(total, lit, fresh){
+  if(fxBeadRing.childElementCount !== total){
+    fxBeadRing.textContent = '';
+    for(let i = 0; i < total; i++){
+      const a = -Math.PI/2 - i/total*2*Math.PI;
+      fxSvg('circle', {cx:(100*Math.cos(a)).toFixed(2), cy:(100*Math.sin(a)).toFixed(2), r:6.2}, fxBeadRing);
+    }
+  }
+  [...fxBeadRing.children].forEach((x,i) => {
+    x.classList.toggle('on', i < lit);
+    x.classList.toggle('last', fresh && i === lit-1);
+  });
+}
+function fxBeads(i, rest, done){
+  const step = beads === fxPrev + 1;
+  fxPrev = beads;
+  clearTimeout(fxHold);
+  const now = () => fxDrawBeads(TASBIH[i][1], done ? TASBIH[i][1] : rest, false);
+  if(!step || !fxMoves()){ fxBurst.classList.remove('go'); fxWave.classList.remove('go'); return now(); }
+  fxAgain(fxWave);
+  if(!phaseEnd(beads)) return fxDrawBeads(TASBIH[i][1], rest, true);
+  fxAgain(fxBurst);   /* تمّت فقرة: تضيء الحلقة كاملة ثم تبدأ التالية */
+  if(done) return now();
+  fxDrawBeads(TASBIH[i-1][1], TASBIH[i-1][1], true);
+  fxHold = setTimeout(now, 1100);
+}
+
+/* ---------- زر الإيقاف في الإعدادات ---------- */
+function fxApply(){
+  const root = document.documentElement;
+  root.classList.toggle('fx', fxOn);
+  root.classList.toggle('fx-move', fxMoves());
+  document.querySelectorAll('[data-fx-set]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.fxSet === '1') === fxOn));
+  if(!fxMoves()) fxClearShower(), fxShown = false;
+}
+document.querySelectorAll('[data-fx-set]').forEach(b => b.onclick = () => {
+  fxOn = b.dataset.fxSet === '1';
+  store.set('fx', fxOn);
+  fxApply(); fxHome();
+});
+if(fxCalm.addEventListener) fxCalm.addEventListener('change', () => { fxApply(); fxHome(); });
+fxApply();
+window.addEventListener('hashchange', () => { if(currentView() !== 'home'){ fxClearShower(); fxShown = false; } });
+setInterval(() => { if(currentView() === 'home' && !document.hidden) fxHome(); }, 60000);
+
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = '50753bbcb2';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = '70f426c223';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
