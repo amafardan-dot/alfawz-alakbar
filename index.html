@@ -5,10 +5,10 @@
 <script>(function(me){document.documentElement.dataset.design=me;try{var d=JSON.parse(localStorage.getItem('hadi.design'));if((d==='new'||d==='classic')&&d!==me)location.replace((d==='classic'?'classic.html':location.protocol==='file:'?'index.html':'./')+location.search+location.hash)}catch(e){}})('new')</script>
 <script>(function(){var r=document.documentElement;if(r.dataset.theme)r.dataset.base=r.dataset.theme;try{var t=JSON.parse(localStorage.getItem('hadi.theme')),u=+JSON.parse(localStorage.getItem('hadi.ui'));if(t==='light'||t==='dark')r.dataset.theme=t;if(u>1&&u<=1.3){r.style.fontSize=u*100+'%';r.style.setProperty('--ui',u);r.setAttribute('data-big','')}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الفوز الأكبر</title>
+<title>الفوز العظيم</title>
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="الفوز الأكبر">
-<meta property="og:title" content="الفوز الأكبر">
+<meta property="og:site_name" content="الفوز العظيم">
+<meta property="og:title" content="الفوز العظيم">
 <meta property="og:description" content="التقويم والأدعية والزيارات ومواقيت الصلاة. صدقة جارية عن روح المرحومة فوزية أحمد الفردان وجميع المؤمنين والمؤمنات.">
 <meta property="og:url" content="https://alfawz-alakbar.vercel.app/">
 <meta property="og:image" content="https://alfawz-alakbar.vercel.app/og.png">
@@ -22,8 +22,8 @@
 <meta name="theme-color" content="#0b3b32">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="الفوز الأكبر">
-<meta name="description" content="الفوز الأكبر: المناسبات الشيعية، مواقيت الصلاة، الأدعية والقرآن الكريم. مهدى إلى روح المرحومة فوزية أحمد الفردان وجميع المؤمنين والمؤمنات.">
+<meta name="apple-mobile-web-app-title" content="الفوز العظيم">
+<meta name="description" content="الفوز العظيم: المناسبات الشيعية، مواقيت الصلاة، الأدعية والقرآن الكريم. مهدى إلى روح المرحومة فوزية أحمد الفردان وجميع المؤمنين والمؤمنات.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -620,7 +620,7 @@ html.fx.fx-mourn #v-home .tiles,html.fx.fx-mourn #v-home a.evbox{filter:grayscal
 
 <header class="top">
   <div class="wrap">
-    <h1 id="app-title">الفوز الأكبر</h1>
+    <h1 id="app-title">الفوز العظيم</h1>
     <button class="install" id="install-btn" type="button" hidden>⤓ تثبيت<br>البرنامج</button>
     <button class="hbtn" id="view-btn" type="button" aria-haspopup="dialog" aria-label="الإعدادات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
     <button class="hbtn gs-open" id="gs-open" type="button" aria-haspopup="dialog" aria-label="بحث"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
@@ -1115,7 +1115,7 @@ html.fx.fx-mourn #v-home .tiles,html.fx.fx-mourn #v-home a.evbox{filter:grayscal
   <p class="muted" id="card-note" style="font-size:.82rem"></p>
 </dialog>
 <dialog id="install-dlg" aria-labelledby="install-title">
-  <h3 id="install-title">تثبيت الفوز الأكبر</h3>
+  <h3 id="install-title">تثبيت الفوز العظيم</h3>
   <ol id="install-steps"></ol>
   <p class="muted" style="font-size:.86rem">إن كان البرنامج مثبّتًا من قبل فستجد أيقونته على الشاشة الرئيسية.</p>
   <button class="btn primary" id="install-close" type="button">حسنًا</button>
@@ -2652,7 +2652,7 @@ function renderSuras(){
 }
 
 const VIEWS = ['home','calendar','events','prayer','duas','qadr','quran','ihda','qada'];
-const TITLES = {home:'الفوز الأكبر', calendar:'التقويم الهجري', events:'مناسبات السنة', prayer:'مواقيت الصلاة', duas:'الأدعية والزيارات', qadr:'أعمال ليلة القدر', quran:'القرآن الكريم', ihda:'الإهداء', qada:'وفاء لقضاء الصلوات'};
+const TITLES = {home:'الفوز العظيم', calendar:'التقويم الهجري', events:'مناسبات السنة', prayer:'مواقيت الصلاة', duas:'الأدعية والزيارات', qadr:'أعمال ليلة القدر', quran:'القرآن الكريم', ihda:'الإهداء', qada:'وفاء لقضاء الصلوات'};
 function currentView(){ const v = location.hash.slice(1); return VIEWS.includes(v) ? v : 'home'; }
 function show(){
   const v = currentView();
@@ -2921,7 +2921,7 @@ function saveReader(){
 $('r-body').addEventListener('scroll', () => { clearTimeout(rIdle); rIdle = setTimeout(saveReader, 600); }, {passive:true});
 
 /* ---------- المشاركة ---------- */
-const DEDICATION = 'من تطبيق «الفوز الأكبر» — صدقة جارية عن روح المرحومة فوزية أحمد الفردان وجميع المؤمنين والمؤمنات. نسألكم الفاتحة.';
+const DEDICATION = 'من تطبيق «الفوز العظيم» — صدقة جارية عن روح المرحومة فوزية أحمد الفردان وجميع المؤمنين والمؤمنات. نسألكم الفاتحة.';
 const siteLink = () => window.self === window.top && location.protocol === 'https:' ? '\n' + location.origin + location.pathname.replace(/classic\.html$/, '') : '';
 let shareData = null;
 function openShare(title, body){
@@ -2986,7 +2986,7 @@ function drawCard(){
   };
   const rule = () => { y += 46; g.fillStyle = '#c9a24a'; g.fillRect(W/2-170, y, 340, 3); y += 4; };
   const h = hijri(today), todays = eventsOn(today), next = upcoming().find(x => x.dn > today);
-  text('الفوز الأكبر', 76, '#f1d58a', true, 8);
+  text('الفوز العظيم', 76, '#f1d58a', true, 8);
   y += 26;
   text(WD[gOf(today).wd], 44, '#fff', false, 6);
   text(hText(h), 76, '#f1d58a', true, 14);
@@ -3220,7 +3220,7 @@ function icsFold(line){
   }
   return out;
 }
-const EV_NOTE = 'التاريخ محسوب فلكيًا وقد يتقدم أو يتأخر يومًا بحسب ثبوت الهلال. تطبيق «الفوز الأكبر».';
+const EV_NOTE = 'التاريخ محسوب فلكيًا وقد يتقدم أو يتأخر يومًا بحسب ثبوت الهلال. تطبيق «الفوز العظيم».';
 const evDesc = dn => `${hText(hijri(dn))} — ${EV_NOTE}`;
 function icsFile(items){
   const stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
@@ -4265,7 +4265,7 @@ function remEvent(){
   const s = new Date(now.getFullYear(), now.getMonth(), now.getDate(), +$('rem-hour').value);
   while(s <= now || (r.day !== undefined && s.getDay() !== r.day)) s.setDate(s.getDate() + 1);
   return {r, start:remStamp(s), end:remStamp(new Date(s.getTime() + 30*60000)), title:'قراءة ' + r.name,
-    desc:'تذكير من تطبيق «الفوز الأكبر»\nhttps://alfawz-alakbar.vercel.app/#duas'};
+    desc:'تذكير من تطبيق «الفوز العظيم»\nhttps://alfawz-alakbar.vercel.app/#duas'};
 }
 function paintRem(){
   const v = remEvent();
@@ -4591,7 +4591,7 @@ document.addEventListener('click', e => {
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = '142ae8aac3';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = 'd817177f70';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
