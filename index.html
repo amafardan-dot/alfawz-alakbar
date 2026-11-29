@@ -91,21 +91,18 @@ main a.arch{color:#fff}
 .hero .time.is-next{background:#f0d58c}
 .hero .time.is-next span,.hero .time.is-next b{color:#0b3b32}
 @media (min-width:1080px){.hero,.band{margin-inline:0;border-radius:24px;margin-top:0}.hero{padding-top:10px}.band{padding:14px}}
-.dedic{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;margin-bottom:14px;border-radius:14px;background:var(--gold-soft);border:1px solid #c9a24a;font-size:.88rem;line-height:1.6}
-.dedic>span{flex:1;min-width:0}
-.dedic b{display:inline-block;white-space:nowrap}
-main .dedic a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;background:var(--head2);color:#fff;font-weight:800;text-decoration:none}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;margin-bottom:16px}
+main a.evbox{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;margin-bottom:14px;border-radius:14px;background:var(--gold-soft);border:1px solid #c9a24a;font-size:.88rem;line-height:1.6;color:var(--ink);text-decoration:none}
+.evbox .t{flex:1;min-width:0}
+.evbox .t b{display:block}
+.evbox .t small{display:block;font-size:.78rem;color:var(--muted)}
+.evbox .left{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;min-height:62px;padding:4px 8px;border-radius:12px;background:var(--head2);color:#fff;font-size:.72rem;font-weight:700;line-height:1.3}
+.evbox .left b{font-size:1.4rem;line-height:1.25}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;margin-bottom:16px}
 main .tiles a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--ink);font-weight:700;font-size:min(.84rem,3.7vw);text-align:center;line-height:1.35}
 .tiles i{display:grid;place-items:center;width:60px;height:60px;border-radius:30px 30px 16px 16px;background:var(--surface);border:1px solid var(--line);color:var(--accent)}
-@media (min-width:720px){.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}.tiles a{font-size:.9rem}}
+.tiles .t-ihda i{background:var(--gold-soft);border-color:#c9a24a}
+@media (min-width:720px){.tiles{grid-template-columns:repeat(9,minmax(0,1fr))}.tiles a{font-size:.9rem}}
 .sec{font-size:1rem;margin:0 0 8px}
-main a.nextev{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink)}
-.nextev .d{flex:none;width:62px;text-align:center;border-radius:31px 31px 12px 12px;padding:8px 2px 6px;line-height:1.35;font-size:.74rem;font-weight:700}
-.nextev .d b{display:block;font-size:1.35rem}
-.nextev .t{flex:1;min-width:0}
-.nextev .t b{display:block;font-size:.98rem}
-.nextev .t small{color:var(--muted)}
 .sharecard{width:100%;min-height:50px;margin-bottom:14px;border-radius:14px;background:var(--gold-soft);border:1px solid #c9a24a;color:var(--ink);font-weight:800}
 .searchfield{display:flex;align-items:center;gap:8px;width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;background:#fff;color:#51645c;text-align:start}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
@@ -502,15 +499,13 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
     </a>
     <div class="times" id="h-times"></div>
   </div>
-  <div class="dedic"><span>صدقة جارية لروح المرحومة <b>فوزية أحمد الفردان</b><br>وجميع المؤمنين والمؤمنات</span><a href="#ihda">الفاتحة</a></div>
-  <nav class="tiles" aria-label="الوصول السريع"><a href="#duas" data-dtab="d"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14.5A8 8 0 0 1 9.5 5 8 8 0 1 0 19 14.5z"/><path d="M17 4v4M15 6h4"/></svg></i>الأدعية</a><a href="#duas" data-dtab="z"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 21v-6h12v6"/><path d="M6 15c0-4 3.5-5.5 6-8 2.5 2.5 6 4 6 8"/><path d="M12 7V3"/></svg></i>الزيارات</a><a href="#quran"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C10 4.5 7 4 4 4.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg></i>القرآن</a><a href="#duas" data-dtab="d" data-anchor="t-phrase"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><circle cx="17" cy="6.8" r="1.8"/><circle cx="18.4" cy="12" r="1.8"/><circle cx="15.2" cy="16" r="1.8"/><circle cx="8.8" cy="16" r="1.8"/><circle cx="5.6" cy="12" r="1.8"/><circle cx="7" cy="6.8" r="1.8"/><path d="M12 17v4.5"/></svg></i>المسبحة</a><a href="#calendar"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></i>التقويم</a><a href="#prayer"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i>المواقيت</a><a href="#events"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4.5h12l-2.5 4 2.5 4H6"/></svg></i>المناسبات</a><a href="#qadr"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6h5M12 3v3"/><path d="M8 9.5L12 6l4 3.5 1 7L14.5 20h-5L7 16.5z"/><path d="M12 11v5"/></svg></i>ليلة القدر</a></nav>
+  <a class="evbox" href="#events"><span class="t"><b id="h-ocname"></b><small id="h-ocwhen"></small></span><span class="left" id="h-ocleft"></span></a>
+  <nav class="tiles" aria-label="الوصول السريع"><a href="#duas" data-dtab="d"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14.5A8 8 0 0 1 9.5 5 8 8 0 1 0 19 14.5z"/><path d="M17 4v4M15 6h4"/></svg></i>الأدعية</a><a href="#duas" data-dtab="z"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 21v-6h12v6"/><path d="M6 15c0-4 3.5-5.5 6-8 2.5 2.5 6 4 6 8"/><path d="M12 7V3"/></svg></i>الزيارات</a><a href="#quran"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C10 4.5 7 4 4 4.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg></i>القرآن</a><a href="#duas" data-dtab="d" data-anchor="t-phrase"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><circle cx="17" cy="6.8" r="1.8"/><circle cx="18.4" cy="12" r="1.8"/><circle cx="15.2" cy="16" r="1.8"/><circle cx="8.8" cy="16" r="1.8"/><circle cx="5.6" cy="12" r="1.8"/><circle cx="7" cy="6.8" r="1.8"/><path d="M12 17v4.5"/></svg></i>المسبحة</a><a href="#calendar"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></i>التقويم</a><a href="#prayer"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i>المواقيت</a><a href="#events"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4.5h12l-2.5 4 2.5 4H6"/></svg></i>المناسبات</a><a href="#qadr"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6h5M12 3v3"/><path d="M8 9.5L12 6l4 3.5 1 7L14.5 20h-5L7 16.5z"/><path d="M12 11v5"/></svg></i>ليلة القدر</a><a href="#ihda" class="t-ihda"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5S4.500 15 4.500 9.500A3.800 3.800 0 0 1 12 8a3.800 3.800 0 0 1 7.500 1.500c0 5.500-7.500 10-7.500 10z"/></svg></i>الإهداء</a></nav>
   <a class="card tight qd-link" href="#qada"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11c0-4 4-5.5 7-8 3 2.5 7 4 7 8v10z"/><path d="M8.8 14.5l2.3 2.3 4.2-4.4"/></svg></i><span><b>قضاء الصلاة والصيام</b><small id="qd-homesub">سجّل ما فاتك من صلاة وصيام وتابع قضاءه</small></span></a>
   <div class="card tight" id="h-continue" hidden><h3>تابع من حيث توقفت</h3><div class="links rows" id="h-continue-list"></div></div>
   <div class="card tight" id="h-fav" hidden><h3>المفضلة</h3><div class="links rows" id="h-fav-list"></div></div>
   <h3 class="sec">قراءة اليوم من مفاتيح الجنان</h3>
   <div class="card tight"><div class="links rows" id="h-today"></div></div>
-  <h3 class="sec" id="h-oclabel">المناسبة القادمة</h3>
-  <a class="card nextev" href="#events"><span class="d" id="h-ocbadge"></span><span class="t"><b id="h-ocname"></b><small id="h-ocwhen"></small></span></a>
   <div class="card tight"><div class="links rows"><a href="#qadr">أعمال ليلة القدر<small id="h-qadr"></small></a></div></div>
   <div class="grid2">
     <div class="card"><h3>المناسبات القادمة</h3><div id="h-upcoming"></div><a href="#events" class="muted">كل مناسبات السنة ←</a></div>
@@ -2075,12 +2070,13 @@ function renderHome(){
   const np = nextPrayer();
   timeBoxes($('h-times'), t, np && np.key);
   const up = upcoming(), todays = eventsOn(today), first = todays.length ? {e:todays[0], dn:today} : up[0];
-  $('h-oclabel').textContent = todays.length ? 'مناسبة اليوم' : 'المناسبة القادمة';
   $('h-ocname').textContent = todays.length ? todays.map(e => e[3]).join(' · ') : first.e[3];
-  $('h-ocwhen').textContent = todays.length ? 'اليوم' : `${WD[gOf(first.dn).wd]} ${gText(first.dn)}، ${inDays(first.dn - today)}`;
   const od = hijri(first.dn);
-  $('h-ocbadge').className = 'd ' + first.e[2];
-  $('h-ocbadge').innerHTML = `<b>${ar(od.d)}</b>${HM[od.m-1]}`;
+  const og = gOf(first.dn);   /* الهجري والميلادي في سطر واحد */
+  $('h-ocwhen').textContent = `${WD[og.wd]} ${ar(od.d)} ${HM[od.m-1]} الموافق ${ar(og.d)} ${GM[og.m-1]}`;
+  const rest = first.dn - today, r100 = rest % 100;   /* المربع الأخضر: الأيام المتبقية */
+  $('h-ocleft').innerHTML = !rest ? '<b>اليوم</b>'
+    : `باقي<b>${ar(rest)}</b>${rest === 1 ? 'يوم' : rest === 2 ? 'يومان' : r100 >= 3 && r100 <= 10 ? 'أيام' : r100 >= 11 ? 'يومًا' : 'يوم'}`;
   $('h-upcoming').innerHTML = up.filter(x => x.dn > today).slice(0,5).map(x => evRow(x.e, x.dn, inDays(x.dn - today))).join('');
   const wd = gOf(today).wd;
   $('h-dhikr').textContent = DHIKR[wd][0];
