@@ -213,7 +213,11 @@ details .body{padding:0 14px 14px}
 .memorial .all{font-size:1.2rem;font-weight:800;color:#f1d58a;margin:0 0 10px}
 .memorial .dua{color:#efe6cf}
 .memorial .ayat{color:#fff}
-footer{border-top:1px solid var(--line);padding:18px 0 28px;text-align:center;color:var(--muted);font-size:.85rem}
+footer{border-top:1px solid var(--line);padding:8px 0 12px;text-align:center;color:var(--muted);font-size:.76rem;line-height:1.7}
+.foot-end{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:2px;font-weight:700}
+footer .nm{white-space:nowrap}
+footer .vis-row{margin:0}
+footer .vis-btn{min-height:36px;padding:0 12px;gap:6px;font-size:.76rem}
 .note{border-inline-start:4px solid var(--gold);background:var(--surface2);border-radius:8px;padding:8px 12px;font-size:.86rem;margin-top:10px}
 .src{font-size:.78rem;color:var(--muted);text-align:center;margin:8px 0}
 .install{flex:none;min-height:44px;background:#f0d58c;color:#0b3b32;border:0;border-radius:22px;padding:0 14px;font-weight:800;font-size:.8rem;line-height:1.25;text-align:center}
@@ -947,7 +951,7 @@ main a.qd-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-d
   </div>
   <p class="muted" id="ics-note" role="status"></p>
 </dialog>
-<footer><div class="wrap">الفوز الأكبر<br>صدقة جارية عن روح المرحومة<br>فوزية أحمد الفردان<br>وجميع المؤمنين والمؤمنات<br>نسألكم الدعاء<div style="margin-top:12px;font-weight:700">تصميم أحمد الفردان ٢٠٢٦</div><div class="vis-row"><button type="button" class="vis-btn" id="vis-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>عدد الزوار:</span><b>…</b></button></div></div></footer>
+<footer><div class="wrap">صدقة جارية عن روح المرحومة <span class="nm">فوزية أحمد الفردان</span><br>وجميع المؤمنين والمؤمنات، نسألكم الدعاء<div class="foot-end"><div>تصميم أحمد الفردان ٢٠٢٦</div><div class="vis-row"><button type="button" class="vis-btn" id="vis-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>عدد الزوار:</span><b>…</b></button></div></div></div></footer>
 
 <div class="overlay" id="reader" role="dialog" aria-modal="true" aria-labelledby="r-title">
   <div class="sheet">
