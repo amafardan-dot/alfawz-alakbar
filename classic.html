@@ -528,7 +528,16 @@ html.fx-move .fx-beads circle.last{animation:fx-bead .35s ease-out}
 /* انتقال ناعم بين الصفحات (يدخل من اليمين فلا يُحدث تمريرًا أفقيًا) */
 html.fx-move section.view.on{animation:fx-in .32s ease-out}
 @keyframes fx-in{from{opacity:0;transform:translateX(24px)}}
-@media print{.fx-only,.fx-petals,.fx-azaa{display:none!important}}
+/* تأثير الضغط */
+.fx-rise{position:fixed;z-index:95;width:0;height:0;margin:0;padding:0;pointer-events:none;direction:ltr}
+.fx-rise i{position:absolute;left:0;top:0;translate:-50% -50%;display:grid;place-items:center;font-style:normal;line-height:1;color:#c8921a;opacity:0;filter:drop-shadow(0 0 5px rgba(255,225,130,1)) drop-shadow(0 1px 1px rgba(0,0,0,.35));animation:fx-up .75s cubic-bezier(.2,.7,.3,1) both}
+.fx-rise i>svg,.fx-rise i>img{width:100%;height:100%}
+@keyframes fx-up{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:1}55%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25)}}
+.fx-press{animation:fx-press .28s ease-out}
+.fx-press-wide{animation:fx-press-wide .28s ease-out}
+@keyframes fx-press{40%{scale:.9}}
+@keyframes fx-press-wide{40%{scale:.975}}
+@media print{.fx-only,.fx-petals,.fx-azaa,.fx-rise{display:none!important}}
 .hero>.fx-moon-c{position:absolute;top:12px;left:12px;width:42px;height:42px}
 html.fx.fx-joy .next div:nth-child(2){box-shadow:0 0 16px rgba(241,213,138,.75);background:linear-gradient(105deg,transparent 42%,rgba(255,226,120,.32) 50%,transparent 58%) 100% 0/300% 100%,rgba(255,255,255,.1)}
 html.fx-move.fx-joy .next div:nth-child(2){animation:fx-shine 3.4s linear infinite}
@@ -4361,7 +4370,7 @@ function fxApply(){
   root.classList.toggle('fx', fxOn);
   root.classList.toggle('fx-move', fxMoves());
   document.querySelectorAll('[data-fx-set]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.fxSet === '1') === fxOn));
-  if(!fxMoves()) fxClearShower(), fxShown = false;
+  if(!fxMoves()){ fxClearShower(); fxShown = false; document.querySelectorAll('.fx-rise').forEach(x => x.remove()); }
 }
 document.querySelectorAll('[data-fx-set]').forEach(b => b.onclick = () => {
   fxOn = b.dataset.fxSet === '1';
@@ -4373,9 +4382,67 @@ fxApply();
 window.addEventListener('hashchange', () => { if(currentView() !== 'home'){ fxClearShower(); fxShown = false; } });
 setInterval(() => { if(currentView() === 'home' && !document.hidden) fxHome(); }, 60000);
 
+/* ---------- تأثير الضغط: أيقونة الزر نفسها ترتفع من مكان اللمس ---------- */
+const FX_TAP = 'button, a[href], summary, [role="button"]';
+function fxIconOf(el){
+  /* ١) أيقونة مرسومة داخل الزر */
+  const svg = [...el.querySelectorAll('svg')].find(s => { const w = s.getBoundingClientRect().width; return w > 6 && w <= 48 && !s.closest('.fx-only'); });
+  if(svg){
+    const c = svg.cloneNode(true);
+    ['id','class','width','height','style'].forEach(a => c.removeAttribute(a));
+    c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    return c;
+  }
+  /* ٢) أيقونة سطر الدعاء (خلفية قبل العنوان) */
+  const before = getComputedStyle(el, '::before');
+  const url = before.content !== 'none' && /url\("(data:image\/svg\+xml,[^"]*)"\)/.exec(before.backgroundImage);
+  if(url){
+    const img = new Image(); img.alt = '';
+    img.src = url[1].replace(/stroke='%23[0-9a-fA-F]{3,6}'/g, "stroke='%23c8921a'");
+    return img;
+  }
+  /* ٣) رمز مكتوب في الزر */
+  const sign = el.textContent.match(/\p{Extended_Pictographic}|[✦★☆♡♥✓⤓＋+−]/u);
+  if(sign){ const s = document.createElement('span'); s.textContent = sign[0] + '︎'; return s; }
+  /* ٤) زر بلا أيقونة: نجمة ثمانية */
+  const star = fxSvg('svg', {class:'fx-star8', viewBox:'-12 -12 24 24', fill:'none', stroke:'currentColor', 'stroke-width':2});
+  [0, 45].forEach(a => fxSvg('rect', {x:-7, y:-7, width:14, height:14, transform:`rotate(${a})`}, star));
+  return star;
+}
+function fxRise(x, y, icon, host){
+  const old = document.querySelectorAll('.fx-rise');
+  if(old.length > 2) old[0].remove();   /* الضغط المتتابع لا يتراكم */
+  const box = fxEl('div', 'fx-rise', host), dir = y < 110 ? 1 : -1;   /* قرب أعلى الشاشة تنزل بدل أن تختفي */
+  box.style.cssText = `left:${x}px;top:${y}px`;
+  const at = box.getBoundingClientRect();
+  box.style.cssText = `left:${2*x - at.left}px;top:${2*y - at.top}px`;
+  [[0,46,76,0],[-30,26,50,.08],[30,26,50,.15]].forEach(([dx, size, far, delay]) => {
+    const i = fxEl('i', '', box);
+    i.style.cssText = `--dx:${dx}px;--dy:${dir*far}px;width:${size}px;height:${size}px;font-size:${Math.round(size*.8)}px;animation-delay:${delay}s`;
+    i.append(icon.cloneNode(true));
+  });
+  setTimeout(() => box.remove(), 1100);
+}
+document.addEventListener('click', e => {
+  const el = e.isTrusted && e.target.closest && e.target.closest(FX_TAP);
+  if(!el || el.id === 't-btn' || el.disabled) return;   /* المسبحة لها حبّاتها */
+  const r = el.getBoundingClientRect();
+  if(!r.width) return;
+  const x = e.clientX || r.left + r.width/2, y = e.clientY || r.top + r.height/2;
+  /* نلتقط الأيقونة قبل أن يغيّر الزر الشاشة */
+  const icon = fxIconOf(el), dlg = el.closest('dialog');
+  const face = el.querySelector(':scope > i') || el, press = face.getBoundingClientRect().width > 220 ? 'fx-press-wide' : 'fx-press';
+  requestAnimationFrame(() => {
+    if(!fxMoves()) return;
+    face.classList.remove('fx-press', 'fx-press-wide'); void face.getBoundingClientRect(); face.classList.add(press);
+    setTimeout(() => face.classList.remove(press), 320);
+    fxRise(x, y, icon, dlg && dlg.open ? dlg : document.body);
+  });
+}, true);
+
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = '70f426c223';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = '142ae8aac3';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
