@@ -553,10 +553,7 @@ html.fx.fx-joy .hero{background:radial-gradient(110% 62% at 50% 46%,rgba(255,214
 .fx-sparks i{position:absolute;width:7px;height:7px;background:#ffe9a3;box-shadow:0 0 8px 2px rgba(255,220,120,.85);transform:rotate(45deg) scale(.6);opacity:.55}
 html.fx-move .fx-sparks i{animation:fx-spark 2.6s ease-in-out infinite}
 @keyframes fx-spark{0%,100%{opacity:0;transform:rotate(45deg) scale(.2)}50%{opacity:1;transform:rotate(45deg) scale(1)}}
-.fx-petals{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none;direction:ltr}
 .fx-fireworks{position:fixed;left:0;top:0;width:100%;height:100%;z-index:41;pointer-events:none}
-.fx-petals i{position:absolute;top:-24px;border-radius:80% 0 80% 0;box-shadow:0 1px 3px rgba(0,0,0,.18);opacity:0;animation-name:fx-fall;animation-timing-function:linear;animation-iteration-count:2}
-@keyframes fx-fall{0%{opacity:.9;transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(var(--dx),52vh,0) rotate(calc(var(--spin)/2)) scaleX(.5)}100%{opacity:.75;transform:translate3d(0,108vh,0) rotate(var(--spin))}}
 /* أجواء الوفيات */
 html.fx.fx-mourn .hero{background:linear-gradient(180deg,#07080a,#25131a)}
 .fx-azaa{display:none;align-items:center;justify-content:center;gap:16px;margin-top:6px;font-weight:800;font-size:1.15rem;line-height:1.6;color:#f3e9d2}
@@ -609,7 +606,7 @@ html.fx-move section.view.on{animation:fx-in .32s ease-out}
 .fx-press-wide{animation:fx-press-wide .28s ease-out}
 @keyframes fx-press{40%{scale:.9}}
 @keyframes fx-press-wide{40%{scale:.975}}
-@media print{.fx-only,.fx-petals,.fx-azaa,.fx-rise{display:none!important}}
+@media print{.fx-only,.fx-fireworks,.fx-azaa,.fx-rise{display:none!important}}
 html.fx .hero{position:relative}
 :root[data-big] #fx-moon{transform:translate(179px,25px) scale(.72)}
 html.fx body:has(#v-home.on) header.top{background:var(--sky1)}
@@ -4684,10 +4681,10 @@ function fwDarkPage(){
   }
   return false;
 }
-function fwStart(done){
+function fwStart(){
   fwStop();
   const box = document.createElement('canvas'), g = box.getContext('2d');
-  if(!g) return done();
+  if(!g) return;
   const W = innerWidth, H = innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2), dark = fwDarkPage();
   box.className = 'fx-fireworks'; box.setAttribute('aria-hidden', 'true');
   box.width = W*dpr; box.height = H*dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -4696,7 +4693,7 @@ function fwStart(done){
   const step = now => {
     if(from === null) from = now;
     const t = (now - from)/1000;
-    if(t >= FW_TIME){ fwStop(); return done(); }
+    if(t >= FW_TIME) return fwStop();
     fwDraw(g, W, H, t, dark ? H : fxHero.getBoundingClientRect().bottom);
     fwRaf = requestAnimationFrame(step);
   };
@@ -4704,7 +4701,7 @@ function fwStart(done){
 }
 
 /* ============ التأثيرات البصرية (تُوقف من الإعدادات، وتسكن إن طلب الهاتف تقليل الحركة) ============ */
-let fxOn = store.get('fx', true) !== false, fxShown = false, fxShowerT = 0;
+let fxOn = store.get('fx', true) !== false;
 const fxCalm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const fxMoves = () => fxOn && !fxCalm.matches;
 const fxRand = (i,k) => { const x = Math.sin(i*127.1 + k*311.7)*43758.5453; return x - Math.floor(x); };
@@ -4803,21 +4800,6 @@ if(fxArch){
 fxLitPath = fxMoonShape(fxMoon);
 
 /* ---------- الرئيسية: السماء والقمر وأجواء المناسبة ---------- */
-function fxClearShower(){
-  clearTimeout(fxShowerT);
-  fwStop();
-  document.querySelectorAll('.fx-petals').forEach(x => x.remove());
-}
-function fxShower(){
-  fxClearShower();
-  const box = fxEl('div', 'fx-petals', document.body);
-  for(let i = 0; i < 28; i++){
-    const size = 9 + fxRand(i,21)*8;
-    fxEl('i', '', box).style.cssText = `left:${fxRand(i,22)*100}%;width:${size}px;height:${size}px;background:${['#f4a6bd','#ffd9e2','#e9748f','#fbe7a8'][i % 4]};`
-      + `--dx:${Math.round((fxRand(i,23)-.5)*120)}px;--spin:${Math.round(240 + fxRand(i,24)*420)}deg;animation-duration:${4.2 + fxRand(i,25)*2.6}s;animation-delay:${(fxRand(i,26)*4).toFixed(2)}s`;
-  }
-  fxShowerT = setTimeout(fxClearShower, 15000);
-}
 function fxHome(){
   const c = city(), n = nowIn(c.tz), t = prayerTimes(today, c, method), root = document.documentElement;
   fxSky(n.h, t);
@@ -4836,12 +4818,8 @@ function fxHome(){
   const mood = hijri(today).m === 1 || types.includes('m') ? 'mourn' : types.includes('j') ? 'joy' : '';
   root.classList.toggle('fx-mourn', mood === 'mourn');
   root.classList.toggle('fx-joy', mood === 'joy');
-  if(mood !== 'joy' || !fxMoves()) fxClearShower(), fxShown = false;
-  else if(!fxShown && currentView() === 'home' && !document.hidden){   /* الورد مرة عند كل دخول للرئيسية */
-    fxShown = true;
-    if(fwOwed){ fwOwed = false; fxClearShower(); fwStart(fxShower); }   /* وعند فتح البرنامج تسبقه الألعاب النارية */
-    else fxShower();
-  }
+  if(mood !== 'joy' || !fxMoves()) fwStop();
+  else if(fwOwed && currentView() === 'home' && !document.hidden){ fwOwed = false; fwStart(); }   /* الألعاب النارية مرة عند كل فتح */
 }
 
 /* ---------- المسبحة: حبّة تضيء مع كل تسبيحة ---------- */
@@ -4885,7 +4863,7 @@ function fxApply(){
   root.classList.toggle('fx', fxOn);
   root.classList.toggle('fx-move', fxMoves());
   document.querySelectorAll('[data-fx-set]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.fxSet === '1') === fxOn));
-  if(!fxMoves()){ fxClearShower(); fxShown = false; document.querySelectorAll('.fx-rise').forEach(x => x.remove()); }
+  if(!fxMoves()){ fwStop(); document.querySelectorAll('.fx-rise').forEach(x => x.remove()); }
 }
 document.querySelectorAll('[data-fx-set]').forEach(b => b.onclick = () => {
   fxOn = b.dataset.fxSet === '1';
@@ -4894,10 +4872,10 @@ document.querySelectorAll('[data-fx-set]').forEach(b => b.onclick = () => {
 });
 if(fxCalm.addEventListener) fxCalm.addEventListener('change', () => { fxApply(); fxHome(); });
 fxApply();
-window.addEventListener('hashchange', () => { if(currentView() !== 'home'){ fxClearShower(); fxShown = false; } });
+window.addEventListener('hashchange', () => { if(currentView() !== 'home') fwStop(); });
 /* الرجوع من خلفية الهاتف فتحٌ جديد. وإن تبدّل اليوم في الغياب تولّاه مؤقت اليوم بعد لحظة */
 document.addEventListener('visibilitychange', () => {
-  if(document.hidden){ fxClearShower(); fxShown = false; fwOwed = true; }
+  if(document.hidden){ fwStop(); fwOwed = true; }
   else if(currentView() === 'home' && nowIn(city().tz).dn === today) fxHome();
 });
 setInterval(() => { if(currentView() === 'home' && !document.hidden) fxHome(); }, 60000);
@@ -4962,7 +4940,7 @@ document.addEventListener('click', e => {
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = 'c131204e5b';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = 'e5fa2148f9';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
