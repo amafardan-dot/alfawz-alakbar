@@ -483,6 +483,7 @@ html.fx.fx-joy .hero{background:radial-gradient(110% 62% at 50% 46%,rgba(255,214
 html.fx-move .fx-sparks i{animation:fx-spark 2.6s ease-in-out infinite}
 @keyframes fx-spark{0%,100%{opacity:0;transform:rotate(45deg) scale(.2)}50%{opacity:1;transform:rotate(45deg) scale(1)}}
 .fx-petals{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none;direction:ltr}
+.fx-fireworks{position:fixed;left:0;top:0;width:100%;height:100%;z-index:41;pointer-events:none}
 .fx-petals i{position:absolute;top:-24px;border-radius:80% 0 80% 0;box-shadow:0 1px 3px rgba(0,0,0,.18);opacity:0;animation-name:fx-fall;animation-timing-function:linear;animation-iteration-count:2}
 @keyframes fx-fall{0%{opacity:.9;transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(var(--dx),52vh,0) rotate(calc(var(--spin)/2)) scaleX(.5)}100%{opacity:.75;transform:translate3d(0,108vh,0) rotate(var(--spin))}}
 /* أجواء الوفيات */
@@ -543,6 +544,81 @@ html.fx.fx-joy .next div:nth-child(2){box-shadow:0 0 16px rgba(241,213,138,.75);
 html.fx-move.fx-joy .next div:nth-child(2){animation:fx-shine 3.4s linear infinite}
 @keyframes fx-shine{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
 html.fx.fx-mourn .next div{border-color:rgba(255,255,255,.2)}
+#v-istikhara h2,#v-istikhara h3{margin:0;line-height:1.5;text-wrap:balance}
+#v-istikhara h2{font-size:1.35rem}
+#v-istikhara h3{font-size:1.05rem}
+#v-istikhara p{margin:0}
+#v-istikhara .muted{color:var(--muted);font-size:.88rem}
+#v-istikhara nav ol{list-style:none;margin:0;padding:4px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+#v-istikhara nav button{all:unset;box-sizing:border-box;width:100%;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;font-size:.74rem;font-weight:800;line-height:1.4;color:var(--muted)}
+#v-istikhara nav button b{font-size:1rem}
+#v-istikhara nav button.done{background:var(--tint);color:var(--accent)}
+#v-istikhara nav button[aria-current="step"]{background:var(--head2);color:#fff}
+#v-istikhara nav button:disabled{cursor:default;opacity:.5}
+#v-istikhara .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
+#v-istikhara .checks{display:flex;flex-direction:column}
+#v-istikhara .checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;font-weight:700}
+#v-istikhara .checks input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--primary)}
+#v-istikhara .checks small{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
+#v-istikhara button.btn{font:inherit;font-weight:700;border-radius:12px;border:1px solid var(--primary);min-height:44px;padding:8px 16px;cursor:pointer;background:var(--primary);color:var(--primary-ink)}
+#v-istikhara button.btn.alt{background:var(--surface2);border-color:var(--line);color:var(--ink)}
+#v-istikhara button.btn:disabled{opacity:.45;cursor:default}
+#v-istikhara .row{display:flex;gap:10px;flex-wrap:wrap}
+#v-istikhara .row>*{flex:1 1 160px}
+#v-istikhara textarea,#v-istikhara select,#v-istikhara input[type=number]{font:inherit;width:100%;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+#v-istikhara .quran{font-family:"Amiri Quran",var(--font);font-size:1.55rem;line-height:2.4;text-align:center}
+#v-istikhara .num{color:var(--gold);font-family:var(--font);font-size:.8em;white-space:nowrap}
+#v-istikhara .dua{font-size:1.2rem;line-height:2.1;text-align:center;background:var(--tint);border-radius:14px;padding:14px}
+#v-istikhara .counter{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#v-istikhara .beads{display:flex;gap:8px}
+#v-istikhara .beads i{width:16px;height:16px;border-radius:50%;border:2px solid #c9a24a}
+#v-istikhara .beads i.on{background:#c9a24a}
+#v-istikhara .block{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+#v-istikhara .leaf{border:2px solid #c9a24a;border-radius:20px;background:var(--gold-soft);padding:16px 12px;display:flex;flex-direction:column;gap:8px}
+#v-istikhara .leaf.reveal{animation:is-open .9s ease-out}
+@keyframes is-open{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){#v-istikhara .leaf.reveal{animation:none}}
+#v-istikhara #is-verse{display:flex;flex-direction:column;gap:10px}
+#v-istikhara .ref{text-align:center;font-weight:800;color:var(--gold)}
+#v-istikhara .surah{font-weight:800;text-align:center;background:var(--head2);color:#fff;border-radius:12px;margin:6px 0;padding:4px}
+#v-istikhara .rest{font-size:1.35rem;text-align:justify;text-align-last:center}
+#v-istikhara details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#v-istikhara .panel details{background:var(--surface2)}
+#v-istikhara .panel details select,#v-istikhara .panel details input{background:var(--surface)}
+#v-istikhara #is-choose{display:flex;flex-direction:column;gap:14px}
+#v-istikhara #is-choose[hidden]{display:none}
+#v-istikhara summary{cursor:pointer;font-weight:700}
+#v-istikhara details>*+*{margin-top:10px}
+#v-istikhara details ul{padding-inline-start:20px;margin-bottom:0}
+#v-istikhara a{color:var(--accent)}
+#v-istikhara table{width:100%;border-collapse:collapse;font-size:.88rem}
+#v-istikhara th,#v-istikhara td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:start;vertical-align:top}
+#v-istikhara th{color:var(--muted)}
+#v-istikhara tr.today{background:var(--tint);font-weight:700}
+#v-istikhara .verdicts{display:flex;flex-direction:column;gap:8px}
+#v-istikhara .verdicts button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:14px;padding:10px 14px}
+#v-istikhara .verdicts button b{color:var(--c);font-size:1.05rem;display:block}
+#v-istikhara .verdicts button span{font-size:.88rem;color:var(--muted)}
+#v-istikhara .verdicts button[aria-pressed="true"]{background:var(--tint);border-color:var(--c)}
+#v-istikhara #is-manual{display:flex;flex-direction:column;gap:14px}
+#v-istikhara #is-manual[hidden]{display:none}
+#v-istikhara .hukm{border:1px solid var(--c);border-inline-start:8px solid var(--c);border-radius:14px;background:var(--surface2);padding:12px 14px;text-align:center}
+#v-istikhara .hukm b{display:block;color:var(--c);font-size:1.5rem;font-weight:800}
+#v-istikhara .hukm span{font-weight:700}
+#v-istikhara #is-tf p{margin-top:8px;line-height:2.1}
+#v-istikhara #is-tf mark{background:var(--gold-soft);color:var(--gold);font-weight:700;border-radius:4px;padding:0 2px}
+#v-istikhara .note{background:var(--gold-soft);border:1px solid #c9a24a;border-radius:14px;padding:10px 14px}
+#v-istikhara{--good:#12634a;--stop:#8e1f32;--mid:#6e5310}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #v-istikhara{--good:#8bddb8;--stop:#ffa3af;--mid:#e5c874}}
+:root[data-theme="dark"] #v-istikhara{--good:#8bddb8;--stop:#ffa3af;--mid:#e5c874}
+#v-istikhara [hidden]{display:none!important}
+#v-istikhara .is-wrap{display:flex;flex-direction:column;gap:14px;max-width:660px;margin:0 auto}
+#v-istikhara .is-hadith{text-align:center;gap:6px}
+#v-istikhara .is-hadith blockquote{margin:0;font-weight:800;color:var(--gold);line-height:1.9}
+#v-istikhara .credit{font-size:.78rem;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+#v-istikhara .credit bdi{white-space:nowrap}
+#v-istikhara{--accent:var(--gold);--tint:var(--surface2);--head2:var(--primary)}
+@media (min-width:720px){#v-istikhara .panel{scroll-margin-top:60px}}
 </style>
 </head>
 <body>
@@ -573,6 +649,7 @@ html.fx.fx-mourn .next div{border-color:rgba(255,255,255,.2)}
     <a href="#events">المناسبات</a>
     <a href="#prayer">المواقيت</a>
     <a href="#qada">القضاء</a>
+    <a href="#istikhara">الاستخارة</a>
     <a href="#duas">الأدعية</a>
     <a href="#qadr">ليلة القدر</a>
     <a href="#quran">القرآن</a>
@@ -602,6 +679,7 @@ html.fx.fx-mourn .next div{border-color:rgba(255,255,255,.2)}
     <div class="times" id="h-times"></div>
   </div>
   <a class="card tight qd-link" href="#qada"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11c0-4 4-5.5 7-8 3 2.5 7 4 7 8v10z"/><path d="M8.8 14.5l2.3 2.3 4.2-4.4"/></svg></i><span><b>قضاء الصلاة والصيام</b><small id="qd-homesub">سجّل ما فاتك من صلاة وصيام وتابع قضاءه</small></span></a>
+  <a class="card tight qd-link" href="#istikhara"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg></i><span><b>الاستخارة بالقرآن</b><small>على طريقة أهل البيت (ع): الشروط والآداب ثم فتح المصحف</small></span></a>
   <div class="card tight"><div class="links rows"><a href="#qadr">أعمال ليلة القدر<small id="h-qadr"></small></a></div></div>
   <div class="card tight" id="h-continue" hidden><h3>تابع من حيث توقفت</h3><div class="links rows" id="h-continue-list"></div></div>
   <div class="card tight" id="h-fav" hidden><h3>المفضلة</h3><div class="links rows" id="h-fav-list"></div></div>
@@ -924,6 +1002,139 @@ html.fx.fx-mourn .next div{border-color:rgba(255,255,255,.2)}
   <div class="qd-toast" id="qd-toast" role="status" hidden><span id="qd-toastText"></span><button type="button" id="qd-toastUndo" data-qact="undo">تراجع</button></div>
 </section>
 
+<section class="view" id="v-istikhara">
+<h2>الاستخارة بالقرآن الكريم</h2>
+<div class="is-wrap">
+  <div class="panel is-hadith">
+    <blockquote>«افْتَحِ المُصْحَفَ، فانْظُرْ إلى أوَّلِ ما تَرى فَخُذْ بِهِ، إنْ شاءَ اللَّهُ»</blockquote>
+    <p class="muted">الإمام الصادق عليه السلام، لمن حار رأيه في أمر. على طريقة أهل البيت عليهم السلام.</p>
+  </div>
+
+  <nav aria-label="مراحل الاستخارة"><ol id="is-rail"></ol></nav>
+
+  <section class="panel" id="is-p0">
+    <h2>الشروط</h2>
+    <p class="muted">اقرأ كل شرط، وأشّر عليه إن كان متحققًا. لا تنتقل اللوحة حتى تتحقق جميعها.</p>
+    <div class="checks" id="is-cond"></div>
+    <p id="is-condLeft" class="muted" aria-live="polite"></p>
+    <button class="btn" id="is-go0">الشروط متحققة، تابع</button>
+  </section>
+
+  <section class="panel" id="is-p1" hidden>
+    <h2>الآداب</h2>
+    <p class="muted">هذه آداب يُستحسن مراعاتها. أشّر على ما تيسّر لك منها.</p>
+    <div class="checks" id="is-adab"></div>
+    <p class="note" id="is-todayNote"></p>
+    <button class="btn" id="is-go1">تهيأتُ، تابع</button>
+  </section>
+
+  <section class="panel" id="is-p2" hidden>
+    <h2>النية</h2>
+    <p>أحضر قلبك، وحدّد أمرًا <b>واحدًا</b> بصيغة فعلٍ تُقدم عليه، مثل: «أن أقبل هذا العمل».</p>
+    <label for="is-niyya">أستخير الله تعالى في:</label>
+    <textarea id="is-niyya" rows="3" placeholder="الكتابة اختيارية، والنية محلها القلب"></textarea>
+    <p class="muted">ما تكتبه يبقى في هذه الصفحة ولا يُرسل إلى أحد.</p>
+    <button class="btn" id="is-go2">نويتُ</button>
+  </section>
+
+  <section class="panel" id="is-p3" hidden>
+    <h2>الأذكار والدعاء</h2>
+    <div class="block">
+      <h3>١. سورة الإخلاص ثلاث مرات</h3>
+      <p class="quran">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ<br>قُلْ هُوَ ٱللَّهُ أَحَدٌ&nbsp;<span class="num">﴿١﴾</span> ٱللَّهُ ٱلصَّمَدُ&nbsp;<span class="num">﴿٢﴾</span> لَمْ يَلِدْ وَلَمْ يُولَدْ&nbsp;<span class="num">﴿٣﴾</span> وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ&nbsp;<span class="num">﴿٤﴾</span></p>
+      <div class="counter"><div class="beads" id="is-b-ikh" aria-label="عدد المرات"><i></i><i></i><i></i></div><button class="btn alt" id="is-ikh">قرأتُها مرة</button></div>
+    </div>
+    <div class="block">
+      <h3>٢. الصلاة على محمد وآل محمد ثلاث مرات</h3>
+      <p class="dua">اللَّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ</p>
+      <div class="counter"><div class="beads" id="is-b-sal" aria-label="عدد المرات"><i></i><i></i><i></i></div><button class="btn alt" id="is-sal">صلّيتُ مرة</button></div>
+    </div>
+    <div class="block">
+      <h3>٣. الدعاء</h3>
+      <p class="dua">اللَّهُمَّ تَفَاءَلْتُ بِكِتَابِكَ، وَتَوَكَّلْتُ عَلَيْكَ، فَأَرِنِي مِنْ كِتَابِكَ مَا هُوَ مَكْتُومٌ مِنْ سِرِّكَ المَكْنُونِ فِي غَيْبِكَ</p>
+      <div class="checks"><label for="is-dua"><input type="checkbox" id="is-dua"><span>قرأتُ الدعاء</span></label></div>
+    </div>
+    <button class="btn" id="is-go3">إلى فتح المصحف</button>
+  </section>
+
+  <section class="panel" id="is-p4" hidden>
+    <h2>فتح المصحف</h2>
+    <div id="is-choose">
+      <p>سمِّ الله واضغط الزر، فيختار البرنامج عشوائيًا صفحة يمنى من المصحف، ويأخذ <b>أول آية في أعلاها</b>. وذلك مرة واحدة لهذه النية.</p>
+      <button class="btn" id="is-openApp">بسم الله، افتح المصحف</button>
+      <p id="is-loadMsg" class="muted" role="status"></p>
+      <details id="is-mineBox">
+        <summary>أو: أفتح مصحفي بيدي</summary>
+        <p>سمِّ الله، وافتح المصحف دون تعمّد موضع، وانظر إلى أول آية في أعلى الصفحة اليمنى. ثم اخترها هنا لعرضها مع سياقها.</p>
+        <div class="row">
+          <div><label for="is-sura">السورة</label><select id="is-sura"></select></div>
+          <div><label for="is-aya">رقم الآية</label><input type="number" id="is-aya" min="1" value="1" inputmode="numeric"></div>
+        </div>
+        <p id="is-mineErr" style="color:var(--stop)" role="alert"></p>
+        <div class="row"><button class="btn" id="is-showMine">اعرض الآية</button><button class="btn alt" id="is-skipMine">تابع دون عرضها</button></div>
+      </details>
+    </div>
+    <div id="is-opened" hidden>
+      <p>تمّ فتح المصحف لهذه النية.</p>
+      <button class="btn" id="is-go4">اعرض النتيجة</button>
+    </div>
+  </section>
+
+  <section class="panel" id="is-p5" hidden>
+    <h2>النتيجة</h2>
+    <p id="is-myNiyya" class="note" hidden></p>
+    <div id="is-verse"></div>
+    <div id="is-manual">
+    <h3>ماذا تفهم من الآية بالنسبة لأمرك؟</h3>
+    <p class="muted">لا يوجد حكم جاهز هنا. تأمّل معنى الآية وسياقها، وإن لم يتضح لك فاسأل عالمًا عارفًا بالقرآن.</p>
+    <div class="verdicts" id="is-verdicts">
+      <button data-v="good" style="--c:var(--good)" aria-pressed="false"><b>أمرٌ أو بشارة</b><span>رحمة، وعد بخير، حثّ على الفعل</span></button>
+      <button data-v="stop" style="--c:var(--stop)" aria-pressed="false"><b>نهيٌ أو تحذير</b><span>وعيد، عذاب، ذمّ، زجر عن الفعل</span></button>
+      <button data-v="mid" style="--c:var(--mid)" aria-pressed="false"><b>غير واضحة</b><span>لا يظهر منها أمر ولا نهي</span></button>
+    </div>
+    </div>
+    <div id="is-advice" class="note" aria-live="polite" hidden></div>
+    <div class="block">
+      <button class="btn alt" id="is-again">استخارة لأمر آخر</button>
+      <div id="is-confirm" hidden>
+        <p>لا تُعاد الاستخارة للأمر نفسه إلا إذا تبدّل الموضوع أو بعض خصوصياته، كأن تتصدّق.</p>
+        <div class="row"><button class="btn" id="is-yes">الأمر مختلف، ابدأ</button><button class="btn alt" id="is-no">إلغاء</button></div>
+      </div>
+    </div>
+  </section>
+
+  <details>
+    <summary>أحكام وأسئلة (خلاصة أجوبة مكتب السيد السيستاني)</summary>
+    <ul>
+      <li>القدر المتيقن من مشروعية الاستخارة هو حال التحيّر بعد الاستشارة.</li>
+      <li>يجوز الاعتماد على الاستخارة بالقرآن بعد العجز عن رفع الحيرة بالتفكير وسؤال أهل الخبرة. وهي ترجّح أحد الخيارين ولا تكشف الغيب.</li>
+      <li>وقتها المفضل بعد صلاة واجبة أو مستحبة، وأفضله قبل طلوع الشمس يوم الجمعة.</li>
+      <li>إذا خرجت جيدة جاز لك مع ذلك ترك الأمر.</li>
+      <li>مخالفة الاستخارة ليست حرامًا، لكنها قد تورث الندم، إلا مع تبدّل الموضوع كالتصدّق قبل العمل.</li>
+      <li>لا بأس بها في الزواج بعد التدبر والمشاورة وبقاء الحيرة.</li>
+      <li>لا ينبغي للأب أن يستخير في زواج ابنته من كفؤ إلا إذا طلبت هي ذلك.</li>
+    </ul>
+    <p class="muted">راجع مرجع تقليدك، فقد تختلف التفاصيل.</p>
+  </details>
+
+  <details>
+    <summary>ماذا قال صاحب الميزان عن الاستخارة؟</summary>
+    <p>بحث العلامة الطباطبائي المسألة عند تفسير الآية ٩٠ وما بعدها من سورة المائدة (الجزء السادس). وخلاصة كلامه:</p>
+    <ul>
+      <li>الاستخارة غير «الاستقسام بالأزلام» المحرّم، ولا يصح الاستدلال بالآية على تحريمها.</li>
+      <li>موضعها حين يبقى الإنسان متحيرًا بعد التفكير والمشاورة، فيتوجه إلى ربه.</li>
+      <li>لا تكشف الغيب، وإنما تعيّن الفعل أو الترك «من غير إيجاب ولا تحريم».</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>الأوقات المشهورة للاستخارة</summary>
+    <p class="muted">هذه الساعات مشهورة بين المؤمنين ولم يرد بها حديث عن أهل البيت عليهم السلام، فليست شرطًا. وتختلف الجداول قليلًا بين المصادر.</p>
+    <table><thead><tr><th>اليوم</th><th>الأوقات الحسنة</th></tr></thead><tbody id="is-times"></tbody></table>
+  </details>
+</div>
+</section>
+
 <section class="view" id="v-quran">
   <h2>القرآن الكريم</h2>
   <div class="card">
@@ -1093,7 +1304,7 @@ html.fx.fx-mourn .next div{border-color:rgba(255,255,255,.2)}
   <p class="muted" id="ics-note" role="status"></p>
 </dialog>
 <dialog class="pop" id="more-dlg" aria-label="بقية الأقسام">
-  <div class="links"><a href="#qada">قضاء الصلاة والصيام</a><a href="#calendar">التقويم</a><a href="#events">المناسبات</a><a href="#qadr">ليلة القدر</a><a href="#ihda">الإهداء</a></div>
+  <div class="links"><a href="#qada">قضاء الصلاة والصيام</a><a href="#istikhara">الاستخارة</a><a href="#calendar">التقويم</a><a href="#events">المناسبات</a><a href="#qadr">ليلة القدر</a><a href="#ihda">الإهداء</a></div>
   <button class="btn" type="button" data-close>إغلاق</button>
 </dialog>
 <footer><div class="wrap">صدقة جارية عن روح المرحومة <span class="nm">فوزية أحمد الفردان</span><br>وجميع المؤمنين والمؤمنات، نسألكم الدعاء<div class="foot-end"><div>تصميم أحمد الفردان ٢٠٢٦</div><div class="vis-row"><button type="button" class="vis-btn" id="vis-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>عدد الزوار:</span><b>…</b></button></div></div></div></footer>
@@ -2558,7 +2769,7 @@ function renderSuras(){
     || '<p class="muted">لا توجد سورة بهذا الاسم.</p>';
 }
 
-const VIEWS = ['home','calendar','events','prayer','duas','qadr','quran','ihda','qada'];
+const VIEWS = ['home','calendar','events','prayer','duas','qadr','quran','ihda','qada','istikhara'];
 function currentView(){ const v = location.hash.slice(1); return VIEWS.includes(v) ? v : 'home'; }
 function show(){
   const v = currentView();
@@ -2573,7 +2784,7 @@ function show(){
   document.querySelectorAll('.bnav a, #more-dlg a').forEach(a => a.hash === '#'+v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   $('more-btn').toggleAttribute('aria-current', !!document.querySelector('#more-dlg a[aria-current]'));
   if($('more-dlg').open) $('more-dlg').close();
-  ({home:renderHome, calendar:renderCalendar, events:renderEvents, prayer:renderPrayer, duas:renderDuas, qadr:renderQadr, quran:()=>{renderKhatma();renderSuras();paintOffline();syncKhatma();}, ihda:renderAmw, qada:renderQada})[v]();
+  ({home:renderHome, calendar:renderCalendar, events:renderEvents, prayer:renderPrayer, duas:renderDuas, qadr:renderQadr, quran:()=>{renderKhatma();renderSuras();paintOffline();syncKhatma();}, ihda:renderAmw, qada:renderQada, istikhara:renderIstikhara})[v]();
   window.scrollTo(0,0);
 }
 
@@ -3255,6 +3466,7 @@ async function paintOffline(){
     ['quran','ختمة القرآن','ختمة الأجزاء الجزء القرآن','k-grid'],
     ['qada','قضاء الصلاة','قضاء الصلاة الفوائت الفائتة فائتة قضيت وفاء حاسبة الورد','qd-mode-salah'],
     ['qada','قضاء الصيام','قضاء الصيام الصوم صوم قضاء رمضان الفدية الكفارة وفاء','qd-mode-sawm'],
+    ['istikhara','الاستخارة بالقرآن','الاستخاره استخارة خيره الخيرة خيرة المصحف القرآن الحيرة'],
     ['duas','تعقيبات الصلوات','تعقيبات الصلوات تعقيب بعد الصلاة الفريضة الصبح الفجر الظهر العصر المغرب العشاء','h-taq'],
     ['ihda','صلاة ليلة الدفن (الوحشة)','صلاة ليلة الدفن الوحشة المتوفى الميت القبر','h-wahsha'],
     ['ihda','أمواتي','أمواتي المتوفين ذكرى الوفاة الفاتحة تذكير','h-amw'],
@@ -4193,6 +4405,143 @@ document.addEventListener('touchstart', autoTouch(() => Infinity), {passive:true
 ['touchend','touchcancel','wheel'].forEach(n => document.addEventListener(n, autoTouch(() => Date.now() + 900), {passive:true}));
 window.addEventListener('hashchange', autoStop);
 
+/* ============ ألعاب نارية في أيام الفرح: خمس ثوانٍ عند كل فتحٍ للبرنامج أو رجوعٍ إليه ============ */
+/* الرسم دالةٌ في الزمن وحده، بلا حالة تتراكم */
+const FW_TIME = 5, FW_RISE = .55;
+const FW_COLORS = {   /* [فوق الأرضية الداكنة، قلبه] [فوق الأرضية الفاتحة، قلبه] */
+  gold:   [['#ffd45e','#fff4c8'], ['#d18f00','#f2b92e']],
+  rose:   [['#ff6f9c','#ffd3e0'], ['#d92d63','#f2668f']],
+  emerald:[['#3ee6a6','#d6ffee'], ['#07915f','#22bd85']],
+  sky:    [['#52c9ff','#d8f3ff'], ['#0a7fb8','#2ea9e0']],
+  violet: [['#bd9bff','#ece2ff'], ['#7442c9','#9a6fe6']]
+};
+/* t: لحظة الإطلاق، x و y: موضع الانفجار نسبةً إلى الشاشة، r: نصف القطر نسبةً إلى العرض */
+const FW_SHOTS = [
+  {t:0,    x:.30, y:.25, c:'gold',    s:'peony', r:.33},
+  {t:.35,  x:.73, y:.16, c:'rose',    s:'peony', r:.29},
+  {t:.85,  x:.54, y:.37, c:'emerald', s:'ring',  r:.34},
+  {t:1.35, x:.21, y:.46, c:'sky',     s:'peony', r:.28},
+  {t:1.7,  x:.79, y:.38, c:'gold',    s:'willow',r:.31},
+  {t:2.2,  x:.50, y:.24, c:'gold',    s:'star',  r:.40},
+  {t:2.85, x:.23, y:.29, c:'violet',  s:'peony', r:.31},
+  {t:2.98, x:.77, y:.27, c:'emerald', s:'peony', r:.31},
+  {t:3.12, x:.50, y:.47, c:'rose',    s:'ring',  r:.36}
+];
+/* نقاط محيط النجمة الثمانية (مربعان متقاطعان) */
+const FW_STAR = (() => {
+  const v = [], out = [];
+  for(let i = 0; i < 16; i++){ const a = i*Math.PI/8 - Math.PI/2, r = i % 2 ? .765 : 1; v.push([Math.cos(a)*r, Math.sin(a)*r]); }
+  for(let i = 0; i < 16; i++) for(let k = 0; k < 5; k++){
+    const a = v[i], b = v[(i+1) % 16], u = k/5;
+    out.push([a[0] + (b[0]-a[0])*u, a[1] + (b[1]-a[1])*u]);
+  }
+  return out;
+})();
+function fwParts(shot, n){
+  const rnd = (i,k) => fxRand(i + n*211, k + 40), out = [];
+  const add = (dx, dy, core, size) => out.push({dx, dy, core, size, seed: out.length});
+  const fan = (count, lo, hi, core, size) => {
+    for(let i = 0; i < count; i++){
+      const a = (i + rnd(i,1)*.7)/count*2*Math.PI, f = lo + (hi-lo)*Math.sqrt(rnd(i + (core ? 400 : 0),2));
+      add(Math.cos(a)*f, Math.sin(a)*f, core, size*(.75 + rnd(i,3)*.5));
+    }
+  };
+  if(shot.s === 'peony'){ fan(62, .62, 1, false, 1); fan(26, .15, .55, true, .85); }
+  if(shot.s === 'ring'){ for(let i = 0; i < 44; i++){ const a = i/44*2*Math.PI; add(Math.cos(a), Math.sin(a), false, 1.1); } fan(24, .1, .45, true, .9); }
+  if(shot.s === 'willow'){ fan(70, .35, 1, false, .85); }
+  if(shot.s === 'star'){ FW_STAR.forEach(([x,y]) => add(x, y, false, 1.05)); fan(14, .05, .25, true, 1); }
+  return out;
+}
+const fwCache = new Map();
+function fwDraw(g, W, H, t, split){   /* split: حدّ الأرضية الداكنة من أعلى الشاشة */
+  g.clearRect(0, 0, W, H);
+  g.globalCompositeOperation = split >= H ? 'lighter' : 'source-over';
+  g.lineCap = 'round';
+  const unit = Math.min(W, 520), end = t > FW_TIME - .35 ? Math.max(0, (FW_TIME - t)/.35) : 1;
+  const line = (x1, y1, x2, y2, w, color, a) => {
+    g.globalAlpha = a*end; g.strokeStyle = color; g.lineWidth = w;
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+  };
+  FW_SHOTS.forEach((shot, n) => {
+    const since = t - shot.t;
+    if(since < 0) return;
+    const cx = shot.x*W, cy = shot.y*H, inks = y => FW_COLORS[shot.c][y < split ? 0 : 1], [color, core] = inks(cy);
+    if(since < FW_RISE){   /* الصاروخ صاعدًا بذيله */
+      const at = u => { const e = 1 - Math.pow(1 - Math.max(0,u), 2.2);
+        return [cx + (n % 2 ? 1 : -1)*(1-e)*unit*.05, H*1.02 + (cy - H*1.02)*e]; };
+      for(let k = 0; k < 8; k++){
+        const [x1,y1] = at((since - k*.01)/FW_RISE), [x2,y2] = at((since - (k+1)*.01)/FW_RISE);
+        line(x1, y1, x2, y2, 3 - k*.3, inks(y1)[k < 2 ? 1 : 0], .85*(1 - k/8));
+      }
+      const [hx,hy] = at(since/FW_RISE);
+      g.globalAlpha = .95*end; g.fillStyle = inks(hy)[1]; g.beginPath(); g.arc(hx, hy, 2.4, 0, 2*Math.PI); g.fill();
+      for(let k = 0; k < 6; k++){   /* شرر يتساقط من الصاروخ */
+        const lag = .03 + k*.022, [px,py] = at((since - lag)/FW_RISE);
+        g.globalAlpha = (1 - k/6)*.6*end; g.fillStyle = inks(py)[0];
+        g.beginPath(); g.arc(px + (fxRand(n*13 + k, Math.floor(t*24))-.5)*11, py + k*2, 1.2, 0, 2*Math.PI); g.fill();
+      }
+      return;
+    }
+    const tau = since - FW_RISE, willow = shot.s === 'willow', star = shot.s === 'star';
+    const life = willow ? 1.9 : star ? 1.6 : 1.35;
+    if(tau > life) return;
+    if(tau < .24){   /* ومضة الانفجار */
+      const R = unit*.24, glow = g.createRadialGradient(cx, cy, 0, cx, cy, R);
+      glow.addColorStop(0, color); glow.addColorStop(1, 'transparent');
+      g.globalAlpha = (1 - tau/.24)*(cy < split ? .5 : .3); g.fillStyle = glow;
+      g.fillRect(cx - R, cy - R, R*2, R*2);
+    }
+    if(!fwCache.has(n)) fwCache.set(n, fwParts(shot, n));
+    const drag = willow ? 2.2 : star ? 4.6 : 3.4, grav = unit*(willow ? .16 : star ? .035 : .09), R = shot.r*unit;
+    const where = (p, s) => { const grow = 1 - Math.exp(-drag*s); return [cx + p.dx*R*grow, cy + p.dy*R*grow + .5*grav*s*s]; };
+    const fade = tau < life*.55 ? 1 : 1 - (tau - life*.55)/(life*.45);
+    const back = willow ? .2 : star ? .035 : .085;
+    fwCache.get(n).forEach(p => {
+      let a = fade;
+      if(tau > life*.6 && fxRand(p.seed + n*97, Math.floor(t*18)) < .38) a *= .2;   /* تلألؤ قبل الانطفاء */
+      const [x1,y1] = where(p, tau), [x0,y0] = where(p, Math.max(0, tau - back));
+      const bright = y1 < split, c = inks(y1)[p.core ? 1 : 0], w = 2.5*p.size;
+      if(bright) line(x0, y0, x1, y1, w*2.6, c, a*.16);
+      line(x0, y0, x1, y1, w*(willow ? .75 : 1), c, a*(willow ? .6 : .8));
+      g.globalAlpha = a*end; g.fillStyle = tau < .3 ? (bright ? '#fff' : inks(y1)[1]) : c;
+      g.beginPath(); g.arc(x1, y1, w*.68, 0, 2*Math.PI); g.fill();
+    });
+  });
+  g.globalAlpha = 1;
+}
+/* مستحقّةٌ مع كل فتح، وتُستهلك عند أول ظهورٍ للرئيسية في يوم فرح */
+let fwOwed = true, fwRaf = 0, fwBox = null;
+function fwStop(){
+  cancelAnimationFrame(fwRaf);
+  if(fwBox) fwBox.remove();
+  fwBox = null;
+}
+function fwDarkPage(){
+  for(const el of [document.body, document.documentElement]){
+    const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+    if(m && !(m.length > 3 && +m[3] === 0)) return +m[0] + +m[1] + +m[2] < 384;
+  }
+  return false;
+}
+function fwStart(done){
+  fwStop();
+  const box = document.createElement('canvas'), g = box.getContext('2d');
+  if(!g) return done();
+  const W = innerWidth, H = innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2), dark = fwDarkPage();
+  box.className = 'fx-fireworks'; box.setAttribute('aria-hidden', 'true');
+  box.width = W*dpr; box.height = H*dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  document.body.append(fwBox = box);
+  let from = null;
+  const step = now => {
+    if(from === null) from = now;
+    const t = (now - from)/1000;
+    if(t >= FW_TIME){ fwStop(); return done(); }
+    fwDraw(g, W, H, t, dark ? H : fxHero.getBoundingClientRect().bottom);
+    fwRaf = requestAnimationFrame(step);
+  };
+  fwRaf = requestAnimationFrame(step);
+}
+
 /* ============ التأثيرات البصرية (تُوقف من الإعدادات، وتسكن إن طلب الهاتف تقليل الحركة) ============ */
 let fxOn = store.get('fx', true) !== false, fxShown = false, fxShowerT = 0;
 const fxCalm = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -4295,6 +4644,7 @@ fxLitPath = fxMoonShape(fxMoon);
 /* ---------- الرئيسية: السماء والقمر وأجواء المناسبة ---------- */
 function fxClearShower(){
   clearTimeout(fxShowerT);
+  fwStop();
   document.querySelectorAll('.fx-petals').forEach(x => x.remove());
 }
 function fxShower(){
@@ -4326,7 +4676,11 @@ function fxHome(){
   root.classList.toggle('fx-mourn', mood === 'mourn');
   root.classList.toggle('fx-joy', mood === 'joy');
   if(mood !== 'joy' || !fxMoves()) fxClearShower(), fxShown = false;
-  else if(!fxShown && currentView() === 'home'){ fxShown = true; fxShower(); }   /* الورد مرة عند كل دخول للرئيسية */
+  else if(!fxShown && currentView() === 'home' && !document.hidden){   /* الورد مرة عند كل دخول للرئيسية */
+    fxShown = true;
+    if(fwOwed){ fwOwed = false; fxClearShower(); fwStart(fxShower); }   /* وعند فتح البرنامج تسبقه الألعاب النارية */
+    else fxShower();
+  }
 }
 
 /* ---------- المسبحة: حبّة تضيء مع كل تسبيحة ---------- */
@@ -4380,6 +4734,11 @@ document.querySelectorAll('[data-fx-set]').forEach(b => b.onclick = () => {
 if(fxCalm.addEventListener) fxCalm.addEventListener('change', () => { fxApply(); fxHome(); });
 fxApply();
 window.addEventListener('hashchange', () => { if(currentView() !== 'home'){ fxClearShower(); fxShown = false; } });
+/* الرجوع من خلفية الهاتف فتحٌ جديد. وإن تبدّل اليوم في الغياب تولّاه مؤقت اليوم بعد لحظة */
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden){ fxClearShower(); fxShown = false; fwOwed = true; }
+  else if(currentView() === 'home' && nowIn(city().tz).dn === today) fxHome();
+});
 setInterval(() => { if(currentView() === 'home' && !document.hidden) fxHome(); }, 60000);
 
 /* ---------- تأثير الضغط: أيقونة الزر نفسها ترتفع من مكان اللمس ---------- */
@@ -4442,7 +4801,7 @@ document.addEventListener('click', e => {
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = '438e70340d';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = 'c131204e5b';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
@@ -4496,6 +4855,249 @@ document.addEventListener('click', e => {
   setTimeout(checkUpdate, 3000);
 }
 
+/* ============ الاستخارة بالقرآن الكريم ============ */
+const renderIstikhara = (() => {
+  const COND = [
+ ["الأمر مباح ولي فيه الخيار شرعًا","ليس واجبًا ولا محرّمًا، فلا استخارة في مثل قطع الرحم."],
+ ["للأمر غرض عقلائي","ليس عملًا لا داعي معقولًا له."],
+ ["فكّرتُ واستشرتُ أهل الخبرة وما زلتُ متحيرًا","لا يُستخار فيما ظهر رجحانه."],
+ ["لم أستخر لهذا الأمر نفسه من قبل","أو أن الموضوع أو بعض خصوصياته قد تبدّل بعد الاستخارة السابقة."],
+ ["لا أطلب معرفة الغيب","ليست لمعرفة ما سيقع ولا للحكم على الأشخاص، بل للمشورة في الإقدام أو الترك. ورد عن الإمام الصادق: «لا تَتَفَأَّلْ بالقرآن»، وفُرّق بينهما بأن الاستخارة طلب الخِيَرة، والتفاؤل طلب معرفة العواقب والغائب."],
+ ["أستخير معتقدًا، لا تجربةً للحظ",""],
+ ["أنوي الرضا بما يختاره الله، وإعطاء العمل حقه بعدها","دون تكاسل أو تقصير."]
+];
+const ADAB = [
+ ["الطهارة","الوضوء، ويُستحسن الغسل."],
+ ["صلاة ركعتين بنية الاستخارة",""],
+ ["استقبال القبلة",""],
+ ["المكان المناسب إن تيسّر","المسجد أو أحد المشاهد المشرفة."],
+ ["الاستغفار والتوبة",""],
+ ["حضور القلب وصدق النية",""],
+ ["ترك الكلام والانشغال بأمور الدنيا","حتى تفرغ من الاستخارة."],
+ ["الشكر لله على ما يخرج","ولو خالف رغبتك."]
+];
+const DAYS = [
+ ["السبت","من أول النهار إلى وقت الغداء، ثم من الزوال إلى العصر",6],
+ ["الأحد","من أول النهار إلى الظهر، ثم من العصر إلى المغرب",0],
+ ["الاثنين","من أول النهار إلى طلوع الشمس، ثم من وقت الغداء إلى الظهر، ومن العصر إلى العشاء الآخر",1],
+ ["الثلاثاء","من وقت الغداء إلى الظهر، ثم من العصر إلى العشاء الآخر",2],
+ ["الأربعاء","من أول النهار إلى الظهر، ثم من العصر إلى العشاء الآخر",3],
+ ["الخميس","من أول النهار إلى طلوع الشمس، ثم من الظهر إلى العشاء الآخر",4],
+ ["الجمعة","من أول النهار إلى طلوع الشمس، ثم من الزوال إلى العصر",5]
+];
+const ADVICE = {
+ good:"<b>الظاهر لك الإقدام.</b> توكّل على الله وابدأ، وأعطِ العمل حقه من التخطيط والاجتهاد. ولا يجب عليك الالتزام شرعًا.",
+ stop:"<b>الظاهر لك الترك.</b> مخالفة الاستخارة ليست حرامًا لكنها قد تورث الندم. وإن اضطررت إلى الأمر فتبدّل الموضوع، كالتصدّق، يغيّر الحال.",
+ mid:"<b>لا تستعجل.</b> اعرض الآية على عالم عارف بالقرآن، وعُد إلى التفكير والمشاورة. لا تُعِد الفتح لتحصل على جواب تحبه."
+};
+/* أول كل صفحة في مصحف المدينة: السورة × ١٠٠٠ + الآية */
+const PAGES = [1001,2001,2006,2017,2025,2030,2038,2049,2058,2062,2070,2077,2084,2089,2094,2102,2106,2113,2120,2127,2135,2142,2146,2154,2164,2170,2177,2182,2187,2191,2197,2203,2211,2216,2220,2225,2231,2234,2238,2246,2249,2253,2257,2260,2265,2270,2275,2282,2283,3001,3010,3016,3023,3030,3038,3046,3053,3062,3071,3078,3084,3092,3101,3109,3116,3122,3133,3141,3149,3154,3158,3166,3174,3181,3187,3195,4001,4007,4012,4015,4020,4024,4027,4034,4038,4045,4052,4060,4066,4075,4080,4087,4092,4095,4102,4106,4114,4122,4128,4135,4141,4148,4155,4163,4171,4176,5003,5006,5010,5014,5018,5024,5032,5037,5042,5046,5051,5058,5065,5071,5078,5084,5091,5096,5104,5109,5114,6001,6009,6019,6028,6036,6045,6053,6060,6069,6074,6082,6091,6095,6102,6111,6119,6125,6131,6138,6143,6147,6152,6158,7001,7012,7023,7031,7038,7044,7052,7058,7068,7074,7082,7088,7096,7105,7121,7131,7138,7144,7150,7156,7160,7164,7171,7179,7188,7196,8001,8009,8017,8026,8034,8041,8046,8053,8062,8070,9001,9007,9014,9021,9027,9032,9037,9041,9048,9055,9062,9069,9073,9080,9087,9094,9100,9107,9112,9118,9123,10001,10007,10015,10021,10026,10034,10043,10054,10062,10071,10079,10089,10098,10107,11006,11013,11020,11029,11038,11046,11054,11063,11072,11082,11089,11098,11109,11118,12005,12015,12023,12031,12038,12044,12053,12064,12070,12079,12087,12096,12104,13001,13006,13014,13019,13029,13035,13043,14006,14011,14019,14025,14034,14043,15001,15016,15032,15052,15071,15091,16007,16015,16027,16035,16043,16055,16065,16073,16080,16088,16094,16103,16111,16119,17001,17008,17018,17028,17039,17050,17059,17067,17076,17087,17097,17105,18005,18016,18021,18028,18035,18046,18054,18062,18075,18084,18098,19001,19012,19026,19039,19052,19065,19077,19096,20013,20038,20052,20065,20077,20088,20099,20114,20126,21001,21011,21025,21036,21045,21058,21073,21082,21091,21102,22001,22006,22016,22024,22031,22039,22047,22056,22065,22073,23001,23018,23028,23043,23060,23075,23090,23105,24001,24011,24021,24028,24032,24037,24044,24054,24059,24062,25003,25012,25021,25033,25044,25056,25068,26001,26020,26040,26061,26084,26112,26137,26160,26184,26207,27001,27014,27023,27036,27045,27056,27064,27077,27089,28006,28014,28022,28029,28036,28044,28051,28060,28071,28078,28085,29007,29015,29024,29031,29039,29046,29053,29064,30006,30016,30025,30033,30042,30051,31001,31012,31020,31029,32001,32012,32021,33001,33007,33016,33023,33031,33036,33044,33051,33055,33063,34001,34008,34015,34023,34032,34040,34049,35004,35012,35019,35031,35039,35045,36013,36028,36041,36055,36071,37001,37025,37052,37077,37103,37127,37154,38001,38017,38027,38043,38062,38084,39006,39011,39022,39032,39041,39048,39057,39068,39075,40008,40017,40026,40034,40041,40050,40059,40067,40078,41001,41012,41021,41030,41039,41047,42001,42011,42016,42023,42032,42045,42052,43011,43023,43034,43048,43061,43074,44001,44019,44040,45001,45014,45023,45033,46006,46015,46021,46029,47001,47012,47020,47030,48001,48010,48016,48024,48029,49005,49012,50001,50016,50036,51007,51031,51052,52015,52032,53001,53027,53045,54007,54028,54050,55019,55042,55070,56017,56051,56077,57004,57012,57019,57025,58001,58007,58012,58022,59004,59010,59017,60001,60006,60012,61006,62001,62009,63005,64001,64010,65001,65006,66001,66008,67001,67013,67027,68017,68043,69009,69036,70011,70041,71011,72001,72014,73001,73020,74019,74048,75020,76006,76026,77020,78001,78031,79017,80001,80041,82001,83005,83034,84025,86001,87011,88023,89023,90019,92010,94003,96013,98006,100006,103001,106001,109001,112001];
+/* حكم مختصر لأول آية في أعلى كل صفحة يمنى (من إعداد الذكاء الاصطناعي، ولم يراجعه عالم) */
+const HUKM = {"1":["j","افتتاح باسم الله الرحمن الرحيم"],"3":["w","إعراض الكافرين الذين لا ينفعهم الإنذار"],"5":["j","بشارة المؤمنين العاملين بالجنة"],"7":["j","من اتبع هدى الله فلا خوف عليه"],"9":["j","وعد بالمغفرة وزيادة المحسنين"],"11":["m","حوار بني إسرائيل في أمر البقرة"],"13":["m","ميثاق بني إسرائيل في حرمة الدماء"],"15":["w","تحدٍّ لمن ادّعى أن الآخرة له وحده"],"17":["j","ما يُنسخ يأتي الله بخير منه أو مثله"],"19":["w","تحذير من اتباع الأهواء بعد العلم"],"21":["m","رد دعوى أهل الكتاب والتمسك بملة إبراهيم"],"23":["w","ذم من يكتم الحق وهو يعلم"],"25":["j","آيات الله ونعمه في الكون"],"27":["j","خصال البر ومدح أهلها"],"29":["j","إباحة وتوبة وعفو مع بيان الحدود"],"31":["j","فعل الخير والتزود بالتقوى"],"33":["w","وعيد من يبدل نعمة الله"],"35":["j","الإصلاح لليتامى خير"],"37":["m","أحكام الطلاق والنهي عن الإضرار"],"39":["j","المحافظة على الصلاة"],"41":["j","ابتلاء ثم عون الله للصابرين"],"43":["m","بشارة للمؤمنين ووعيد للكافرين معًا"],"45":["j","مثل حسن للمنفقين ابتغاء رضا الله"],"47":["w","وعيد آكلي الربا"],"49":["m","أحكام الرهن وأداء الأمانة والشهادة"],"51":["w","الكافرون وقود النار"],"53":["w","ذم المعرضين عن حكم كتاب الله"],"55":["j","دعاء زكريا بالذرية الطيبة"],"57":["j","دعاء المؤمنين من الحواريين"],"59":["w","توبيخ على خلط الحق بالباطل"],"61":["j","الإيمان بالله وبجميع أنبيائه"],"63":["j","من اعتصم بالله هُدي"],"65":["w","الكافرون أصحاب النار"],"67":["j","المسارعة إلى المغفرة والجنة"],"69":["w","تحذير من طاعة الكافرين وخسارتها"],"71":["m","تذكير بالحشر إلى الله"],"73":["j","رجوع بنعمة وفضل دون سوء"],"75":["w","ذم من نبذ ميثاق الله"],"77":["j","الأمر بالتقوى وصلة الأرحام"],"79":["m","أحكام المواريث"],"81":["w","نهي عن أخذ مهر الزوجة ظلمًا"],"83":["j","الله يريد التوبة عليكم"],"85":["w","ذم المرائين وقرين الشيطان"],"87":["w","لعن الله لمن ذُكر قبلها"],"89":["m","لو عملوا بالموعظة لكان خيرًا لهم"],"91":["j","طاعة الرسول طاعة لله"],"93":["m","أحكام القتل الخطأ وكفارته"],"95":["m","صلاة الخوف وأخذ الحذر"],"97":["j","أجر عظيم للصدقة والإصلاح"],"99":["j","الصلح خير"],"101":["w","ذم المنافقين المتربصين"],"103":["w","عقوبة نقض الميثاق والكفر"],"105":["w","نهي عن الغلو في الدين"],"107":["m","تحريم محرمات مع إكمال الدين وإتمام النعمة"],"109":["w","المكذبون أصحاب الجحيم"],"111":["w","رد دعوى المحاباة مع ذكر العذاب"],"113":["m","تعظيم حرمة القتل وفضل إحياء النفس"],"115":["w","ذم سمّاعي الكذب وأكّالي السحت"],"117":["w","نهي عن موالاة من ذُكر وتحذير منه"],"119":["j","تكفير السيئات والجنة لمن آمن واتقى"],"121":["w","لعن العصاة المعتدين"],"123":["w","تحذير من كيد الشيطان بالخمر والميسر"],"125":["w","ذم تقليد الآباء بلا علم"],"127":["j","دعاء عيسى بالمائدة والرزق"],"129":["m","رد على طلب إنزال ملَك"],"131":["w","تكذيب من لو رُدّوا لعادوا"],"133":["w","قطع دابر الظالمين"],"135":["m","تذكير بالوفاة والبعث والحساب"],"137":["w","إنكار إبراهيم على عبادة الأصنام"],"139":["w","ذم من أنكر الوحي"],"141":["j","عبادة الله وهو الوكيل على كل شيء"],"143":["m","حكم الأطعمة والتحذير من الأهواء"],"145":["m","لا يهلك الله القرى وأهلها غافلون"],"147":["m","محاجّة المشركين فيما حرّموه"],"149":["m","وصايا بحفظ مال اليتيم والعدل والوفاء"],"151":["m","حروف مقطعة، ويليها ذكر إنزال الكتاب"],"153":["j","دعاء بالمغفرة والرحمة بعد الخطأ"],"155":["w","دخول الأمم النار وتلاعنها"],"157":["j","القرآن هدى ورحمة للمؤمنين"],"159":["j","رسول ناصح أمين يبلّغ رسالة ربه"],"161":["w","قوم لوط يريدون إخراج المتطهرين"],"163":["w","التكذيب يمنع البركات ويجلب العقاب"],"165":["j","إعلان السحرة إيمانهم برب العالمين"],"167":["w","ذم طلب الأصنام جهلًا"],"169":["w","غضب موسى من سوء ما فعل قومه"],"171":["m","نعم على بني إسرائيل مع ذم ظلمهم"],"173":["m","أخذ الميثاق بقوة تحت الجبل"],"175":["m","النفع والضر والغيب بيد الله"],"177":["j","التقوى والإصلاح وطاعة الله ورسوله"],"179":["j","نصر الله للمؤمنين وبلاؤهم الحسن"],"181":["w","استحقاق الصادّين عن المسجد العذاب"],"183":["j","الطاعة والصبر والله مع الصابرين"],"185":["j","حسبك الله إن أرادوا خداعك"],"187":["w","إعلان البراءة من المشركين"],"189":["m","أمر بالقتال مع الوعد بالنصر"],"191":["j","توبة الله ومغفرته ورحمته"],"193":["w","ذم التلاعب بالأشهر الحرم"],"195":["w","ابتغاء المنافقين الفتنة"],"197":["w","ذم حلف المنافقين لإرضاء الناس"],"199":["w","جهاد الكفار والمنافقين ومأواهم جهنم"],"201":["w","ذم المتخلفين المطبوع على قلوبهم"],"203":["j","رضوان الله والجنة والفوز العظيم"],"205":["j","صفات المؤمنين وبشارتهم"],"207":["m","أمر بالقتال والله مع المتقين"],"209":["w","ذم الغافلين الراضين بالدنيا"],"211":["w","المكر بآيات الله وهو مكتوب عليهم"],"213":["m","محاجّة المشركين في بدء الخلق وإعادته"],"215":["w","ندامة الظالمين عند العذاب"],"217":["m","توكل نوح على الله في مواجهة قومه"],"219":["j","إجابة الدعوة والأمر بالاستقامة"],"221":["m","الضر والخير بيد الله وحده"],"223":["m","تحدي المكذبين أن يأتوا بمثل القرآن"],"225":["m","نوح لا يطلب أجرًا ولا يطرد المؤمنين"],"227":["w","نهي نوح عن السؤال بغير علم"],"229":["w","خوف الخسران من معصية الله"],"231":["w","إهلاك قوم لوط"],"233":["w","ورود النار"],"235":["m","اختلاف الناس بمشيئة الله"],"237":["m","كيد إخوة يوسف مع وحي يطمئنه"],"239":["m","مشهد النسوة وإكبارهن يوسف"],"241":["m","عجز الملأ عن تأويل الرؤيا"],"243":["j","الله خير حافظًا وأرحم الراحمين"],"245":["m","رفض أخذ غير من وُجد المتاع عنده"],"247":["j","البشرى ورجوع بصر يعقوب"],"249":["j","القرآن حق من ربك، وإن لم يؤمن الأكثر"],"251":["m","دعوة الحق لله، ودعاء غيره ضلال"],"253":["j","طوبى وحسن مآب للمؤمنين"],"255":["m","يكفي الله شهيدًا على صدق الرسالة"],"257":["j","منّة الله والتوكل عليه"],"259":["j","مثل الشجرة الطيبة المثمرة"],"261":["w","فزع الظالمين يوم القيامة"],"263":["j","تزيين السماء آية ونعمة"],"265":["m","دخول الضيوف على إبراهيم وخوفه (تليه البشارة)"],"267":["w","ذم من جعلوا القرآن أجزاء"],"269":["j","نعم الأرض والأنهار والسبل"],"271":["w","احتجاج المشركين الباطل"],"273":["w","تهديد الجاحدين: فسوف تعلمون"],"275":["w","ذم عبادة من لا يملك رزقًا"],"277":["w","زيادة العذاب للصادّين المفسدين"],"279":["m","رد على من زعم أن بشرًا يعلّمه"],"281":["j","المغفرة والرحمة لمن تاب وأصلح"],"283":["m","رجاء الرحمة مع التحذير من العود"],"285":["j","القول الميسور اللين عند الاعتذار"],"287":["m","رد على منكري البعث"],"289":["w","الإعراض والكفر بعد النجاة"],"291":["j","رحمة الله وفضله الكبير"],"293":["j","الرسول مبشر ونذير والقرآن بالحق"],"295":["j","نشر الرحمة وتيسير الأمر لأهل الكهف"],"297":["m","اصبر مع الصالحين ولا تطع الغافلين"],"299":["j","الباقيات الصالحات خير ثوابًا وأملًا"],"301":["m","ذكر التعب في سفر موسى"],"303":["j","التمكين وتهيئة الأسباب"],"305":["m","حروف مقطعة، يليها ذكر رحمة الله بزكريا"],"307":["j","طمأنة مريم: كلي واشربي وقرّي عينًا"],"309":["j","تقريب موسى ومناجاته"],"311":["w","ذم الكافر المغتر بماله وولده"],"313":["j","اختيار الله لموسى"],"315":["m","علم الله الذي لا يضل ولا ينسى"],"317":["j","طريق النجاة: لا تخاف ولا تخشى"],"319":["m","قصّ أنباء السابقين وإيتاء الذكر"],"321":["w","من نسي آيات الله يُنسى"],"323":["w","إهلاك القرى الظالمة"],"325":["w","استهزاء الكافرين بالرسول"],"327":["m","تحطيم إبراهيم للأصنام"],"329":["m","تسخير الشياطين لسليمان"],"331":["j","نعيم دائم لأهل الحسنى"],"333":["m","قدرة الله على إحياء الموتى"],"335":["j","الهداية إلى الطيب من القول"],"337":["j","وعد المظلومين بالنصر"],"339":["j","المؤمنون في جنات النعيم"],"341":["w","بيان عجز ما يُدعى من دون الله"],"343":["m","نعمة الماء مع القدرة على إذهابه"],"345":["m","لكل أمة أجل لا يتقدم ولا يتأخر"],"347":["w","التمادي في الطغيان"],"349":["w","توبيخ المكذبين في النار"],"351":["m","حادثة الإفك: خير للمظلوم وعذاب للمفترين"],"353":["m","أدب الاستئذان: الرجوع أزكى لكم"],"355":["j","رجال لا تلهيهم تجارة عن ذكر الله"],"357":["j","في طاعة الرسول الهداية"],"359":["j","صفة المؤمنين والاستغفار لهم"],"361":["w","تغيّظ النار وزفيرها"],"363":["j","تأييد النبي بالحق وأحسن البيان"],"365":["m","الرسول مبشر ونذير"],"367":["m","حروف مقطعة"],"369":["m","قول قوم فرعون في اتباع السحرة"],"371":["j","دعاء إبراهيم بالذكر الحسن"],"373":["w","تكذيب عاد وإعراضهم"],"375":["j","الأمر بتقوى الخالق"],"377":["j","آيات القرآن، وهي هدى وبشرى"],"379":["m","خبر ملكة سبأ وعرشها"],"381":["m","دعوة صالح وانقسام قومه"],"383":["m","محاجّة المشركين في الخلق والرزق"],"385":["j","للمحسن خير مما عمل وأمن من الفزع"],"387":["j","إيتاء الحكم والعلم وجزاء المحسنين"],"389":["m","مسير موسى بأهله ورؤيته النار"],"391":["m","خطاب للنبي في قصة موسى"],"393":["m","متاع الدنيا قليل وما عند الله خير"],"395":["w","غرور قارون وهلاك أمثاله"],"397":["j","تكفير السيئات وأحسن الجزاء"],"399":["j","نجاة إبراهيم من النار"],"401":["w","استكبار قارون وفرعون وهامان"],"403":["w","العذاب يأتي المستعجلين بغتة"],"405":["j","وعد الله لا يُخلف"],"407":["m","من آيات الله والبعث"],"409":["w","الاعتبار بعاقبة المشركين"],"411":["m","حروف مقطعة، يليها وصف الكتاب الحكيم"],"413":["j","تسخير الكون وإسباغ النعم"],"415":["m","حروف مقطعة، يليها تنزيل الكتاب"],"417":["w","إذاقة العذاب الأدنى قبل الأكبر"],"419":["m","أخذ الميثاق من النبيين"],"421":["j","رجال صدقوا ما عاهدوا الله عليه"],"423":["m","التسليم لقضاء الله والتحذير من العصيان"],"425":["m","حكم خاص بأزواج النبي"],"427":["m","علم الساعة عند الله"],"429":["w","المكذبون بالآخرة في العذاب"],"431":["m","لا شفاعة إلا بإذن الله"],"433":["w","مساءلة المشركين يوم الحشر"],"435":["m","تسلية النبي عن تكذيب قومه"],"437":["m","لا يستوي الأعمى والبصير"],"439":["w","الكفر لا يزيد أهله إلا خسارًا"],"441":["m","مثل أصحاب القرية والمرسلين"],"443":["j","آية حمل الذرية في الفلك"],"445":["j","نعمة خلق الأنعام للناس"],"447":["w","توبيخ أهل النار"],"449":["j","بقاء ذرية نوح"],"451":["w","المكذبون مُحضَرون للعذاب"],"453":["m","قسم بالقرآن، يليه ذكر عناد الكافرين"],"455":["w","ويل للكافرين من النار"],"457":["w","حديث أهل النار فيما بينهم"],"459":["m","خلق الإنسان وقدرة الله"],"461":["m","نور للمنشرح صدره وويل للقاسية قلوبهم"],"463":["m","من اهتدى فلنفسه ومن ضل فعليها"],"465":["w","حسرة المفرّط يوم القيامة"],"467":["j","تسبيح الملائكة والقضاء بالحق"],"469":["m","يوم الجزاء بلا ظلم"],"471":["w","إضلال المسرف المرتاب"],"473":["w","دعاء الكافرين في ضلال"],"475":["m","أطوار خلق الإنسان"],"477":["m","حروف مقطعة، يليها تنزيل من الرحمن الرحيم"],"479":["w","شهادة الجلود على أهلها"],"481":["j","إحياء الأرض الميتة آية ورحمة"],"483":["m","حروف مقطعة"],"485":["w","غضب وعذاب شديد على المجادلين بالباطل"],"487":["j","آية جريان السفن في البحر"],"489":["j","الوحي نور وهداية إلى الصراط المستقيم"],"491":["w","ذم المترفين المقلدين لآبائهم"],"493":["w","أخذهم بالعذاب لعلهم يرجعون"],"495":["w","المجرمون خالدون في عذاب جهنم"],"497":["w","نهي عن الاستعلاء على الله"],"499":["m","حروف مقطعة، يليها تنزيل الكتاب"],"501":["w","ضلال من اتخذ إلهه هواه"],"503":["w","عداوة المعبودين لعابديهم يوم الحشر"],"505":["w","إنذار قوم عاد بعذاب يوم عظيم"],"507":["w","إبطال أعمال الصادّين الكافرين"],"509":["w","ذم مرضى القلوب عند ذكر القتال"],"511":["j","البشارة بالفتح المبين"],"513":["m","أجر للمطيعين وعذاب للمتولّين"],"515":["j","مدح المؤمنين ووعدهم بالمغفرة والأجر"],"517":["w","نهي عن سوء الظن والتجسس والغيبة"],"519":["m","علم الله بوساوس النفس وقربه"],"521":["m","قسم بالسماء"],"523":["w","تكذيب الأمم لرسلها"],"525":["w","توبيخ الطاغين"],"527":["w","ذم قول منكري الآخرة في الملائكة"],"529":["w","خروج المكذبين من القبور أذلّاء"],"531":["m","نفاذ أمر الله كلمح البصر"],"533":["m","تذكير بنعم الله بين آيات الوعيد"],"535":["j","من نعيم أهل الجنة"],"537":["j","وصف القرآن بالكريم"],"539":["j","بشارة المؤمنين بالنور والجنة"],"541":["m","الرسل والميزان والقسط والحديد"],"543":["m","علم الله بكل نجوى"],"545":["j","حزب الله هم المفلحون"],"547":["j","دعاء بالمغفرة وسلامة القلب"],"549":["w","نهي عن موالاة أعداء الله"],"551":["j","قبول بيعة المؤمنات والاستغفار لهن"],"553":["j","تسبيح كل ما في السماوات والأرض"],"555":["w","استكبار المنافقين عن الاستغفار"],"557":["w","أصحاب النار وبئس المصير"],"559":["m","أحكام المطلقات والنفقة"],"561":["j","التوبة النصوح وتكفير السيئات"],"563":["m","علم الله بما في الصدور"],"565":["w","ابتلاء أصحاب البستان"],"567":["w","خطيئة فرعون ومن قبله"],"569":["w","هول عذاب يوم القيامة"],"571":["j","بركة الاستغفار ونزول المطر"],"573":["j","من أسلم فقد تحرّى الرشد"],"575":["j","تخفيف وتوبة وأجر ومغفرة"],"577":["w","لا تنفعهم شفاعة"],"579":["j","شراب الأبرار في الجنة"],"581":["m","تذكير بأصل خلق الإنسان"],"583":["j","للمتقين الفوز"],"585":["w","عتاب على العبوس والإعراض"],"587":["w","من أهوال القيامة"],"589":["j","فوز المؤمنين يوم القيامة"],"591":["m","قسم بالسماء والطارق"],"593":["w","وعيد من تولّى وكفر"],"595":["w","المكذبون أصحاب المشأمة"],"597":["j","وضع الحمل الثقيل عن النبي"],"599":["w","الكافرون في نار جهنم"],"601":["m","قسم بالعصر، يليه أن الإنسان في خسر"],"603":["m","خطاب الكافرين بالمفاصلة"]};
+
+  const KIND = {j:['good','جيدة','var(--good)'], w:['stop','تهديد ووعيد','var(--stop)'], m:['mid','وسط','var(--mid)']};
+  const LABELS = ['الشروط','الآداب','النية','الأذكار','الفتح','النتيجة'];
+  const TPARTS = [1, 3, 5, 8, 14, 22, 33, 44, 69];   /* أول سورة في كل ملف تفسير */
+  const el = id => document.getElementById('is-' + id);
+  const fresh = () => ({step:0, reach:0, cond:COND.map(() => false), adab:ADAB.map(() => false), niyya:'', ikh:0, sal:0, dua:false, opened:false, mode:null, pick:null, verdict:null});
+  let S = fresh(), built = false, drawn = '', text = 'idle';   /* حال نص الآية: loading | ok | error */
+
+  /* ---------- مواضع الصفحات ---------- */
+  const key = (s, a) => s * 1000 + a;
+  const pageOf = (s, a) => { let lo = 0, hi = PAGES.length - 1; while(lo < hi){ const m = (lo + hi + 1) >> 1; if(PAGES[m] <= key(s, a)) lo = m; else hi = m - 1; } return lo + 1; };
+  const lastOnPage = p => {
+    if(p === PAGES.length) return [114, SURAS[113].ayat];
+    const s = Math.floor(PAGES[p] / 1000), a = PAGES[p] % 1000;
+    return a > 1 ? [s, a - 1] : [s - 1, SURAS[s - 2].ayat];
+  };
+
+  /* ---------- نص السور من المصدر نفسه الذي يقرأ منه قسم القرآن (ويُحفظ للقراءة دون إنترنت) ---------- */
+  const loaded = {};
+  const sura = n => loaded[n] || (loaded[n] = fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`)
+    .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => {
+      const list = d.data.ayahs.map(a => a.text.replace(/﻿/g, '').trim());
+      if(list.length !== SURAS[n - 1].ayat) throw new Error('count');
+      if(n !== 1 && n !== 9){ const w = list[0].split(' '); if(w.length > 4 && w[0].replace(/[^ء-ي]/g, '') === 'بسم') list[0] = w.slice(4).join(' '); }
+      return list.map(escapeHtml);
+    })
+    .catch(e => { delete loaded[n]; throw e; }));
+
+  const num = n => `<span class="num">﴿${ar(n)}﴾</span>`;
+  const title = s => `<div class="surah">سورة ${SURAS[s - 1].name}</div>`;
+  const basmala = s => s !== 1 && s !== 9 ? `<p class="quran">${BASMALA}</p>` : '';
+  function flow(rows){
+    let out = '', buf = [];
+    const flush = () => { if(buf.length){ out += `<p class="quran rest">${buf.join(' ')}</p>`; buf = []; } };
+    for(const [s, a, t] of rows){ if(a === 1){ flush(); out += title(s) + basmala(s); } buf.push(`${t}&nbsp;${num(a)}`); }
+    flush();
+    return out;
+  }
+  const block = (name, rows) => rows.length ? `<details><summary>${name}</summary>${flow(rows)}</details>` : '';
+
+  const topOfRightPage = ({sura:s, aya:a}) => { const p = pageOf(s, a); return p % 2 === 1 && PAGES[p - 1] === key(s, a) ? p : 0; };
+  const hukmFor = () => (S.pick && HUKM[topOfRightPage(S.pick)]) || null;
+  function hukmBox(){
+    const h = hukmFor();
+    if(!h) return '<p class="note">الحكم المختصر معدّ لأول آية في أعلى كل صفحة يمنى فقط (بترقيم مصحف المدينة).</p>';
+    const [, label, color] = KIND[h[0]];
+    return `<div class="hukm" style="--c:${color}"><b>${label}</b><span>${h[1]}</span></div>
+      <p class="muted">حكم مختصر أعدّه الذكاء الاصطناعي (Claude) من ظاهر الآية. ليس فتوى ولا منقولًا عن عالم أو تفسير، ولم يراجعه عالم.</p>`;
+  }
+
+  /* ---------- التفسير (يُحمَّل عند طلبه) ---------- */
+  const tafsir = {};
+  const bare = s => s.normalize('NFD').replace(/ٱ/g, 'ا').replace(/ى/g, 'ي').replace(/[^ء-غف-ي]/g, '').replace(/[ءا]/g, '');
+  const TAFSIR_BOX = `<details id="is-tfBox"><summary>التفسير من «جوامع الجامع» (لمن أراد)</summary><p class="muted">للشيخ الطبرسي (ت ٥٤٨هـ). نص رقمي قُسّم على الآيات آليًا، فراجع المطبوع عند الشك.</p><div id="is-tf"></div>
+    <p class="credit">النص الرقمي للتفسير من <a href="https://github.com/OpenITI/0550AH" target="_blank" rel="noopener">OpenITI</a> برخصة <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener"><bdi dir="ltr">CC BY-NC-SA 4.0</bdi></a>. حُذفت المقدمات والحواشي وقُسّم على الآيات، ويُشارَك هذا التقسيم بالرخصة نفسها.</p></details>`;
+  async function loadTafsir(verse){
+    const box = el('tf'); if(!box) return;
+    const {sura:s, aya:a} = S.pick, part = TPARTS.filter(f => f <= s).length;
+    box.innerHTML = '<p class="muted" role="status">جارٍ تحميل التفسير…</p>';
+    try{
+      const data = await (tafsir[part] || (tafsir[part] = fetch(`tafsir/tafsir-0${part}.json`).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })));
+      const r = data[s].find(x => a >= x[0] && a <= x[1]);
+      const words = bare(verse);
+      let marked = false;
+      const body = r[2].replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c])).replace(/([﴿(])([^﴿﴾()\n]+)([﴾)])/g, (m, o, inner) => {
+        const k = bare(inner);
+        if(k.length < 4 || !words.includes(k)) return m;
+        marked = true; return `<mark>${m}</mark>`;
+      });
+      const range = r[0] === r[1] ? `شرح الآية ${ar(r[0])}` : `يشرح الشيخ الآيات ${ar(r[0])} إلى ${ar(r[1])} معًا`;
+      box.innerHTML = `<p class="muted">${range}.${r[0] === r[1] ? '' : marked ? ' المظلَّل كلمات من آيتك.' : ' وقد لا يفرد لآيتك كلامًا خاصًا.'}</p>` + body.split('\n').map(l => `<p>${l}</p>`).join('');
+    }catch(e){
+      delete tafsir[part];
+      box.innerHTML = '<p>تعذّر تحميل التفسير. تحقق من الاتصال.</p><button class="btn alt" type="button" id="is-tfRetry">أعد المحاولة</button>';
+      el('tfRetry').onclick = () => loadTafsir(verse);
+    }
+  }
+
+  /* ---------- الآية المختارة ---------- */
+  async function drawVerse(){
+    const host = el('verse'), pick = S.pick;
+    if(!pick){
+      host.innerHTML = S.mode === 'mine' ? '<p>انظر إلى أول آية في أعلى الصفحة اليمنى من مصحفك.</p>' : '';
+      return;
+    }
+    const {sura:s, aya:a} = pick, page = pageOf(s, a);
+    const ref = `<p class="ref">سورة ${SURAS[s - 1].name}، الآية ${ar(a)}، صفحة ${ar(page)}</p>`
+      + (S.mode === 'app' ? '<p class="muted" style="text-align:center">أول آية في أعلى الصفحة اليمنى</p>' : '');
+    host.innerHTML = `<div class="leaf">${ref}<p class="muted" style="text-align:center" role="status">جارٍ تحميل نص الآية…</p></div>`;
+    const [ls, la] = lastOnPage(page);
+    const need = []; for(let n = s; n <= ls; n++) need.push(n);
+    let texts;
+    try{ texts = await Promise.all(need.map(sura)); }
+    catch(e){
+      if(S.pick !== pick) return;
+      text = 'error';
+      host.innerHTML = `<div class="leaf">${ref}<p style="text-align:center">تعذّر تحميل نص الآية. تأكد من الاتصال، أو افتح مصحفك على الصفحة ${ar(page)}.</p><button class="btn alt" type="button" id="is-verseRetry">أعد المحاولة</button></div>`;
+      el('verseRetry').onclick = () => { drawn = ''; text = 'loading'; paint(); };
+      return;
+    }
+    if(S.pick !== pick) return;
+    const of = n => texts[n - s];
+    const verse = of(s)[a - 1];
+    const rest = [];
+    for(const n of need) for(let i = n === s ? a + 1 : 1; i <= (n === ls ? la : SURAS[n - 1].ayat); i++) rest.push([n, i, of(n)[i - 1]]);
+    const before = [];
+    for(let i = Math.max(1, a - 5); i < a; i++) before.push([s, i, of(s)[i - 1]]);
+    host.innerHTML = `<div class="leaf reveal">${ref}${a === 1 ? title(s) + basmala(s) : ''}<p class="quran" id="is-ayah">${verse}&nbsp;${num(a)}</p></div>`
+      + hukmBox() + TAFSIR_BOX + block('ما قبلها من السورة', before) + block('بقية الصفحة', rest);
+    const d = el('tfBox'); d.ontoggle = () => { if(d.open && !el('tf').childElementCount) loadTafsir(verse); };
+    text = 'ok';
+    paint();
+  }
+
+  /* ---------- العرض ---------- */
+  function paint(){
+    LABELS.forEach((_, i) => {
+      const b = el('s' + i); b.disabled = i > S.reach; b.classList.toggle('done', i < S.reach && i !== S.step);
+      if(i === S.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      el('p' + i).hidden = i !== S.step;
+    });
+    S.cond.forEach((v, i) => el('cond' + i).checked = v);
+    S.adab.forEach((v, i) => el('adab' + i).checked = v);
+    const left = S.cond.filter(v => !v).length;
+    el('condLeft').textContent = left ? `بقي ${ar(left)} من ${ar(COND.length)}. إن تعذّر تحقق شرط فليس هذا موضع الاستخارة الآن.` : 'تحققت الشروط كلها.';
+    el('go0').disabled = left > 0;
+    el('niyya').value = S.niyya;
+    for(const k of ['ikh', 'sal']){
+      [...el('b-' + k).children].forEach((d, i) => d.classList.toggle('on', i < S[k]));
+      el('b-' + k).setAttribute('aria-label', `${ar(S[k])} من ${ar(3)}`);
+      el(k).disabled = S[k] >= 3;
+    }
+    el('dua').checked = S.dua;
+    el('go3').disabled = !(S.ikh >= 3 && S.sal >= 3 && S.dua);
+    el('choose').hidden = S.opened; el('opened').hidden = !S.opened;
+    el('myNiyya').hidden = !S.niyya.trim(); el('myNiyya').textContent = 'نيتك: ' + S.niyya.trim();
+    const now = [S.opened, S.mode, S.pick && key(S.pick.sura, S.pick.aya)].join();
+    if(now !== drawn){
+      drawn = now;
+      text = S.pick ? 'loading' : 'idle';
+      if(S.opened) drawVerse(); else el('verse').innerHTML = '';
+    }
+    document.querySelectorAll('#is-verdicts button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.verdict)));
+    const waiting = !!S.pick && text !== 'ok';
+    const auto = S.opened && !waiting ? hukmFor() : null, v = auto ? KIND[auto[0]][0] : S.verdict;
+    el('manual').hidden = !!auto || waiting;
+    el('advice').hidden = !v || waiting; el('advice').innerHTML = v ? ADVICE[v] : '';
+  }
+  function go(n){
+    S.step = n; S.reach = Math.max(S.reach, n); paint();
+    el('p' + n).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  }
+  function reveal(mode, pick){ S.opened = true; S.mode = mode; S.pick = pick; go(5); }
+  function randomRightPage(){
+    const n = 302, limit = Math.floor(4294967296 / n) * n, a = new Uint32Array(1);
+    do{ crypto.getRandomValues(a); }while(a[0] >= limit);
+    return (a[0] % n) * 2 + 1;
+  }
+  function checks(host, list, name){
+    el(host).innerHTML = list.map((c, i) => `<label for="is-${name}${i}"><input type="checkbox" id="is-${name}${i}"><span>${c[0]}${c[1] ? `<small>${c[1]}</small>` : ''}</span></label>`).join('');
+    list.forEach((_, i) => el(name + i).addEventListener('change', e => {
+      S[name][i] = e.target.checked;
+      if(name === 'cond' && !e.target.checked && !S.opened) S.reach = 0;
+      paint();
+    }));
+  }
+  function build(){
+    built = true;
+    el('rail').innerHTML = LABELS.map((l, i) => `<li><button type="button" id="is-s${i}"><b>${ar(i + 1)}</b>${l}</button></li>`).join('');
+    LABELS.forEach((_, i) => el('s' + i).onclick = () => go(i));
+    checks('cond', COND, 'cond'); checks('adab', ADAB, 'adab');
+    el('sura').innerHTML = SURAS.map((x, i) => `<option value="${i + 1}">${ar(i + 1)}. ${x.name}</option>`).join('');
+    for(const i of [0, 1, 2, 3]) el('go' + i).onclick = () => go(i + 1);
+    el('go4').onclick = () => go(5);
+    el('niyya').oninput = e => S.niyya = e.target.value;
+    for(const k of ['ikh', 'sal']) el(k).onclick = () => { S[k] = Math.min(3, S[k] + 1); paint(); };
+    el('dua').onchange = e => { S.dua = e.target.checked; paint(); };
+    el('openApp').onclick = () => {
+      if(S.opened) return;
+      const first = PAGES[randomRightPage() - 1];
+      reveal('app', {sura:Math.floor(first / 1000), aya:first % 1000});
+    };
+    el('showMine').onclick = () => {
+      el('mineErr').textContent = '';
+      const s = +el('sura').value, a = +el('aya').value;
+      if(!Number.isInteger(a) || a < 1 || a > SURAS[s - 1].ayat){ el('mineErr').textContent = `لا توجد آية بهذا الرقم. سورة ${SURAS[s - 1].name} آياتها ${ar(SURAS[s - 1].ayat)}.`; return; }
+      reveal('mine', {sura:s, aya:a});
+    };
+    el('skipMine').onclick = () => reveal('mine', null);
+    document.querySelectorAll('#is-verdicts button').forEach(b => b.onclick = () => { S.verdict = b.dataset.v; paint(); });
+    el('again').onclick = () => { el('confirm').hidden = false; };
+    el('no').onclick = () => { el('confirm').hidden = true; };
+    el('yes').onclick = () => { el('confirm').hidden = true; el('mineBox').open = false; S = fresh(); go(0); };
+  }
+
+  return function(){
+    if(!built) build();
+    const today = new Date().getDay(), t = DAYS.find(d => d[2] === today);
+    el('times').innerHTML = DAYS.map(d => `<tr class="${d[2] === today ? 'today' : ''}"><td>${d[0]}</td><td>${d[1]}</td></tr>`).join('');
+    el('todayNote').innerHTML = `<b>وقت اليوم (${t[0]}):</b> ${t[1]}. <span class="muted">وقت مشهور غير منصوص، وليس شرطًا.</span>`;
+    paint();
+  };
+})();
 /* ============ البدء ============ */
 applyFs();
 { const g = gOf(today); $('c-conv').value = `${g.y}-${String(g.m).padStart(2,'0')}-${String(g.d).padStart(2,'0')}`; convert(); }

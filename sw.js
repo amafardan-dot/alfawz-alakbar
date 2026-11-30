@@ -1,5 +1,5 @@
 /* يعمل البرنامج دون إنترنت. يتغير اسم النسخة مع كل تحديث للملفات. */
-const V = 'hadi-a9db159736';
+const V = 'hadi-b328878d6e';
 const CORE = ["./", "index.html", "classic.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 const TEXTS = [];
 const EXTRA = ['api.alquran.cloud','fonts.googleapis.com','fonts.gstatic.com'];   /* تُحفظ بعد أول قراءة */
@@ -68,6 +68,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if(url.origin === location.origin && url.pathname.includes('/api/')) return;   /* الختمة المشتركة لا تُحفظ */
   if(url.origin === location.origin && url.pathname.endsWith('/version.json')) return;   /* رقم الإصدار يُقرأ من الشبكة دائمًا */
+  if(url.origin === location.origin && url.pathname.includes('/tafsir/')) return e.respondWith(cacheFirst(req, 'hadi-extra'));   /* التفسير لا يتغير: يبقى بعد التحديثات */
   if(url.origin === location.origin) e.respondWith(url.pathname.endsWith('.webp') ? cacheFirst(req, V) : networkFirst(req));
   else if(EXTRA.includes(url.hostname)) e.respondWith(cacheFirst(req, 'hadi-extra'));
 });
