@@ -2446,7 +2446,7 @@ function renderTodayLinks(){
   const q = qadrNights().find(x => x.dn >= qadrDay());
   if ($('h-qadr')) $('h-qadr').textContent = q ? `ليلة ${ar(q.d)} رمضان · ${qadrWhen(q)} · ${qadrIn(q)}` : '';
   const rank = id => id === 'nudba' ? 0 : id === 'wd'+wd ? 1 : id === 'wz'+wd ? 2 : id === 'simat' ? 9 : 5;
-  $('h-today').innerHTML = [...todayItems(wd), ...now].sort((a,b) => rank(a[0]) - rank(b[0])).map(([id,title,when]) => `<a href="${isQadr(id) ? '#qadr' : '#duas'}" data-goto="${id}">${title}<small>${when}</small></a>`).join('');
+  $('h-today').innerHTML = [...taqNow(), ...[...todayItems(wd), ...now].sort((a,b) => rank(a[0]) - rank(b[0]))].map(([id,title,when]) => `<a href="${isQadr(id) ? '#qadr' : '#duas'}" data-goto="${id}">${title}<small>${when}</small></a>`).join('');
 }
 
 /* ============ الأدعية والزيارات الكاملة ============ */
@@ -4391,6 +4391,18 @@ const renderQada = (() => {
   return () => go(tab);
 })();
 
+/* تعقيبات صلاة الوقت: تتصدر «قراءة اليوم» في وقت صلاتها فقط:
+   الصبح من الفجر إلى الشروق، والظهران من الظهر إلى المغرب، والعشاءان من المغرب إلى منتصف الليل الشرعي */
+function taqNow(){
+  const c = city(), h = nowIn(c.tz).h, t = prayerTimes(today, c, method);
+  const ids = h >= t.fajr && h < t.sunrise ? ['taqf']
+    : h >= t.dhuhr && h < t.maghrib ? ['taqz','taqa']
+    /* منتصف الليل قد يقع بعد الثانية عشرة، فيمتد وقت أمس إلى ما قبل فجر اليوم */
+    : (h >= t.maghrib && h < t.midnight) || h + 24 < prayerTimes(today - 1, c, method).midnight ? ['taqm','taqi'] : [];
+  return ids.length ? ['taq', ...ids].map(id => TAQ.find(x => x[0] === id)) : [];
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden && currentView() === 'home') renderTodayLinks(); });
+
 /* ============ تعقيبات الصلوات (قائمتها TAQ معرّفة قبل findBook) ============ */
 function renderTaq(){
   const box = $('d-taq');
@@ -4940,7 +4952,7 @@ document.addEventListener('click', e => {
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = 'e5fa2148f9';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = '135bad0ea3';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
