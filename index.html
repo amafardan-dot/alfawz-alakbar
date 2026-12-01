@@ -1112,7 +1112,7 @@ nav.tiles i{width:min(64px,100%);height:58px}
     <h2>الأذكار والدعاء</h2>
     <div class="block">
       <h3>١. سورة الإخلاص ثلاث مرات</h3>
-      <p class="quran">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ<br>قُلْ هُوَ ٱللَّهُ أَحَدٌ&nbsp;<span class="num">﴿١﴾</span> ٱللَّهُ ٱلصَّمَدُ&nbsp;<span class="num">﴿٢﴾</span> لَمْ يَلِدْ وَلَمْ يُولَدْ&nbsp;<span class="num">﴿٣﴾</span> وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ&nbsp;<span class="num">﴿٤﴾</span></p>
+      <p class="quran">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ<br>قُلْ هُوَ ٱللَّهُ أَحَدٌ&nbsp;<span class="num">﴿١﴾</span> ٱللَّهُ ٱلصَّمَدُ&nbsp;<span class="num">﴿٢﴾</span> لَمْ يَلِدْ وَلَمْ يُولَدْ&nbsp;<span class="num">﴿٣﴾</span> وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ&nbsp;<span class="num">﴿٤﴾</span></p>
       <div class="counter"><div class="beads" id="is-b-ikh" aria-label="عدد المرات"><i></i><i></i><i></i></div><button class="btn alt" id="is-ikh">قرأتُها مرة</button></div>
     </div>
     <div class="block">
@@ -2574,7 +2574,9 @@ const LOCAL = {
  114:['قُلْ أَعُوذُ بِرَبِّ النَّاسِ','مَلِكِ النَّاسِ','إِلَٰهِ النَّاسِ','مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ','الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ','مِنَ الْجِنَّةِ وَالنَّاسِ']
 };
 const KURSI = 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ';
-const verses = list => list.map((v,i) => `<span data-a="${i+1}">${v} <span class="num">﴿${ar(i+1)}﴾</span></span> `).join('');
+/* الألف الخنجرية بعد حرف يتصل بما بعده: تُوضع على وصلة قصيرة فتنزل بين الحرفين (للعرض فقط) */
+const dagger = t => t.replace(/([ئبت-خس-غف-هي][ً-ٟۖ-ۭ]*)ٰ(?=[ً-ٟۖ-ۭ]*[آ-يٱ])/g, '$1ـٰ');
+const verses = list => list.map((v,i) => `<span data-a="${i+1}">${dagger(v)} <span class="num">﴿${ar(i+1)}﴾</span></span> `).join('');
 
 let opener = null;
 function openReader(title, html){
@@ -2591,9 +2593,9 @@ async function openSura(n){
   saveReader();
   readerRef = 'sura:' + n;
   paintReader();
-  if(n === 'kursi'){ wanted = 0; openReader('آية الكرسي — البقرة ٢٥٥', `<div class="ayat">${KURSI}</div>`); return; }
+  if(n === 'kursi'){ wanted = 0; openReader('آية الكرسي — البقرة ٢٥٥', `<div class="ayat">${dagger(KURSI)}</div>`); return; }
   const s = SURAS[n-1], title = `سورة ${s.name}`;
-  const head = (n === 1 || n === 9) ? '' : `<div class="basmala">${BASMALA}</div>`;
+  const head = (n === 1 || n === 9) ? '' : `<div class="basmala">${dagger(BASMALA)}</div>`;
   wanted = n;
   if(LOCAL[n]){ openReader(title, head + `<div class="ayat">${verses(LOCAL[n])}</div>`); return; }
   openReader(title, '<p style="text-align:center">جارٍ تحميل السورة…</p>');
@@ -4974,7 +4976,7 @@ document.addEventListener('click', e => {
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = 'e07704825b';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = '18be3bbfbf';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
@@ -5098,11 +5100,11 @@ const HUKM = {"1":["j","افتتاح باسم الله الرحمن الرحيم
 
   const num = n => `<span class="num">﴿${ar(n)}﴾</span>`;
   const title = s => `<div class="surah">سورة ${SURAS[s - 1].name}</div>`;
-  const basmala = s => s !== 1 && s !== 9 ? `<p class="quran">${BASMALA}</p>` : '';
+  const basmala = s => s !== 1 && s !== 9 ? `<p class="quran">${dagger(BASMALA)}</p>` : '';
   function flow(rows){
     let out = '', buf = [];
     const flush = () => { if(buf.length){ out += `<p class="quran rest">${buf.join(' ')}</p>`; buf = []; } };
-    for(const [s, a, t] of rows){ if(a === 1){ flush(); out += title(s) + basmala(s); } buf.push(`${t}&nbsp;${num(a)}`); }
+    for(const [s, a, t] of rows){ if(a === 1){ flush(); out += title(s) + basmala(s); } buf.push(`${dagger(t)}&nbsp;${num(a)}`); }
     flush();
     return out;
   }
@@ -5175,7 +5177,7 @@ const HUKM = {"1":["j","افتتاح باسم الله الرحمن الرحيم
     for(const n of need) for(let i = n === s ? a + 1 : 1; i <= (n === ls ? la : SURAS[n - 1].ayat); i++) rest.push([n, i, of(n)[i - 1]]);
     const before = [];
     for(let i = Math.max(1, a - 5); i < a; i++) before.push([s, i, of(s)[i - 1]]);
-    host.innerHTML = `<div class="leaf reveal">${ref}${a === 1 ? title(s) + basmala(s) : ''}<p class="quran" id="is-ayah">${verse}&nbsp;${num(a)}</p></div>`
+    host.innerHTML = `<div class="leaf reveal">${ref}${a === 1 ? title(s) + basmala(s) : ''}<p class="quran" id="is-ayah">${dagger(verse)}&nbsp;${num(a)}</p></div>`
       + hukmBox() + TAFSIR_BOX + block('ما قبلها من السورة', before) + block('بقية الصفحة', rest);
     const d = el('tfBox'); d.ontoggle = () => { if(d.open && !el('tf').childElementCount) loadTafsir(verse); };
     text = 'ok';
