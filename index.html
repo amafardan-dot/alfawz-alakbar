@@ -607,6 +607,18 @@ html.fx-move section.view.on{animation:fx-in .32s ease-out}
 @keyframes fx-press{40%{scale:.9}}
 @keyframes fx-press-wide{40%{scale:.975}}
 @media print{.fx-only,.fx-fireworks,.fx-azaa,.fx-rise{display:none!important}}
+#adhan-bar{position:fixed;z-index:59;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:430px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#0b3b32;color:#fff;border:1.5px solid #c9a24a;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#adhan-bar[hidden]{display:none}
+#adhan-bar svg{flex:none;color:#f1d58a}
+#adhan-bar .t{flex:1;min-width:0}
+#adhan-bar .t b{display:block;font-size:1rem}
+#adhan-bar .t small{display:block;opacity:.85;font-size:.82rem}
+#adhan-bar .go{flex:none;border:0;border-radius:12px;padding:8px 16px;min-height:40px;font:inherit;font-weight:800;background:#f1d58a;color:#0b3b32}
+#adhan-bar .x{flex:none;border:0;background:transparent;color:#fff;font:inherit;font-size:1.4rem;line-height:1;opacity:.8;min-width:32px;min-height:40px}
+#adhan-bar .x[hidden]{display:none}
+body:has(#upd:not([hidden])) #adhan-bar{bottom:calc(148px + env(safe-area-inset-bottom))}
+@media (min-width:720px){#adhan-bar{bottom:18px}body:has(#upd:not([hidden])) #adhan-bar{bottom:88px}}
+@media print{#adhan-bar{display:none}}
 html.fx .hero{position:relative}
 :root[data-big] #fx-moon{transform:translate(179px,25px) scale(.72)}
 html.fx body:has(#v-home.on) header.top{background:var(--sky1)}
@@ -1300,6 +1312,9 @@ nav.tiles i{width:min(64px,100%);height:58px}
   <div class="row"><button class="chip" type="button" data-ui="1">عادي</button><button class="chip" type="button" data-ui="1.15">كبير</button><button class="chip" type="button" data-ui="1.3">أكبر</button></div>
   <p>التأثيرات البصرية</p>
   <div class="row"><button class="chip" type="button" data-fx-set="1">تعمل</button><button class="chip" type="button" data-fx-set="0">متوقفة</button></div>
+  <p>صوت الأذان</p>
+  <div class="row"><button class="chip" type="button" data-adhan-set="1">يعمل</button><button class="chip" type="button" data-adhan-set="0">متوقف</button><button class="chip" type="button" id="adhan-test">▶ تجربة</button></div>
+  <p class="muted" id="adhan-note" style="font-size:.8rem;margin-top:6px">يُسمع عند أذان الفجر والظهر والمغرب ما دام التطبيق مفتوحًا على الشاشة.</p>
   <p>مشاركة التطبيق</p>
   <div class="row"><button class="chip" type="button" id="qr-open">رمز QR للتطبيق</button></div>
   <p style="margin-top:14px"><button class="btn primary" type="button" data-close>تم</button></p>
@@ -1361,6 +1376,7 @@ nav.tiles i{width:min(64px,100%);height:58px}
   <p class="muted">وجّه كاميرا الهاتف نحو الرمز لفتح التطبيق.</p>
   <div class="row"><a class="btn" href="poster.png" download="alfawz-poster.png">تنزيل ملصق للطباعة</a><button class="btn primary" type="button" data-close>إغلاق</button></div>
 </dialog>
+<div id="adhan-bar" role="status" aria-live="polite" hidden data-state="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><div class="t"><b id="adhan-t"></b><small id="adhan-s"></small></div><button type="button" class="go" id="adhan-go">إيقاف</button><button type="button" class="x" id="adhan-x" aria-label="إغلاق" hidden>×</button></div>
 <div id="upd" role="status" hidden><div class="t"><b id="upd-title">يوجد تحديث جديد</b><small id="upd-sub">اضغط ليتحدّث البرنامج</small></div><button type="button" class="go" id="upd-go">حدّث الآن</button><button type="button" class="x" id="upd-x" aria-label="لاحقًا">×</button></div>
 <button class="totop" id="totop" type="button" hidden></button>
 <dialog class="pop" id="ics-dlg" aria-labelledby="ics-title">
@@ -4974,9 +4990,136 @@ document.addEventListener('click', e => {
   });
 }, true);
 
+/* ---------- صوت الأذان: الفجر والظهر والمغرب، والتطبيق مفتوح على الشاشة ----------
+   الهاتف لا يسمح لصفحة ويب بالعمل والجهاز مقفل، فلا يُسمع الأذان إلا والتطبيق ظاهر.
+   الصوت يُجلب مرة واحدة (عند التشغيل) ثم يبقى محفوظًا في ذاكرة التطبيق. */
+const ADHAN = [['fajr', 'أذان الفجر'], ['dhuhr', 'أذان الظهر'], ['maghrib', 'أذان المغرب']];
+const ADHAN_SRC = 'adhan/adhan.m4a';
+const ADHAN_TEST = 'تجربة الأذان';
+let adhanOn = store.get('adhan', false) === true;
+let adhanEl = null, adhanUrl = null, adhanLoading = null, adhanLabel = null, adhanUnlocked = false;
+
+function adhanLoad(){
+  if(adhanUrl) return Promise.resolve(adhanUrl);
+  if(!adhanLoading) adhanLoading = fetch(ADHAN_SRC).then(r => { if(!r.ok) throw 0; return r.blob(); })
+    .then(b => (adhanUrl = URL.createObjectURL(b))).catch(() => null)
+    .then(u => { adhanLoading = null; adhanNote(!!u); return u; });
+  return adhanLoading;
+}
+function adhanNote(ok){
+  const n = $('adhan-note');
+  if(n) n.textContent = ok ? 'يُسمع عند أذان الفجر والظهر والمغرب ما دام التطبيق مفتوحًا على الشاشة.' : 'تعذّر تحميل الصوت. جرّب مع اتصال بالإنترنت.';
+}
+function adhanAudio(){
+  if(adhanEl) return adhanEl;
+  const a = adhanEl = new Audio();
+  a.preload = 'auto';
+  a.addEventListener('play', () => { if(adhanLabel) adhanShow('play'); });
+  a.addEventListener('pause', () => { if(adhanLabel && !a.ended) adhanShow('pause'); });
+  a.addEventListener('ended', adhanHide);
+  a.addEventListener('timeupdate', adhanTime);
+  a.addEventListener('loadedmetadata', adhanTime);
+  return a;
+}
+const adhanClock = x => ar(String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(Math.floor(x % 60)).padStart(2, '0'));
+function adhanTime(){
+  const a = adhanEl, b = $('adhan-bar');
+  if(!a || !b || b.hidden) return;
+  const st = b.dataset.state;
+  $('adhan-s').textContent = st === 'wait' ? 'اضغط «تشغيل» لسماع الأذان' : st === 'fail' ? 'تعذّر تحميل الصوت'
+    : isFinite(a.duration) ? adhanClock(a.currentTime) + ' / ' + adhanClock(a.duration) : '…';
+}
+/* زر التجربة داخل الإعدادات يتحوّل إلى «إيقاف» أثناء التشغيل، لأن الشريط يكون خلف نافذة الإعدادات */
+function adhanTestPlaying(){
+  const b = $('adhan-bar');
+  return adhanLabel === ADHAN_TEST && !b.hidden && (b.dataset.state === 'play' || b.dataset.state === 'load');
+}
+function adhanTestBtn(){ $('adhan-test').textContent = adhanTestPlaying() ? '■ إيقاف' : '▶ تجربة'; }
+function adhanShow(state){
+  const b = $('adhan-bar');
+  if(!b) return;
+  b.hidden = false; b.dataset.state = state;
+  $('adhan-t').textContent = adhanLabel;
+  $('adhan-go').textContent = state === 'play' || state === 'load' ? 'إيقاف' : 'تشغيل';
+  $('adhan-x').hidden = state === 'play' || state === 'load';
+  adhanTime(); adhanTestBtn();
+  if(state === 'play' && 'mediaSession' in navigator && window.MediaMetadata)
+    navigator.mediaSession.metadata = new MediaMetadata({title: adhanLabel, artist: 'الفوز العظيم'});
+}
+function adhanHide(){
+  adhanLabel = null;
+  const b = $('adhan-bar');
+  if(b) b.hidden = true;
+  adhanTestBtn();
+}
+function adhanStop(){
+  if(adhanEl){ adhanEl.pause(); adhanEl.currentTime = 0; }
+  adhanHide();
+}
+/* التشغيل يبدأ في السطر نفسه من لمسة المستخدم متى كان الصوت جاهزًا، فلا يمنعه الهاتف */
+function adhanPlay(label){
+  adhanLabel = label;
+  adhanShow('load');
+  const a = adhanAudio();
+  const go = u => {
+    if(!adhanLabel) return;
+    if(!u) return adhanShow('fail');
+    if(a.src !== u) a.src = u;
+    if(a.ended) a.currentTime = 0;
+    a.play().catch(() => { if(adhanLabel) adhanShow('wait'); });
+  };
+  if(adhanUrl) go(adhanUrl); else adhanLoad().then(go);
+}
+/* أول لمسة بعد فتح التطبيق «تفتح» الصوت بتشغيل صامت قصير، فيُسمح بالأذان لاحقًا دون لمس */
+function adhanUnlock(){
+  if(adhanUnlocked || !adhanOn || !adhanUrl) return;
+  adhanUnlocked = true;
+  const a = adhanAudio();
+  if(a.src !== adhanUrl) a.src = adhanUrl;
+  a.muted = true;
+  const p = a.play();
+  const done = () => { if(!adhanLabel){ a.pause(); a.currentTime = 0; } a.muted = false; };
+  if(p && p.then) p.then(done, () => { adhanUnlocked = false; a.muted = false; }); else done();
+}
+['touchend', 'click'].forEach(ev => document.addEventListener(ev, adhanUnlock, true));
+
+function adhanCheck(){
+  if(!adhanOn || document.hidden) return;
+  const c = city(), n = nowIn(c.tz), t = prayerTimes(n.dn, c, method);
+  for(const [id, label] of ADHAN){
+    const d = n.h - t[id];
+    if(!(d >= 0 && d <= 1.5 / 60)) continue;      /* بعد الوقت بدقيقة ونصف على الأكثر */
+    const key = n.dn + ':' + id;
+    if(store.get('adhanLast', '') === key) return;
+    store.set('adhanLast', key);
+    return adhanPlay(label);
+  }
+}
+setInterval(adhanCheck, 15000);
+document.addEventListener('visibilitychange', adhanCheck);
+
+function adhanApply(){
+  document.querySelectorAll('[data-adhan-set]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.adhanSet === '1') === adhanOn));
+}
+document.querySelectorAll('[data-adhan-set]').forEach(b => b.onclick = () => {
+  adhanOn = b.dataset.adhanSet === '1';
+  store.set('adhan', adhanOn);
+  adhanApply();
+  if(adhanOn){ adhanUnlocked = false; adhanUnlock(); adhanLoad(); }
+  else adhanStop();
+});
+$('adhan-test').onclick = () => adhanTestPlaying() ? adhanStop() : adhanPlay(ADHAN_TEST);
+$('adhan-go').onclick = () => {
+  const st = $('adhan-bar').dataset.state;
+  if(st === 'play' || st === 'load') adhanStop(); else adhanPlay(adhanLabel || 'أذان');
+};
+$('adhan-x').onclick = adhanStop;
+adhanApply();
+if(adhanOn) adhanLoad();
+
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = '18be3bbfbf';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = 'e841d311c3';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
