@@ -1240,6 +1240,9 @@ html.fx.fx-mourn .next div{border-color:rgba(255,255,255,.2)}
   <div class="row"><button class="chip" type="button" data-fx-set="1">تعمل</button><button class="chip" type="button" data-fx-set="0">متوقفة</button></div>
   <p>صوت الأذان</p>
   <div class="row"><button class="chip" type="button" data-adhan-set="1">يعمل</button><button class="chip" type="button" data-adhan-set="0">متوقف</button><button class="chip" type="button" id="adhan-test">▶ تجربة</button></div>
+  <p>نوع الأذان</p>
+  <div class="row"><button class="chip" type="button" data-adhan-kind="full">الأذان كاملًا</button><button class="chip" type="button" data-adhan-kind="takbir">التكبير فقط</button></div>
+  <p class="muted" style="font-size:.8rem;margin-top:6px">الكامل نحو ٤ دقائق، والتكبير فقط نحو ٢١ ثانية من أوله.</p>
   <p class="muted" id="adhan-note" style="font-size:.8rem;margin-top:6px">يُسمع عند أذان الفجر والظهر والمغرب ما دام التطبيق مفتوحًا على الشاشة.</p>
   <p>مشاركة التطبيق</p>
   <div class="row"><button class="chip" type="button" id="qr-open">رمز QR للتطبيق</button></div>
@@ -4833,17 +4836,19 @@ document.addEventListener('click', e => {
    الهاتف لا يسمح لصفحة ويب بالعمل والجهاز مقفل، فلا يُسمع الأذان إلا والتطبيق ظاهر.
    الصوت يُجلب مرة واحدة (عند التشغيل) ثم يبقى محفوظًا في ذاكرة التطبيق. */
 const ADHAN = [['fajr', 'أذان الفجر'], ['dhuhr', 'أذان الظهر'], ['maghrib', 'أذان المغرب']];
-const ADHAN_SRC = 'adhan/adhan.m4a';
+const ADHAN_SRC = {full: 'adhan/adhan.m4a', takbir: 'adhan/takbir.m4a'};   /* كامل، أو التكبير الافتتاحي فقط */
 const ADHAN_TEST = 'تجربة الأذان';
 let adhanOn = store.get('adhan', false) === true;
-let adhanEl = null, adhanUrl = null, adhanLoading = null, adhanLabel = null, adhanUnlocked = false;
+let adhanKind = store.get('adhanKind', 'full') === 'takbir' ? 'takbir' : 'full';
+const adhanUrls = {}, adhanLoads = {};
+let adhanEl = null, adhanLabel = null, adhanUnlocked = false;
 
-function adhanLoad(){
-  if(adhanUrl) return Promise.resolve(adhanUrl);
-  if(!adhanLoading) adhanLoading = fetch(ADHAN_SRC).then(r => { if(!r.ok) throw 0; return r.blob(); })
-    .then(b => (adhanUrl = URL.createObjectURL(b))).catch(() => null)
-    .then(u => { adhanLoading = null; adhanNote(!!u); return u; });
-  return adhanLoading;
+function adhanLoad(kind = adhanKind){
+  if(adhanUrls[kind]) return Promise.resolve(adhanUrls[kind]);
+  if(!adhanLoads[kind]) adhanLoads[kind] = fetch(ADHAN_SRC[kind]).then(r => { if(!r.ok) throw 0; return r.blob(); })
+    .then(b => (adhanUrls[kind] = URL.createObjectURL(b))).catch(() => null)
+    .then(u => { adhanLoads[kind] = null; if(kind === adhanKind) adhanNote(!!u); return u; });
+  return adhanLoads[kind];
 }
 function adhanNote(ok){
   const n = $('adhan-note');
@@ -4860,13 +4865,13 @@ function adhanAudio(){
   a.addEventListener('loadedmetadata', adhanTime);
   return a;
 }
-const adhanClock = x => ar(String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(Math.floor(x % 60)).padStart(2, '0'));
+const adhanClock = (x, r = Math.floor) => { x = r(x); return ar(String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0')); };
 function adhanTime(){
   const a = adhanEl, b = $('adhan-bar');
   if(!a || !b || b.hidden) return;
   const st = b.dataset.state;
   $('adhan-s').textContent = st === 'wait' ? 'اضغط «تشغيل» لسماع الأذان' : st === 'fail' ? 'تعذّر تحميل الصوت'
-    : isFinite(a.duration) ? adhanClock(a.currentTime) + ' / ' + adhanClock(a.duration) : '…';
+    : isFinite(a.duration) ? adhanClock(a.currentTime) + ' / ' + adhanClock(a.duration, Math.round) : '…';
 }
 /* زر التجربة داخل الإعدادات يتحوّل إلى «إيقاف» أثناء التشغيل، لأن الشريط يكون خلف نافذة الإعدادات */
 function adhanTestPlaying(){
@@ -4907,14 +4912,16 @@ function adhanPlay(label){
     if(a.ended) a.currentTime = 0;
     a.play().catch(() => { if(adhanLabel) adhanShow('wait'); });
   };
-  if(adhanUrl) go(adhanUrl); else adhanLoad().then(go);
+  const u = adhanUrls[adhanKind];
+  if(u) go(u); else adhanLoad().then(go);
 }
 /* أول لمسة بعد فتح التطبيق «تفتح» الصوت بتشغيل صامت قصير، فيُسمح بالأذان لاحقًا دون لمس */
 function adhanUnlock(){
-  if(adhanUnlocked || !adhanOn || !adhanUrl) return;
+  const u = adhanUrls[adhanKind];
+  if(adhanUnlocked || !adhanOn || !u) return;
   adhanUnlocked = true;
   const a = adhanAudio();
-  if(a.src !== adhanUrl) a.src = adhanUrl;
+  if(a.src !== u) a.src = u;
   a.muted = true;
   const p = a.play();
   const done = () => { if(!adhanLabel){ a.pause(); a.currentTime = 0; } a.muted = false; };
@@ -4947,18 +4954,28 @@ document.querySelectorAll('[data-adhan-set]').forEach(b => b.onclick = () => {
   if(adhanOn){ adhanUnlocked = false; adhanUnlock(); adhanLoad(); }
   else adhanStop();
 });
+function adhanKindApply(){
+  document.querySelectorAll('[data-adhan-kind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.adhanKind === adhanKind));
+}
+document.querySelectorAll('[data-adhan-kind]').forEach(b => b.onclick = () => {
+  adhanKind = b.dataset.adhanKind;
+  store.set('adhanKind', adhanKind);
+  adhanKindApply();
+  if(adhanTestPlaying()) adhanPlay(ADHAN_TEST);      /* التجربة الجارية تُعاد بالنوع الجديد للمقارنة */
+  else if(adhanOn) adhanLoad();
+});
 $('adhan-test').onclick = () => adhanTestPlaying() ? adhanStop() : adhanPlay(ADHAN_TEST);
 $('adhan-go').onclick = () => {
   const st = $('adhan-bar').dataset.state;
   if(st === 'play' || st === 'load') adhanStop(); else adhanPlay(adhanLabel || 'أذان');
 };
 $('adhan-x').onclick = adhanStop;
-adhanApply();
+adhanApply(); adhanKindApply();
 if(adhanOn) adhanLoad();
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = 'e841d311c3';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = '0d577119fd';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
