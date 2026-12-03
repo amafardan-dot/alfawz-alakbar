@@ -624,7 +624,10 @@ body:has(#upd:not([hidden])) #adhan-bar{bottom:calc(148px + env(safe-area-inset-
 #greet .g-card{position:relative;overflow:hidden;width:min(92vw,380px);background:var(--surface);color:var(--ink);border:1px solid var(--gold);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 #greet .g-body{max-height:86vh;overflow-y:auto;padding:16px 16px 22px}
 #greet .g-x{position:absolute;inset-inline-end:6px;top:4px;z-index:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:1.5rem;line-height:1;min-width:40px;min-height:40px}
-#greet .g-head{text-align:center;padding:0 22px}
+#greet .g-snd{position:absolute;inset-inline-start:6px;top:4px;z-index:1;border:0;border-radius:50%;background:transparent;color:var(--gold);min-width:40px;min-height:40px;display:flex;align-items:center;justify-content:center}
+#greet .g-snd[hidden]{display:none}
+#greet .g-snd.on{background:rgba(201,162,74,.22)}
+#greet .g-head{text-align:center;padding:0 32px}
 #greet .g-sal{display:block;color:var(--gold);font-size:1.15rem}
 #greet .g-hi{margin-top:4px;font-size:1.05rem}
 #greet .g-sub{margin-top:2px}
@@ -1352,6 +1355,9 @@ nav.tiles i{width:min(64px,100%);height:58px}
   <p>الترحيب اليومي</p>
   <div class="row"><button class="chip" type="button" data-greet-set="1">يعمل</button><button class="chip" type="button" data-greet-set="0">متوقف</button></div>
   <p class="muted" style="font-size:.8rem;margin-top:6px">رسالة ترحيب مرة كل يوم عند فتح التطبيق، فيها تعريف بأحد أقسام البرنامج.</p>
+  <p>صوت الترحيب</p>
+  <div class="row"><button class="chip" type="button" data-gsnd-set="1">يعمل</button><button class="chip" type="button" data-gsnd-set="0">متوقف</button></div>
+  <p class="muted" style="font-size:.8rem;margin-top:6px">الصلاة على محمد وآل محمد مع رسالة اليوم، مرة واحدة في اليوم.</p>
   <p>مشاركة التطبيق</p>
   <div class="row"><button class="chip" type="button" id="qr-open">رمز QR للتطبيق</button></div>
   <p style="margin-top:14px"><button class="btn primary" type="button" data-close>تم</button></p>
@@ -1422,7 +1428,7 @@ nav.tiles i{width:min(64px,100%);height:58px}
   <div class="row"><button class="btn primary" type="button" id="name-ok">حفظ</button><button class="btn" type="button" id="name-later">لاحقًا</button></div>
   <p class="muted n-ded">ثواب هذا التطبيق لروح المرحومة فوزية أحمد الفردان، وجميع المؤمنين والمؤمنات.</p>
 </dialog>
-<div id="greet" role="dialog" aria-label="رسالة اليوم" hidden><div class="g-card"><button type="button" class="g-x" id="g-x" aria-label="إغلاق">×</button>
+<div id="greet" role="dialog" aria-label="رسالة اليوم" hidden><div class="g-card"><button type="button" class="g-x" id="g-x" aria-label="إغلاق">×</button><button type="button" class="g-snd" id="g-snd" aria-label="سماع الصلاة على محمد وآل محمد"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
   <div class="g-body"><div class="g-head"><b class="g-sal">اللهم صلّ على محمد وآل محمد</b><div class="g-hi" id="g-hi"></div><div class="g-sub" id="g-sub"></div><div class="g-date" id="g-date"></div></div>
   <div class="g-tip" id="g-tip" hidden><p id="g-tip-t"></p><div class="g-act"><button type="button" class="btn primary" id="g-go">افتح القسم</button></div></div></div>
   <div class="g-bar"><i></i></div></div></div>
@@ -5205,6 +5211,55 @@ const GREET_TIPS = [
 ];
 const greetClean = v => String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F‎‏‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
 let greetName = greetClean(store.get('name', ''));
+/* الصلاة على محمد وآل محمد: تُسمع مع رسالة اليوم (وفي المناسبات أيضًا). الجلب إلى ملفٍ في الذاكرة لأن الآيفون لا يقرأ الصوت المخزَّن مباشرة */
+let greetSnd = store.get('greetSnd', true) !== false;
+const greetAud = new Audio();
+greetAud.preload = 'auto';
+let greetUrl = null, greetLoad = null, greetWant = false, greetUnlocked = false, greetFade = 0;
+function greetSndLoad(){
+  if(greetUrl) return Promise.resolve(greetUrl);
+  if(!greetLoad) greetLoad = fetch('sound/salawat.m4a').then(r => { if(!r.ok) throw 0; return r.blob(); })
+    .then(b => (greetUrl = URL.createObjectURL(b))).catch(() => null)
+    .then(u => { greetLoad = null; return u; });
+  return greetLoad;
+}
+function greetSndPlay(){
+  greetWant = true;
+  clearInterval(greetFade);
+  const go = u => {
+    if(!u || !greetWant) return;
+    if(greetAud.src !== u) greetAud.src = u;
+    greetAud.muted = false; greetAud.volume = 1; greetAud.currentTime = 0;
+    greetAud.play().catch(() => {});     /* إن منعه الهاتف فزر السماعة يُسمعه بلمسة */
+  };
+  if(greetUrl) go(greetUrl); else greetSndLoad().then(go);
+}
+function greetSndStop(){
+  greetWant = false;
+  const a = greetAud;
+  if(a.paused) return;
+  clearInterval(greetFade);
+  let v = 1;
+  greetFade = setInterval(() => {
+    v -= .25;
+    if(v > 0){ a.volume = v; return; }
+    clearInterval(greetFade); a.pause(); a.currentTime = 0; a.volume = 1;
+  }, 35);
+}
+/* أول لمسة بعد فتح التطبيق «تفتح» الصوت بتشغيل صامت قصير، فيُسمح بالتشغيل التلقائي لاحقًا */
+function greetUnlock(){
+  if(greetUnlocked || !greetSnd || !greetUrl) return;
+  greetUnlocked = true;
+  if(!greetAud.paused) return;     /* يعمل أصلًا، فهو مفتوح */
+  const a = greetAud;
+  if(a.src !== greetUrl) a.src = greetUrl;
+  a.muted = true;
+  const p = a.play();
+  const done = () => { if(!greetWant){ a.pause(); a.currentTime = 0; } a.muted = false; };
+  if(p && p.then) p.then(done, () => { greetUnlocked = false; a.muted = false; }); else done();
+}
+['touchend', 'click'].forEach(ev => document.addEventListener(ev, greetUnlock, true));
+greetAud.addEventListener('ended', () => { greetWant = false; });
 let greetOn = store.get('greetOn', true) !== false;
 const greetUsed = new Set((u => Array.isArray(u) ? u : [])(store.get('used', [])));
 function greetMark(){
@@ -5224,7 +5279,7 @@ function nameSave(v){
 $('name-ok').onclick = () => { nameSave(nameIn.value); nameDlg.close(); };
 $('name-later').onclick = () => nameDlg.close();
 nameIn.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('name-ok').click(); } });
-nameDlg.addEventListener('close', () => { store.set('nameAsked', true); store.set('greetLast', today); });
+nameDlg.addEventListener('close', () => { store.set('nameAsked', true); store.set('greetLast', today); greetSndStop(); });
 nameSet.value = greetName;
 $('name-save').onclick = () => {
   nameSave(nameSet.value);
@@ -5244,6 +5299,21 @@ document.querySelectorAll('[data-greet-set]').forEach(b => b.onclick = () => {
 greetApply();
 
 /* ---------- الرسالة ---------- */
+const sndBtn = $('g-snd');
+greetAud.addEventListener('play', () => { if(greetWant) sndBtn.classList.add('on'); });
+['pause', 'ended'].forEach(ev => greetAud.addEventListener(ev, () => sndBtn.classList.remove('on')));
+sndBtn.onclick = greetSndPlay;
+function greetSndApply(){
+  document.querySelectorAll('[data-gsnd-set]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.gsndSet === '1') === greetSnd));
+}
+document.querySelectorAll('[data-gsnd-set]').forEach(b => b.onclick = () => {
+  greetSnd = b.dataset.gsndSet === '1';
+  store.set('greetSnd', greetSnd);
+  greetSndApply();
+  sndBtn.hidden = !greetSnd;
+  if(greetSnd) greetSndPlay(); else greetSndStop();      /* عند تشغيله يُسمَع مرة تأكيدًا */
+});
+greetSndApply();
 const greetBox = $('greet'), greetCard = greetBox.querySelector('.g-card'), greetBar = greetBox.querySelector('.g-bar i');
 let greetOpen = false, greetTimer = 0, greetLeft = 0, greetSince = 0, greetNow = null, greetPoll = 0;
 function greetRun(){
@@ -5259,6 +5329,7 @@ function greetPause(){
 }
 function greetClose(){
   clearTimeout(greetTimer); greetTimer = 0;
+  greetSndStop();
   greetOpen = false;
   greetBox.hidden = true;
 }
@@ -5290,7 +5361,7 @@ function greetTip(){
   return GREET_TIPS.find(t => !(Array.isArray(seen) && seen.includes(t.id)) && !(t.view && greetUsed.has(t.view)));
 }
 function greetShow(){
-  if(!store.get('nameAsked', false)){ nameDlg.showModal(); return; }
+  if(!store.get('nameAsked', false)){ nameDlg.showModal(); if(greetSnd) greetSndPlay(); return; }
   store.set('greetLast', today);
   const [hi, sub] = greetWords(), tip = greetTip();
   $('g-hi').textContent = hi;
@@ -5307,6 +5378,8 @@ function greetShow(){
     $('g-go').hidden = !(tip.sel || tip.go);
   }
   greetBox.hidden = false; greetOpen = true;
+  sndBtn.hidden = !greetSnd;
+  if(greetSnd) greetSndPlay();
   greetBar.style.animation = 'none'; void greetBar.offsetWidth; greetBar.style.animation = '';
   greetLeft = GREET_MS; greetRun();
 }
@@ -5325,13 +5398,14 @@ function greetStart(delay){
   };
   greetPoll = setTimeout(loop, delay);
 }
+if(greetSnd && GREET_AUTO && greetPending()) greetSndLoad();
 greetStart(1200);
 window.addEventListener('hashchange', () => { if(currentView() === 'home') greetStart(600); });
 document.addEventListener('visibilitychange', () => { if(!document.hidden) greetStart(600); });
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = 'a62286edfd';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = '4e027c633a';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
