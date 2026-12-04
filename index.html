@@ -525,6 +525,9 @@ body.has-upd footer::after{content:"";display:block;height:84px}
 
 /* خط Arial على أجهزة آبل (آيفون/آيباد) فقط؛ آيات القرآن تبقى بخط «أميري قرآن» */
 @supports (-webkit-touch-callout:none){:root{--font:Arial,"Helvetica Neue",system-ui,-apple-system,sans-serif}}
+
+/* الخط الكبير: أسماء أيقونات الرئيسية تكبر مع الحجم (كان سقف vw يمنعها) */
+@media (max-width:719px){:root[data-big] nav.tiles a{font-size:min(.84rem,calc(3.6vw * var(--ui,1)))}}
 body:has(:is(#v-duas,#v-qadr).on details[open]) #upd,body:has(#reader.on) #upd{display:none}
 body.has-upd:has(:is(#v-duas,#v-qadr).on details[open]) .totop,body.has-upd:has(#reader.on) .totop{margin-bottom:0}
 nav.tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px}
@@ -608,6 +611,8 @@ html.fx-move section.view.on{animation:fx-in .32s ease-out}
 .fx-press{animation:fx-press .28s ease-out}
 .fx-press-wide{animation:fx-press-wide .28s ease-out}
 @keyframes fx-press{40%{scale:.9}}
+.fx-calm{animation:fx-calm .42s ease-out}
+@keyframes fx-calm{0%{box-shadow:0 0 0 0 rgba(201,162,74,.65)}100%{box-shadow:0 0 0 10px rgba(201,162,74,0)}}
 @keyframes fx-press-wide{40%{scale:.975}}
 @media print{.fx-only,.fx-fireworks,.fx-azaa,.fx-rise{display:none!important}}
 #greet{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.45)}
@@ -642,6 +647,9 @@ html.fx-move section.view.on{animation:fx-in .32s ease-out}
 #name-dlg .row{margin-top:14px;justify-content:center}
 #name-dlg .n-ded{margin:14px 0 0;font-size:.85rem;line-height:1.8;border-top:1px solid var(--line);padding-top:10px}
 @media print{#greet{display:none}}
+
+.rem-bell[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+#rm-dlg [data-rm][aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
 html.fx .hero{position:relative}
 :root[data-big] #fx-moon{transform:translate(179px,25px) scale(.72)}
 html.fx body:has(#v-home.on) header.top{background:var(--sky1)}
@@ -1364,6 +1372,7 @@ nav.tiles i{width:min(64px,100%);height:58px}
     <button class="btn primary" type="button" id="share-native">مشاركة…</button>
     <a class="btn" id="share-wa" target="_blank" rel="noopener">واتساب</a>
     <button class="btn" type="button" id="share-copy">نسخ</button>
+    <button class="btn" type="button" id="share-img" hidden>مشاركة كصورة</button>
     <button class="btn" type="button" data-close>إغلاق</button>
   </div>
   <p class="muted" id="share-note"></p>
@@ -1417,6 +1426,13 @@ nav.tiles i{width:min(64px,100%);height:58px}
   <div class="g-body"><div class="g-head"><b class="g-sal">اللهم صلّ على محمد وآل محمد</b><div class="g-hi" id="g-hi"></div><div class="g-sub" id="g-sub"></div><div class="g-date" id="g-date"></div></div>
   <div class="g-tip" id="g-tip" hidden><p id="g-tip-t"></p><div class="g-act"><button type="button" class="btn primary" id="g-go">افتح القسم</button></div></div></div>
   <div class="g-bar"><i></i></div></div></div>
+<dialog class="pop" id="rm-dlg" aria-labelledby="rm-title">
+  <h3 id="rm-title">ذكّرني</h3>
+  <p id="rm-ev" style="font-weight:800"></p>
+  <div class="row"><button class="btn" type="button" data-rm="day">في يوم المناسبة</button><button class="btn" type="button" data-rm="eve">قبلها بيوم</button></div>
+  <p class="muted" style="font-size:.82rem">تظهر رسالة التذكير عند فتحك التطبيق في ذلك اليوم، وتتكرر كل سنة. الآيفون لا يسمح بتنبيه والتطبيق مغلق؛ لتنبيه فعلي أضف المناسبة إلى تقويم الهاتف بالزر المجاور.</p>
+  <div class="row"><button class="btn" type="button" data-rm="off" hidden>إلغاء التذكير</button><button class="btn primary" type="button" data-close>إغلاق</button></div>
+</dialog>
 <div id="upd" role="status" hidden><div class="t"><b id="upd-title">يوجد تحديث جديد</b><small id="upd-sub">اضغط ليتحدّث البرنامج</small></div><button type="button" class="go" id="upd-go">حدّث الآن</button><button type="button" class="x" id="upd-x" aria-label="لاحقًا">×</button></div>
 <button class="totop" id="totop" type="button" hidden></button>
 <dialog class="pop" id="ics-dlg" aria-labelledby="ics-title">
@@ -2630,8 +2646,9 @@ const LOCAL = {
  114:['قُلْ أَعُوذُ بِرَبِّ النَّاسِ','مَلِكِ النَّاسِ','إِلَٰهِ النَّاسِ','مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ','الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ','مِنَ الْجِنَّةِ وَالنَّاسِ']
 };
 const KURSI = 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ';
-/* الألف الخنجرية بعد حرف يتصل بما بعده: تُوضع على وصلة قصيرة فتنزل بين الحرفين (للعرض فقط) */
-const dagger = t => t.replace(/([ئبت-خس-غف-هي][ً-ٟۖ-ۭ]*)ٰ(?=[ً-ٟۖ-ۭ]*[آ-يٱ])/g, '$1ـٰ');
+/* الألف الخنجرية قبل حرف يليه حرف: تُوضع على وصلة قصيرة فتنزل بين الحرفين (للعرض فقط).
+   تشمل الحروف التي لا تتصل بما بعدها (ذ د ر ز و) كما في «ذلك» و«الصلاة» و«إبراهيم» و«آدم» */
+const dagger = t => t.replace(/([ئبت-خس-غف-هيدذرزو][ً-ٟۖ-ۭ]*)ٰ(?=[ً-ٟۖ-ۭ]*[آ-يٱ])/g, '$1ـٰ');
 const verses = list => list.map((v,i) => `<span data-a="${i+1}">${dagger(v)} <span class="num">﴿${ar(i+1)}﴾</span></span> `).join('');
 
 let opener = null;
@@ -2679,7 +2696,7 @@ let today = nowIn(city().tz).dn;
 let calY, calM, selDn;
 let filter = 'all';
 
-const shareIcon = (e, dn) => `<span class="evbtns">${calBtn(e, dn)}<button class="mini" type="button" data-shev="${EVENTS.indexOf(e)}" data-day="${dn}" aria-label="مشاركة المناسبة"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg></button></span>`;
+const shareIcon = (e, dn) => `<span class="evbtns">${remBtn(e)}${calBtn(e, dn)}<button class="mini" type="button" data-shev="${EVENTS.indexOf(e)}" data-day="${dn}" aria-label="مشاركة المناسبة"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg></button></span>`;
 function evRow(e, dn, extra, share){
   const h = hijri(dn);
   return `<div class="ev"><div class="d ${e[2]}"><b>${ar(h.d)}</b>${HM[h.m-1]}</div>
@@ -3227,11 +3244,12 @@ function openShare(title, body){
   const tail = '\n\n' + DEDICATION + siteLink();
   const text = (body ? title + '\n\n' + body : title) + tail;
   const long = encodeURIComponent(text).length > 6000;
-  shareData = {title, text};
+  shareData = {title, text, body};
   $('share-title').textContent = title;
   $('share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(long ? title + tail : text);
   $('share-note').textContent = long ? 'النص طويل: زر واتساب يرسل العنوان والإهداء فقط. لإرسال النص كاملًا اضغط «نسخ» ثم الصقه.' : '';
   $('share-native').hidden = !navigator.share;
+  $('share-img').hidden = !body;
   $('share-copy').textContent = 'نسخ';
   $('share-dlg').showModal();
 }
@@ -3311,8 +3329,10 @@ let cardFile = null, cardBlob = null, downloads = null;
 const inClaude = !!(window.claude && window.claude.use);
 const paintSave = () => $('card-save').hidden = inClaude && !downloads;
 if(inClaude) window.claude.use('downloads').then(d => { downloads = d; paintSave(); }).catch(() => {});
-function openCard(){
-  const c = drawCard();
+function openCard(c0, fname, label){
+  const c = c0 || drawCard(); fname = fname || 'alfawz-today.png';
+  $('card-dlg').setAttribute('aria-label', label || 'بطاقة اليوم'); $('card-save').download = fname;
+  $('card-img').alt = c0 ? label : 'بطاقة اليوم المهداة إلى روح المرحومة فوزية أحمد الفردان وجميع المؤمنين والمؤمنات';
   $('card-img').src = c.toDataURL('image/png');
   $('card-save').href = $('card-img').src;
   $('card-share').hidden = true; cardFile = cardBlob = null;
@@ -3320,7 +3340,7 @@ function openCard(){
   c.toBlob(b => {
     if(!b) return;
     cardBlob = b;
-    const f = new File([b], 'alfawz-today.png', {type:'image/png'});
+    const f = new File([b], fname, {type:'image/png'});
     if(navigator.canShare && navigator.canShare({files:[f]})){ cardFile = f; $('card-share').hidden = false; }
   });
   $('card-dlg').showModal();
@@ -3329,7 +3349,7 @@ $('card-save').onclick = e => {
   if(!inClaude) return;
   e.preventDefault();
   if(!downloads || !cardBlob) return;
-  downloads.save({filename:'alfawz-today.png', data:cardBlob}).then(
+  downloads.save({filename:$('card-save').download, data:cardBlob}).then(
     () => $('card-note').textContent = 'تم حفظ الصورة ✓',
     err => { if(err && err.code !== 'declined') $('card-note').textContent = 'تعذر الحفظ هنا. اضغط على الصورة مطولًا أو خذ لقطة شاشة.'; });
 };
@@ -4655,6 +4675,69 @@ document.addEventListener('touchstart', autoTouch(() => Infinity), {passive:true
 ['touchend','touchcancel','wheel'].forEach(n => document.addEventListener(n, autoTouch(() => Date.now() + 900), {passive:true}));
 window.addEventListener('hashchange', autoStop);
 
+/* ============ مشاركة الدعاء (أو المناسبة) كصورة: بنفس تصميم بطاقة اليوم ============ */
+function drawShareCard(title, body){
+  const W = 1080, H = 1350, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#0a3b33'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(241,213,138,.10)'; g.lineWidth = 2;
+  for(let y = 90; y < H; y += 180) for(let x = 90; x < W; x += 180){
+    g.save(); g.translate(x, y); g.strokeRect(-42, -42, 84, 84); g.rotate(Math.PI/4); g.strokeRect(-42, -42, 84, 84); g.restore();
+  }
+  g.strokeStyle = '#c9a24a'; g.lineWidth = 6; g.strokeRect(28, 28, W-56, H-56); g.lineWidth = 2; g.strokeRect(46, 46, W-92, H-92);
+  g.direction = 'rtl'; g.textAlign = 'center';
+  const font = (px, bold) => g.font = `${bold ? 800 : 500} ${px}px system-ui, "Segoe UI", Tahoma, Arial, sans-serif`;
+  const wrap = (s, px, bold) => {
+    font(px, bold);
+    const lines = [''];
+    for(const w of s.split(' ')){
+      const t = lines[lines.length-1] ? lines[lines.length-1] + ' ' + w : w;
+      if(g.measureText(t).width > W - 200 && lines[lines.length-1]) lines.push(w); else lines[lines.length-1] = t;
+    }
+    return lines;
+  };
+  let y = 76;
+  const put = (s, px, color, bold, gap) => {
+    const lines = wrap(s, px, bold); g.fillStyle = color;
+    for(const line of lines){ y += px*1.6; g.fillText(line, W/2, y); }
+    y += gap || 0;
+  };
+  const rule = () => { y += 36; g.fillStyle = '#c9a24a'; g.fillRect(W/2-170, y, 340, 3); y += 4; };
+  put('الفوز العظيم', 50, '#f1d58a', true, 14);
+  put(title, title.length > 34 ? 60 : 78, '#fff', true, 8);
+  rule(); y += 14;
+  /* الجسم: يُصغَّر الخط حتى يتسع، فإن طال النص اقتُطع بـ «…» */
+  const FOOT = 318, room = H - FOOT - y - 44;
+  const paras = String(body || '').split(/\n+/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  let px = 56, lines = [];
+  const layout = size => paras.flatMap((p, i) => wrap(p, size, false).map((t, j) => ({t, gap: j === 0 && i > 0})));
+  const fits = () => lines.length * px*1.7 + lines.filter(l => l.gap).length * 14 <= room;
+  for(; px >= 46; px -= 2){ lines = layout(px); if(fits()) break; }
+  if(px < 46){ px = 50; lines = layout(px); }   /* نص طويل: خط مقروء ويُقتطع من آخره */
+  const maxLines = Math.max(1, Math.floor(room / (px*1.7)));
+  let cut = false;
+  if(!fits()){
+    lines = lines.slice(0, maxLines); cut = true;
+    lines[lines.length-1] = {...lines[lines.length-1], t: lines[lines.length-1].t.replace(/[\s،,:؛.]+$/, '') + ' …'};
+  }
+  g.fillStyle = '#f1d58a'; font(px, false);
+  for(const l of lines){ y += px*1.7 + (l.gap ? 14 : 0); g.fillText(l.t, W/2, y); }
+  y = Math.max(y + 24, H - FOOT);
+  rule();
+  put('صدقة جارية عن روح المرحومة', 32, '#d8e2dd', false, 0);
+  put('فوزية أحمد الفردان', 52, '#f1d58a', true, 0);
+  put('وجميع المؤمنين والمؤمنات', 38, '#f1d58a', true, 0);
+  c.endY = y; c.cut = cut; c.px = px;
+  return c;
+}
+$('share-img').onclick = () => {
+  if(!shareData) return;
+  const c = drawShareCard(shareData.title, shareData.body);
+  $('share-dlg').close();
+  openCard(c, 'alfawz-card.png', 'بطاقة للمشاركة');
+};
+
 /* ============ ألعاب نارية في أيام الفرح: خمس ثوانٍ عند كل فتحٍ للبرنامج أو رجوعٍ إليه ============ */
 /* الرسم دالةٌ في الزمن وحده، بلا حالة تتراكم */
 const FW_TIME = 5, FW_RISE = .55;
@@ -5023,7 +5106,11 @@ document.addEventListener('click', e => {
   const icon = fxIconOf(el), dlg = el.closest('dialog');
   const face = el.querySelector(':scope > i') || el, press = face.getBoundingClientRect().width > 220 ? 'fx-press-wide' : 'fx-press';
   requestAnimationFrame(() => {
-    if(!fxMoves()) return;
+    if(!fxMoves()){
+      /* «تقليل الحركة» مفعّل: وميض هادئ بلا حركة بدل الأيقونات الصاعدة */
+      if(fxOn && fxCalm.matches){ face.classList.remove('fx-calm'); void face.getBoundingClientRect(); face.classList.add('fx-calm'); setTimeout(() => face.classList.remove('fx-calm'), 460); }
+      return;
+    }
     face.classList.remove('fx-press', 'fx-press-wide'); void face.getBoundingClientRect(); face.classList.add(press);
     setTimeout(() => face.classList.remove(press), 320);
     fxRise(x, y, icon, dlg && dlg.open ? dlg : document.body);
@@ -5157,7 +5244,7 @@ document.querySelectorAll('[data-gsnd-set]').forEach(b => b.onclick = () => {
 });
 greetSndApply();
 const greetBox = $('greet'), greetCard = greetBox.querySelector('.g-card'), greetBar = greetBox.querySelector('.g-bar i');
-let greetOpen = false, greetTimer = 0, greetLeft = 0, greetSince = 0, greetNow = null, greetPoll = 0;
+let greetKind = '', greetOpen = false, greetTimer = 0, greetLeft = 0, greetSince = 0, greetNow = null, greetPoll = 0;
 function greetRun(){
   greetSince = performance.now();
   greetTimer = setTimeout(greetClose, greetLeft);
@@ -5172,8 +5259,10 @@ function greetPause(){
 function greetClose(){
   clearTimeout(greetTimer); greetTimer = 0;
   greetSndStop();
+  const was = greetOpen;
   greetOpen = false;
   greetBox.hidden = true;
+  if(was && greetKind === 'remind') greetStart(1600);     /* بعد التذكير تأتي تحية اليوم إن كانت مستحقة */
 }
 greetBox.addEventListener('click', e => { if(e.target === greetBox) greetClose(); });
 $('g-x').onclick = greetClose;
@@ -5188,6 +5277,73 @@ $('g-go').onclick = () => {
   const el = t.sel && document.querySelector(t.sel);
   if(el) el.click(); else if(t.go) location.hash = t.go;
 };
+
+
+/* ---------- ذكّرني: تذكير بمناسبة (يظهر عند فتح التطبيق في اليوم المحدد، ويتكرر كل سنة) ---------- */
+function remKey(e){ return e[0] + '/' + e[1] + '/' + e[3]; }
+function remList(){ const r = store.get('rm', []); return Array.isArray(r) ? r.filter(x => x && x.k) : []; }
+function remFind(e){ return remList().find(x => x.k === remKey(e)); }
+function remDue(){
+  const out = [];
+  for(const r of remList()){
+    const e = EVENTS.find(x => remKey(x) === r.k);
+    if(!e) continue;
+    const occ = nextOccurrence(e, today), at = r.w === 'eve' ? occ - 1 : occ;
+    if(at === today && r.done !== occ) out.push({k: r.k, e, occ});
+  }
+  return out;
+}
+function remBtn(e){
+  const on = !!remFind(e);
+  return `<button class="mini rem-bell" type="button" data-rembell="${EVENTS.indexOf(e)}" aria-pressed="${on}" aria-label="${on ? 'التذكير مفعّل لهذه المناسبة' : 'ذكّرني بهذه المناسبة'}" title="ذكّرني"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>`;
+}
+function remPaint(){
+  document.querySelectorAll('[data-rembell]').forEach(b => {
+    const on = !!remFind(EVENTS[+b.dataset.rembell]);
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', on ? 'التذكير مفعّل لهذه المناسبة' : 'ذكّرني بهذه المناسبة');
+  });
+}
+function remShow(list){
+  const all = remList();
+  list.forEach(x => { const r = all.find(y => y.k === x.k); if(r) r.done = x.occ; });
+  store.set('rm', all);
+  const same = list.every(x => x.occ === list[0].occ);
+  $('g-hi').textContent = 'تذكير';
+  $('g-sub').hidden = false; $('g-sub').style.whiteSpace = 'pre-line';
+  $('g-sub').textContent = list.map(x => `${inDays(x.occ - today)}: ${x.e[3]}`).join('\n');
+  $('g-date').textContent = same ? WD[gOf(list[0].occ).wd] + ' ' + hText(hijri(list[0].occ)) : '';
+  greetNow = null; $('g-tip').hidden = true;
+  greetKind = 'remind'; greetBox.hidden = false; greetOpen = true;
+  sndBtn.hidden = true;
+  greetBar.style.animation = 'none'; void greetBar.offsetWidth; greetBar.style.animation = '';
+  greetLeft = GREET_MS; greetRun();
+}
+const remDlg = $('rm-dlg');
+let remEv = null;
+function remOpen(e){
+  remEv = e;
+  $('rm-ev').textContent = e[3];
+  const r = remFind(e);
+  remDlg.querySelectorAll('[data-rm]').forEach(b => {
+    if(b.dataset.rm === 'off') b.hidden = !r; else b.setAttribute('aria-pressed', !!r && r.w === b.dataset.rm);
+  });
+  remDlg.showModal();
+}
+document.addEventListener('click', ev => {
+  const bell = ev.target.closest && ev.target.closest('[data-rembell]');
+  if(bell){ ev.preventDefault(); remOpen(EVENTS[+bell.dataset.rembell]); return; }
+  const pick = ev.target.closest && ev.target.closest('#rm-dlg [data-rm]');
+  if(!pick || !remEv) return;
+  const k = remKey(remEv), rest = remList().filter(x => x.k !== k), w = pick.dataset.rm;
+  if(w !== 'off'){
+    const occ = nextOccurrence(remEv, today), at = w === 'eve' ? occ - 1 : occ;
+    rest.push({k, w, done: at <= today ? occ : 0});      /* موعد التذكير فات أو هو اليوم: يبدأ من السنة القادمة، فلا يظهر الآن */
+  }
+  store.set('rm', rest);
+  remPaint();
+  remDlg.close();
+});
 
 /* يوم حزن أو فرح: التحية تتبدّل. شهر محرم كله عزاء، والعزاء يتقدم إن اجتمع مع فرح */
 function greetWords(){
@@ -5204,7 +5360,10 @@ function greetTip(){
 }
 function greetShow(){
   if(!store.get('nameAsked', false)){ nameDlg.showModal(); if(greetSnd) greetSndPlay(); return; }
+  const due = remDue();
+  if(due.length) return remShow(due);
   store.set('greetLast', today);
+  $('g-sub').style.whiteSpace = '';
   const [hi, sub] = greetWords(), tip = greetTip();
   $('g-hi').textContent = hi;
   $('g-sub').textContent = sub;
@@ -5219,14 +5378,14 @@ function greetShow(){
     $('g-go').textContent = tip.btn || 'افتح القسم';
     $('g-go').hidden = !(tip.sel || tip.go);
   }
-  greetBox.hidden = false; greetOpen = true;
+  greetKind = ''; greetBox.hidden = false; greetOpen = true;
   sndBtn.hidden = !greetSnd;
   if(greetSnd) greetSndPlay();
   greetBar.style.animation = 'none'; void greetBar.offsetWidth; greetBar.style.animation = '';
   greetLeft = GREET_MS; greetRun();
 }
 /* لا تظهر وقت الأذان ولا فوق الألعاب النارية ولا فوق نافذة مفتوحة، وفي الرئيسية فقط */
-const greetPending = () => !store.get('nameAsked', false) || (greetOn && store.get('greetLast', 0) !== today);
+const greetPending = () => !store.get('nameAsked', false) || remDue().length > 0 || (greetOn && store.get('greetLast', 0) !== today);
 const greetReady = () => !document.hidden && currentView() === 'home' && !greetOpen
   && !document.querySelector('dialog[open], #reader.on') && !fwBox;
 function greetStart(delay){
@@ -5247,7 +5406,7 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden) greet
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = 'fafc2859cf';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = 'cee2ee2fa4';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
