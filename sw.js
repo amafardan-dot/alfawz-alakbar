@@ -1,5 +1,5 @@
 /* يعمل البرنامج دون إنترنت. يتغير اسم النسخة مع كل تحديث للملفات. */
-const V = 'hadi-1b450a076f';
+const V = 'hadi-47be2e9494';
 const CORE = ["./", "index.html", "classic.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "sound/salawat.m4a"];
 const TEXTS = [];
 const EXTRA = ['api.alquran.cloud','fonts.googleapis.com','fonts.gstatic.com'];   /* تُحفظ بعد أول قراءة */
@@ -13,6 +13,7 @@ const FONT = 'https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap'
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hadi-') && k !== V && k !== 'hadi-extra').map(k => caches.delete(k))))
+    .then(() => caches.open('hadi-extra').then(c => c.keys().then(rs => Promise.all(rs.filter(r => r.url.includes('/adhan/')).map(r => c.delete(r))))))   /* صوت الأذان أُزيل: يُمسح ما نزّله من قبل */
     .then(() => self.clients.claim())));
 async function saveQuran(){
   const c = await caches.open('hadi-extra');
@@ -68,7 +69,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if(url.origin === location.origin && url.pathname.includes('/api/')) return;   /* الختمة المشتركة لا تُحفظ */
   if(url.origin === location.origin && url.pathname.endsWith('/version.json')) return;   /* رقم الإصدار يُقرأ من الشبكة دائمًا */
-  if(url.origin === location.origin && (url.pathname.includes('/tafsir/') || url.pathname.includes('/adhan/'))) return e.respondWith(cacheFirst(req, 'hadi-extra'));   /* التفسير لا يتغير: يبقى بعد التحديثات */
+  if(url.origin === location.origin && (url.pathname.includes('/tafsir/'))) return e.respondWith(cacheFirst(req, 'hadi-extra'));   /* التفسير لا يتغير: يبقى بعد التحديثات */
   if(url.origin === location.origin) e.respondWith(url.pathname.endsWith('.webp') ? cacheFirst(req, V) : networkFirst(req));
   else if(EXTRA.includes(url.hostname)) e.respondWith(cacheFirst(req, 'hadi-extra'));
 });
