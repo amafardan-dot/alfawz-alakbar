@@ -1,5 +1,5 @@
 /* يعمل البرنامج دون إنترنت. يتغير اسم النسخة مع كل تحديث للملفات. */
-const V = 'hadi-9489ca1ef4';
+const V = 'hadi-7624916973';
 const CORE = ["./", "index.html", "classic.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "sound/salawat.m4a"];
 const TEXTS = [];
 const EXTRA = ['api.alquran.cloud','fonts.googleapis.com','fonts.gstatic.com'];   /* تُحفظ بعد أول قراءة */
