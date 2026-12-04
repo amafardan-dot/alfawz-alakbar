@@ -522,6 +522,9 @@ body:has(#asbar.au-on) .totop{display:none!important}
 body.has-upd .totop{margin-bottom:84px}
 body.has-upd footer::after{content:"";display:block;height:84px}
 @media print{#upd{display:none}}
+
+/* خط Arial على أجهزة آبل (آيفون/آيباد) فقط؛ آيات القرآن تبقى بخط «أميري قرآن» */
+@supports (-webkit-touch-callout:none){:root{--font:Arial,"Helvetica Neue",system-ui,-apple-system,sans-serif}}
 body:has(:is(#v-duas,#v-qadr).on details[open]) #upd,body:has(#reader.on) #upd{display:none}
 body.has-upd:has(:is(#v-duas,#v-qadr).on details[open]) .totop,body.has-upd:has(#reader.on) .totop{margin-bottom:0}
 nav.tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px}
@@ -5405,7 +5408,7 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden) greet
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = '4e027c633a';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = 'c4e3077f10';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
