@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b3b32">
+<title>صندوق المقترحات</title>
+<style>
+:root{--bg:#f1f5f3;--surface:#fff;--ink:#10231e;--muted:#51645c;--line:#dae5e0;--primary:#13604e;--gold:#85651a;--gold-soft:#f8efd6;--bad:#8e1f32;--font:Arial,"Helvetica Neue",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#07130f;--surface:#0f211c;--ink:#ece8dc;--muted:#9db0a8;--line:#1f3730;--primary:#1b6b5c;--gold:#d9b665;--gold-soft:#2e2813;--bad:#ffa3af}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+h1{margin:6px 0 0;font-size:1.4rem}
+.sub{margin:2px 0 14px;color:var(--muted);font-size:.88rem}
+.bar{display:flex;gap:8px;margin:0 0 12px}
+button{font:inherit;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button.primary{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}
+button.warn{border-color:var(--bad);color:var(--bad)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+article{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;margin:0 0 10px}
+article.new{border-color:var(--gold)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted)}
+.meta b{color:var(--ink)}
+.meta .tag{color:var(--gold);font-weight:700}
+.txt{margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{min-height:36px;font-size:.88rem}
+.empty,.msg{padding:18px;text-align:center;color:var(--muted)}
+.login{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.login input{font:inherit;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<main>
+  <h1>صندوق المقترحات</h1>
+  <p class="sub" id="sub">لا يراه غيرك</p>
+  <form class="login" id="login" hidden>
+    <label for="k">اكتب المفتاح السري</label>
+    <input id="k" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="primary" type="submit">دخول</button>
+  </form>
+  <div class="bar" id="bar" hidden><button class="primary" id="refresh" type="button">تحديث</button><button id="exit" type="button">خروج</button></div>
+  <div id="list" aria-live="polite"></div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let key = '';
+try{ key = localStorage.getItem('inboxKey') || ''; }catch(e){}
+/* المفتاح في الرابط بعد # فلا يصل إلى الخادم ولا إلى السجلات، ثم يُحفظ على جهازك ويُمحى من الشريط */
+if(location.hash.length > 8){
+  key = decodeURIComponent(location.hash.slice(1));
+  try{ localStorage.setItem('inboxKey', key); }catch(e){}
+  history.replaceState(null, '', location.pathname);
+}
+const arN = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const fmt = ts => new Date(ts).toLocaleString('ar-BH', {day:'numeric', month:'long', hour:'numeric', minute:'2-digit'});
+async function call(method, body){
+  const res = await fetch('/api/inbox', {method, cache:'no-store', headers:{'x-inbox-key':key, 'Content-Type':'application/json'}, body: body ? JSON.stringify(body) : undefined});
+  let data = {}; try{ data = await res.json(); }catch(e){}
+  if(!res.ok) throw Object.assign(new Error(data.error || 'fail'), {status: res.status});
+  return data;
+}
+let items = [], armed = '';
+function paint(){
+  const un = items.filter(x => !x.read).length;
+  $('sub').textContent = items.length ? `${arN(un)} جديد · ${arN(items.length)} كلها · لا يراها غيرك` : 'لا يراه غيرك';
+  const box = $('list'); box.textContent = '';
+  if(!items.length){ const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'لا توجد مقترحات بعد.'; box.append(p); return; }
+  for(const it of items){
+    const a = document.createElement('article'); if(!it.read) a.className = 'new';
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const nm = document.createElement('b'); nm.textContent = it.n || 'بدون اسم';
+    const tm = document.createElement('span'); tm.textContent = fmt(it.ts) + (it.read ? '' : ' · ');
+    if(!it.read){ const tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = 'جديد'; tm.append(tg); }
+    meta.append(nm, tm);
+    const tx = document.createElement('p'); tx.className = 'txt'; tx.textContent = it.t;
+    const acts = document.createElement('div'); acts.className = 'acts';
+    const rd = document.createElement('button'); rd.type = 'button'; rd.textContent = it.read ? 'إرجاع كجديد' : 'تعليم كمقروء';
+    rd.onclick = () => act(it, it.read ? 'unread' : 'read');
+    const dl = document.createElement('button'); dl.type = 'button'; dl.className = 'warn';
+    dl.textContent = armed === it.id ? 'اضغط للتأكيد' : 'حذف';
+    dl.onclick = () => { if(armed !== it.id){ armed = it.id; paint(); return; } armed = ''; act(it, 'del'); };
+    acts.append(rd, dl);
+    a.append(meta, tx, acts); box.append(a);
+  }
+}
+async function act(it, action){
+  try{
+    await call('POST', {id: it.id, action});
+    if(action === 'del') items = items.filter(x => x !== it); else it.read = action === 'read';
+    paint();
+  }catch(e){ note('تعذّر تنفيذ ذلك. حاول مرة أخرى.'); }
+}
+function note(t){ const box = $('list'); box.textContent = ''; const p = document.createElement('p'); p.className = 'msg'; p.textContent = t; box.append(p); }
+async function load(){
+  $('login').hidden = true; $('bar').hidden = false; note('جارٍ التحميل…');
+  try{ items = (await call('GET')).items; armed = ''; paint(); }
+  catch(e){
+    if(e.status === 401){ try{ localStorage.removeItem('inboxKey'); }catch(x){} key = ''; $('bar').hidden = true; $('login').hidden = false; $('list').textContent = ''; $('sub').textContent = 'المفتاح غير صحيح'; }
+    else if(e.status === 503) note('الصندوق غير مفعّل بعد: التخزين غير مربوط أو المفتاح غير مضبوط في Vercel.');
+    else note('تعذّر الاتصال. حاول التحديث.');
+  }
+}
+$('login').onsubmit = ev => { ev.preventDefault(); key = $('k').value.trim(); if(!key) return; try{ localStorage.setItem('inboxKey', key); }catch(e){} $('k').value = ''; load(); };
+$('refresh').onclick = load;
+$('exit').onclick = () => { try{ localStorage.removeItem('inboxKey'); }catch(e){} key = ''; items = []; $('bar').hidden = true; $('list').textContent = ''; $('login').hidden = false; $('sub').textContent = 'لا يراه غيرك'; };
+if(key) load(); else $('login').hidden = false;
+</script>
+</body>
+</html>
