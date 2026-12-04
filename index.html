@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(me){document.documentElement.dataset.design=me;try{var d=JSON.parse(localStorage.getItem('hadi.design'));if((d==='new'||d==='classic')&&d!==me)location.replace((d==='classic'?'classic.html':location.protocol==='file:'?'index.html':'./')+location.search+location.hash)}catch(e){}})('new')</script>
 <script>(function(){var r=document.documentElement;if(r.dataset.theme)r.dataset.base=r.dataset.theme;try{var t=JSON.parse(localStorage.getItem('hadi.theme')),u=+JSON.parse(localStorage.getItem('hadi.ui'));if(t==='light'||t==='dark')r.dataset.theme=t;if(u>1&&u<=1.3){r.style.fontSize=u*100+'%';r.style.setProperty('--ui',u);r.setAttribute('data-big','')}}catch(e){}})();</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الفوز العظيم</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="الفوز العظيم">
@@ -22,6 +22,7 @@
 <meta name="theme-color" content="#0b3b32">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="الفوز العظيم">
 <meta name="description" content="الفوز العظيم: المناسبات الشيعية، مواقيت الصلاة، الأدعية والقرآن الكريم. مهدى إلى روح المرحومة فوزية أحمد الفردان وجميع المؤمنين والمؤمنات.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
@@ -528,6 +529,22 @@ body.has-upd footer::after{content:"";display:block;height:84px}
 
 /* الخط الكبير: أسماء أيقونات الرئيسية تكبر مع الحجم (كان سقف vw يمنعها) */
 @media (max-width:719px){:root[data-big] nav.tiles a{font-size:min(.84rem,calc(3.6vw * var(--ui,1)))}}
+
+/* الشريط العلوي في الآيفون: الرأس الداكن يمتد خلف الساعة، وغطاء ثابت عند التمرير (القيم صفر خارج الآيفون) */
+header.top{padding-top:env(safe-area-inset-top)}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--head,#0a3b33);z-index:60;opacity:0;pointer-events:none;transition:opacity .15s}
+body.scrolled::before{opacity:1}
+nav.tabs{top:env(safe-area-inset-top)}
+@media (orientation:landscape){
+  html{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .bnav{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
+  .overlay{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+}
+
+.sheet header{padding-top:calc(10px + env(safe-area-inset-top))}
+:is(#v-duas,#v-qadr).on details[open]>summary{top:env(safe-area-inset-top)}
+body:has(:is(#v-duas,#v-qadr).on details[open]){padding-top:env(safe-area-inset-top)}
+body:has(:is(#v-duas,#v-qadr).on details[open])::before{opacity:1}
 body:has(:is(#v-duas,#v-qadr).on details[open]) #upd,body:has(#reader.on) #upd{display:none}
 body.has-upd:has(:is(#v-duas,#v-qadr).on details[open]) .totop,body.has-upd:has(#reader.on) .totop{margin-bottom:0}
 nav.tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px}
@@ -4738,6 +4755,12 @@ $('share-img').onclick = () => {
   openCard(c, 'alfawz-card.png', 'بطاقة للمشاركة');
 };
 
+/* غطاء الشريط العلوي يظهر عند التمرير فقط (وإلا يظهر الرأس نفسه ممتدًا) */
+{
+  const paint = () => document.body.classList.toggle('scrolled', window.scrollY > 8);
+  addEventListener('scroll', paint, {passive: true}); paint();
+}
+
 /* ============ ألعاب نارية في أيام الفرح: خمس ثوانٍ عند كل فتحٍ للبرنامج أو رجوعٍ إليه ============ */
 /* الرسم دالةٌ في الزمن وحده، بلا حالة تتراكم */
 const FW_TIME = 5, FW_RISE = .55;
@@ -5406,7 +5429,7 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden) greet
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = 'cee2ee2fa4';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = '9c2b6c9437';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
