@@ -1617,7 +1617,8 @@ function nextOccurrence(e, today){
   for(const yy of [y, y+1]){ const dn = eventDn(e, yy); if(dn >= today) return dn; }
   return eventDn(e, y+2);
 }
-const inDays = n => n === 0 ? 'اليوم' : n === 1 ? 'غدًا' : n === 2 ? 'بعد يومين' : n <= 10 ? `بعد ${ar(n)} أيام` : `بعد ${ar(n)} يومًا`;
+const afterMaghrib = () => { const c = city(), n = nowIn(c.tz); return n.h >= prayerTimes(today, c, method).maghrib; };
+const inDays = (n, plain) => n === 0 ? 'اليوم' : n === 1 ? (!plain && afterMaghrib() ? 'الليلة وغدًا' : 'غدًا') : n === 2 ? 'بعد يومين' : n <= 10 ? `بعد ${ar(n)} أيام` : `بعد ${ar(n)} يومًا`;
 
 /* ============ المدن والمواقيت ============ */
 const CITIES = [
@@ -1806,7 +1807,7 @@ function qadrNights(){
   return [19,21,23].map(d => ({d, dn: eventDn([9,d], y)}));
 }
 const qadrWhen = x => `مساء ${WD[gOf(x.dn-1).wd]} ${gText(x.dn-1)}`;
-const qadrIn = x => { const q = qadrDay(); return x.dn < q ? 'مضت' : x.dn === q ? 'الليلة' : inDays(x.dn - 1 - today); };
+const qadrIn = x => { const q = qadrDay(); return x.dn < q ? 'مضت' : x.dn === q ? 'الليلة' : inDays(x.dn - 1 - today, true); };
 function renderQadr(){
   if(!$('q-list').childElementCount) $('q-list').innerHTML = QADR.map(bookEntry).join('');
   $('q-nights').innerHTML = qadrNights().map(x => `<div class="ev"><div class="d e"><b>${ar(x.d)}</b>رمضان</div><div class="t"><b>${qadrWhen(x)}</b><span class="muted">${qadrIn(x)} · ${ar(hijri(x.dn).y)}هـ</span></div></div>`).join('');
@@ -2736,9 +2737,11 @@ function renderHome(){
   $('h-ocname').textContent = todays.length ? todays.map(e => e[3]).join(' · ') : first.e[3];
   const od = hijri(first.dn);
   const og = gOf(first.dn);   /* الهجري والميلادي في سطر واحد */
-  $('h-ocwhen').textContent = `${WD[og.wd]} ${ar(od.d)} ${HM[od.m-1]} الموافق ${ar(og.d)} ${GM[og.m-1]}`;
   const rest = first.dn - today, r100 = rest % 100;   /* المربع الأخضر: الأيام المتبقية */
-  $('h-ocleft').innerHTML = !rest ? '<b>اليوم</b>'
+  const eve = rest === 1 && n.h >= t.maghrib;   /* بعد المغرب تكون ليلة المناسبة قد دخلت */
+  $('h-ocwhen').textContent = eve ? `ليلة ${ar(od.d)} ${HM[od.m-1]} · ويومها ${WD[og.wd]} ${ar(og.d)} ${GM[og.m-1]}`
+    : `${WD[og.wd]} ${ar(od.d)} ${HM[od.m-1]} الموافق ${ar(og.d)} ${GM[og.m-1]}`;
+  $('h-ocleft').innerHTML = !rest ? '<b>اليوم</b>' : eve ? '<b>الليلة</b>'
     : `باقي<b>${ar(rest)}</b>${rest === 1 ? 'يوم' : rest === 2 ? 'يومان' : r100 >= 3 && r100 <= 10 ? 'أيام' : r100 >= 11 ? 'يومًا' : 'يوم'}`;
   $('h-upcoming').innerHTML = up.filter(x => x.dn > today).slice(0,5).map(x => evRow(x.e, x.dn, inDays(x.dn - today))).join('');
   const wd = gOf(today).wd;
@@ -4549,7 +4552,7 @@ function renderAmwBox(){
   if(!box) return;
   const soon = amwList().map(p => ({p, n:amwWait(p)})).filter(x => x.n >= 0 && x.n <= 7).sort((a,b) => a.n - b.n).slice(0, 3);
   box.innerHTML = soon.map(({p,n}) => {
-    const left = n === 0 ? '<b>اليوم</b>' : n === 1 ? '<b>غدًا</b>' : n === 2 ? 'باقي<b>يومان</b>' : `باقي<b>${ar(n)}</b>أيام`;
+    const left = n === 0 ? '<b>اليوم</b>' : n === 1 ? (afterMaghrib() ? '<b>الليلة</b>' : '<b>غدًا</b>') : n === 2 ? 'باقي<b>يومان</b>' : `باقي<b>${ar(n)}</b>أيام`;
     return `<a class="amw-box" href="#ihda"><span class="t"><b>ذكرى ${escapeHtml(p.n)}</b><small>${amwDate(p)} · لا تنسوا الفاتحة</small></span><span class="left">${left}</span></a>`;
   }).join('');
 }
@@ -5429,7 +5432,7 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden) greet
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = '9c2b6c9437';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = '04de05c2bd';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
