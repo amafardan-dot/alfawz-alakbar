@@ -1618,6 +1618,7 @@ function nextOccurrence(e, today){
   return eventDn(e, y+2);
 }
 const afterMaghrib = () => { const c = city(), n = nowIn(c.tz); return n.h >= prayerTimes(today, c, method).maghrib; };
+const ritualDn = () => today + (afterMaghrib() ? 1 : 0);   /* اليوم الشرعي يبدأ من المغرب: من مغرب الليلة إلى مغرب اليوم */
 const inDays = (n, plain) => n === 0 ? 'اليوم' : n === 1 ? (!plain && afterMaghrib() ? 'الليلة وغدًا' : 'غدًا') : n === 2 ? 'بعد يومين' : n <= 10 ? `بعد ${ar(n)} أيام` : `بعد ${ar(n)} يومًا`;
 
 /* ============ المدن والمواقيت ============ */
@@ -2733,7 +2734,7 @@ function renderHome(){
   $('h-city').textContent = c.name.split(' — ')[0];
   const np = nextPrayer();
   timeBoxes($('h-times'), t, np && np.key);
-  const up = upcoming(), todays = eventsOn(today), first = todays.length ? {e:todays[0], dn:today} : up[0];
+  const up = upcoming(), rd = ritualDn(), todays = eventsOn(rd), first = todays.length ? {e:todays[0], dn:rd} : (up.find(x => x.dn >= rd) || up[0]);
   $('h-ocname').textContent = todays.length ? todays.map(e => e[3]).join(' · ') : first.e[3];
   const od = hijri(first.dn);
   const og = gOf(first.dn);   /* الهجري والميلادي في سطر واحد */
@@ -5014,9 +5015,9 @@ function fxHome(){
     const np = nextPrayer(), at = np && {fajr:[338,140], dhuhr:[179,8], maghrib:[20,140]}[np.key];
     if(at){ fxDot.setAttribute('cx', at[0]); fxDot.setAttribute('cy', at[1]); }
   }
-  const types = eventsOn(today).map(e => e[2]);
+  const rd = ritualDn(), types = eventsOn(rd).map(e => e[2]);   /* من مغرب الليلة إلى مغرب اليوم */
   /* شهر محرم كله عزاء، والعزاء يتقدم إن اجتمع مع فرح */
-  const mood = hijri(today).m === 1 || types.includes('m') ? 'mourn' : types.includes('j') ? 'joy' : '';
+  const mood = hijri(rd).m === 1 || types.includes('m') ? 'mourn' : types.includes('j') ? 'joy' : '';
   root.classList.toggle('fx-mourn', mood === 'mourn');
   root.classList.toggle('fx-joy', mood === 'joy');
   if(mood !== 'joy' || !fxMoves()) fwStop();
@@ -5373,8 +5374,8 @@ document.addEventListener('click', ev => {
 
 /* يوم حزن أو فرح: التحية تتبدّل. شهر محرم كله عزاء، والعزاء يتقدم إن اجتمع مع فرح */
 function greetWords(){
-  const ev = eventsOn(today), types = ev.map(e => e[2]);
-  const mood = hijri(today).m === 1 || types.includes('m') ? 'mourn' : types.includes('j') ? 'joy' : '';
+  const rd = ritualDn(), ev = eventsOn(rd), types = ev.map(e => e[2]);
+  const mood = hijri(rd).m === 1 || types.includes('m') ? 'mourn' : types.includes('j') ? 'joy' : '';
   const e = ev.find(x => x[2] === (mood === 'mourn' ? 'm' : 'j'));
   if(mood === 'mourn') return ['عظّم الله أجورنا وأجوركم', e ? e[3] : 'في أيام العزاء الحسيني'];
   if(mood === 'joy') return ['مبارك عليكم', e ? e[3] : ''];
@@ -5432,7 +5433,7 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden) greet
 
 /* ============ زر «يوجد تحديث»: يقارن رقم إصدار الصفحة المفتوحة بالمنشور ============ */
 {
-  const BUILD = '04de05c2bd';   /* يضعه pdf/assets.py عند البناء */
+  const BUILD = 'ae9c811672';   /* يضعه pdf/assets.py عند البناء */
   const box = $('upd');
   const live = /^https?:$/.test(location.protocol) && window.self === window.top && !BUILD.startsWith('__');
   const TEXT = {ready:['يوجد تحديث جديد','اضغط ليتحدّث البرنامج'], busy:['جارٍ التحديث…','لحظات ويفتح من جديد'], fail:['تعذّر التحديث','تأكد من اتصالك بالإنترنت']};
